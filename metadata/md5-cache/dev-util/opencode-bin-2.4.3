@@ -1,0 +1,12 @@
+DEFINED_PHASES=install
+DESCRIPTION=The open source coding agent
+EAPI=9
+HOMEPAGE=https://opencode.ai
+INHERIT=shell-completion
+KEYWORDS=-* ~amd64 ~arm64
+LICENSE=MIT
+RESTRICT=mirror strip
+SLOT=0
+SRC_URI=amd64? ( https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-linux-x64.tar.gz -> opencode-bin-2.4.3-amd64.tar.gz ) arm64? ( https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-linux-arm64.tar.gz -> opencode-bin-2.4.3-arm64.tar.gz )
+_eclasses_=shell-completion	42587a281b8b546975e45fad82edcb50
+_md5_=c5ba34b26105e2954510428f0a755f94

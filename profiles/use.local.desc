@@ -9,7 +9,6 @@ app-accessibility/rhvoice:redistributable - Install also non-free (but redistrib
 app-accessibility/rhvoice-core:speech-dispatcher - Build a speech-dispatcher middleware module
 app-accessibility/whisper-cpp:blis - Build a BLIS backend
 app-accessibility/whisper-cpp:flexiblas - Build a FlexiBLAS backend
-app-accessibility/whisper-cpp:hip - Build a HIP (ROCm) backend
 app-accessibility/whisper-cpp:openblas - Build an OpenBLAS backend
 app-accessibility/whisper-cpp:opencl - Build an OpenCL backend, so far only works on Adreno and Intel GPUs
 app-accessibility/whisper-cpp:rocm - Build a HIP (ROCm) backend
@@ -784,21 +783,11 @@ net-im/forkgram:fonts - Use built-in patched copy of open-sans fonts (overrides 
 net-im/forkgram:libdispatch - Use dev-libs/libdispatch for better thread pool performance
 net-im/forkgram:screencast - Enable screencasting support via media-libs/tg_owt
 net-im/forkgram:webkit - Enable WebKit-based in-app browser (requires USE=wayland)
-net-im/gajim-plugins:acronyms_expander - Plugin: Replaces acronyms (or other strings) with given expansions/substitutes
-net-im/gajim-plugins:anti_spam - Plugin: Block some incoming messages
-net-im/gajim-plugins:clients_icons - Plugin: Shows the client icons in the roster and in groupchats
-net-im/gajim-plugins:length_notifier - Plugin: Notifies you when message length reaches a limit
-net-im/gajim-plugins:message_box_size - Plugin: Allows you to adjust the height of the new message input field
-net-im/gajim-plugins:now_listen - Plugin: Copy tune info to conversation input box
-net-im/gajim-plugins:openpgp - Plugin: Encrypt your messages with OpenPGP (XEP-0373)
-net-im/gajim-plugins:pgp - Plugin: Encrypt your messages with PGP (XEP-0027)
-net-im/gajim-plugins:plugins_translations - Plugin: Translation files for Gajim Plugins
-net-im/gajim-plugins:quick_replies - Plugin: Quick replies
-net-im/gajim-plugins:triggers - Plugin: Configure Gajim's behaviour when receiving messages/events
 net-im/mautrix-telegram:qrcode - Enables logging in via QR code support
 net-im/mautrix-whatsapp:crypt - Enable end-to-bridge encryption with dev-libs/olm.
 net-im/nheko:video - Enable video calls
 net-im/nheko:voip - Enable audio calls
+net-im/tuwunel:sentry - Enable support for sentry telemetry
 net-im/why2:server - Build the why2-server binary
 net-irc/halloy:tor - Enable embedded Tor network support via Arti
 net-irc/pounce:palaver - Provide push notifications for the Palaver IRC app
@@ -993,6 +982,9 @@ sys-block/partclone:reiserfs - Compile partclone reiserfs tool
 sys-block/partclone:ufs - Compile partclone ufs tool
 sys-block/partclone:vmfs - Compile partclone vmfs tool
 sys-block/partclone:xfs - Compile partclone xfs tool
+sys-block/ublksrv:iscsi - Enable userspace iSCSI initator support
+sys-block/ublksrv:nbd - Enable userspace NBD client support
+sys-block/ublksrv:nfs - Enable userspace NFS client support
 sys-firmware/lenovolegionlinux:downgrade-nvidia - Downgrade nvidia for 525 to enable TDP control (systemd-service)
 sys-firmware/lenovolegionlinux:elogind - Enable legiond-onresume openrc support
 sys-firmware/lenovolegionlinux:gui - Build and install legion_gui and legion_cli
@@ -1067,6 +1059,7 @@ x11-libs/sdl-fakeqwerty:sdl2 - Enable support for libsdl2
 x11-libs/sdl-fakeqwerty:xlib - Enable support for libX11
 x11-misc/i3status-rust:notmuch - Enable support for the notmuch block (pulls in net-mail/notmuch)
 x11-misc/i3status-rust:pipewire - Enable support for media detection via media-video/pipewire in the privacy block
+x11-misc/i3status-rust:speedtest - Enable support for the speedtest block
 x11-misc/picom-jonaburg:config-file - Enable config file support
 x11-misc/picom-jonaburg:doc - Build documentation and man pages (requires app-text/asciidoc)
 x11-misc/picom-jonaburg:drm - Enable support for using drm for vsync
