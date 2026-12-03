@@ -91,6 +91,10 @@ RDEPEND="
 	${FILE_DIALOG_DEPEND}
 "
 
+PATCHES=(
+	"${FILESDIR}/${P}-fix-midi-soundfont-search.patch"
+)
+
 pkg_pretend() {
 	if use ffmpeg && use !png; then
 		ewarn "Setting the 'ffmpeg' USE flag when the 'png' USE flag is"
