@@ -1,6 +1,6 @@
 BDEPEND=verify-sig? ( sec-keys/signify-keys-lanodan:2025 ) verify-sig? ( app-crypt/signify )
 DEFINED_PHASES=configure install unpack
-DEPEND=>=dev-lang/hare-0.25.2:= >=dev-hare/hare-json-0.25.2.0
+DEPEND=>=dev-lang/hare-0.25.2:= <dev-lang/hare-0.26.3 >=dev-hare/hare-json-0.25.2.0
 DESCRIPTION=remove binary executables from a directory
 EAPI=8
 HOMEPAGE=https://hacktivis.me/projects/deblob
@@ -12,4 +12,4 @@ RESTRICT=!test? ( test )
 SLOT=0
 SRC_URI=https://distfiles.hacktivis.me/releases/deblob/deblob-0.12.tar.gz test? ( https://distfiles.hacktivis.me/releases/deblob-test/deblob-test-0.12.tar.gz ) verify-sig? ( https://distfiles.hacktivis.me/releases/deblob/deblob-0.12.tar.gz.sign test? ( https://distfiles.hacktivis.me/releases/deblob-test/deblob-test-0.12.tar.gz.sign ) )
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
-_md5_=96608cc146135f43c7a218fca6be5f5a
+_md5_=6a7331506401eb58121caef3eb3b1ba7

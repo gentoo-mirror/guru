@@ -20,6 +20,8 @@ app-admin/krapplet:pass - Add support for pass compatible storage
 app-alternatives/phosh-keyboard:stevia - Symlink to phosh-base/phosh-osk-stevia
 app-arch/fuse-archive:fuse2 - Build with fuse2 instead of fuse3
 app-backup/blocksync-fast:xxhash - Enable dev-libs/xxhash support for very high speed hashing
+app-backup/gsnapper:cron - Install sys-process/cronie, which runs the timeline and the plans on systems without systemd
+app-backup/gsnapper:systemd - Install the systemd units of the helper and of the plans; when disabled, require sys-auth/elogind
 app-backup/kopia-ui-bin:system-kopia - Use the system-wide app-backup/kopia instead of bundled.
 app-benchmarks/occt-bin:msr-user-access - Allow non-root access to /dev/cpu/*/msr to read CPU power/voltage
 app-benchmarks/phoronix-test-suite:server - Enable the Phoromatic server
@@ -129,6 +131,7 @@ app-portage/gpkg:appindicator - Install AppIndicator extension for GNOME systray
 app-portage/gpkg:btrfs - Enable Btrfs snapshot management in kernel configuration tab (requires kerneltools)
 app-portage/gpkg:dracut - Enable dracut initramfs configuration editing (requires kerneltools)
 app-portage/gpkg:grub2 - GRUB2 bootloader support in kernel configuration (beta)
+app-portage/gpkg:gsnapper - Add a button that opens a Btrfs snapshot in app-backup/gsnapper (requires btrfs, and so kerneltools)
 app-portage/gpkg:kerneltools - Enable kernel configuration tab with auto-compile hooks, bootloader management, and kernel tools
 app-portage/gpkg:limine - Limine bootloader support in kernel configuration
 app-portage/gpkg:refind - rEFInd bootloader support in kernel configuration (beta)

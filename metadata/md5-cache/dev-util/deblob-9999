@@ -1,8 +1,7 @@
-BDEPEND=>=dev-vcs/git-1.8.2.1[curl]
-DEFINED_PHASES=configure install unpack
-DEPEND=>=dev-lang/hare-0.25.2:= >=dev-hare/hare-json-0.25.2.0
+BDEPEND=>=dev-lang/hare-0.26.3:= >=dev-hare/hare-json-0.25.2.0 >=dev-vcs/git-1.8.2.1[curl]
+DEFINED_PHASES=configure unpack
 DESCRIPTION=remove binary executables from a directory
-EAPI=8
+EAPI=9
 HOMEPAGE=https://hacktivis.me/projects/deblob
 INHERIT=toolchain-funcs git-r3
 IUSE=test
@@ -11,4 +10,4 @@ PROPERTIES=live
 RESTRICT=!test? ( test )
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=96608cc146135f43c7a218fca6be5f5a
+_md5_=ab329bfdc155b679864051abc916ffb5

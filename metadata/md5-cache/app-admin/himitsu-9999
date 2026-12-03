@@ -1,8 +1,8 @@
 BDEPEND=app-text/scdoc >=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=configure install unpack
-DEPEND=>=dev-lang/hare-0.24.2:=
+DEPEND=>=dev-lang/hare-0.26.3:=
 DESCRIPTION=Secret storage system for Unix, suitable for storing passwords, keys, ...
-EAPI=8
+EAPI=9
 HOMEPAGE=https://git.sr.ht/~sircmpwn/himitsu
 INHERIT=toolchain-funcs git-r3
 LICENSE=GPL-3
@@ -10,4 +10,4 @@ PROPERTIES=live
 RDEPEND=|| ( app-admin/hiprompt-gtk gui-apps/hiprompt-gtk-py )
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=207404901342eea9ec927d8b2c95e4fa
+_md5_=d81bfa55c511a42fd27de8ef5c29dfa6

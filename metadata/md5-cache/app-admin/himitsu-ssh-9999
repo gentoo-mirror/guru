@@ -1,13 +1,14 @@
 BDEPEND=app-text/scdoc >=dev-vcs/git-1.8.2.1[curl]
-DEFINED_PHASES=configure test unpack
-DEPEND=>=app-admin/himitsu-0.8:= >=dev-hare/hare-ssh-0.24.2:= >=dev-lang/hare-0.24.2:=
+DEFINED_PHASES=configure unpack
+DEPEND=>=app-admin/himitsu-0.11:= >=dev-hare/hare-ssh-0.26.3:= >=dev-hare/hare-ev-0.26.3:= >=dev-lang/hare-0.26.0:=
 DESCRIPTION=SSH integration for Himitsu
-EAPI=8
+EAPI=9
 HOMEPAGE=https://git.sr.ht/~sircmpwn/himitsu-ssh
 INHERIT=toolchain-funcs git-r3
 LICENSE=GPL-3
 PROPERTIES=live
-RDEPEND=>=app-admin/himitsu-0.8:= >=dev-hare/hare-ssh-0.24.2:=
+RDEPEND=>=app-admin/himitsu-0.11:= >=dev-hare/hare-ssh-0.26.3:= >=dev-hare/hare-ev-0.26.3:=
+RESTRICT=test
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=dbcdf0908cb1d61ea77679e0399ce851
+_md5_=b70281c466fc675ed9ae09535da24569

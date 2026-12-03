@@ -1,0 +1,14 @@
+BDEPEND=app-text/scdoc
+DEFINED_PHASES=configure
+DEPEND=>=app-admin/himitsu-0.11:= >=dev-hare/hare-ssh-0.26.3:= >=dev-hare/hare-ev-0.26.3:= >=dev-lang/hare-0.26.0:=
+DESCRIPTION=SSH integration for Himitsu
+EAPI=9
+HOMEPAGE=https://git.sr.ht/~sircmpwn/himitsu-ssh
+INHERIT=toolchain-funcs
+LICENSE=GPL-3
+RDEPEND=>=app-admin/himitsu-0.11:= >=dev-hare/hare-ssh-0.26.3:= >=dev-hare/hare-ev-0.26.3:=
+RESTRICT=test
+SLOT=0
+SRC_URI=https://git.sr.ht/~sircmpwn/himitsu-ssh/archive/0.11.tar.gz -> himitsu-ssh-0.11.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=b70281c466fc675ed9ae09535da24569

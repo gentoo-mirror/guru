@@ -1,8 +1,8 @@
 BDEPEND=app-text/scdoc >=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=configure unpack
-DEPEND=app-admin/himitsu:= >=dev-lang/hare-0.25.2:=
+DEPEND=app-admin/himitsu:= >=dev-lang/hare-0.26.3:=
 DESCRIPTION=TOTP support for Himitsu
-EAPI=8
+EAPI=9
 HOMEPAGE=https://git.sr.ht/~sircmpwn/himitsu-totp
 INHERIT=toolchain-funcs git-r3
 LICENSE=GPL-3
@@ -10,4 +10,4 @@ PROPERTIES=live
 RDEPEND=app-admin/himitsu:=
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=1b41511617caa73d616fff4446f3cdac
+_md5_=de9c69dc493732095418583c3f4a3aa9
