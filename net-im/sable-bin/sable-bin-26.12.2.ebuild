@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit unpacker desktop xdg
+inherit unpacker desktop eapi9-pipestatus xdg
 
 DESCRIPTION="Sable, a Matrix client"
 HOMEPAGE="https://sable.moe"
@@ -65,9 +65,10 @@ src_install() {
 	echo 'gentoo::guru' > opt/Sable/resources/package-type || die
 
 	local opt_path="opt/Sable"
-	find . -type f -print0 | xargs --null sed -i "s|/${opt_path}|${DESTDIR}|gI" || die
+	find . -type f -print0 | xargs --null sed -i "s|/${opt_path}|${DESTDIR}|gI"
+	pipestatus || die
 	find "${opt_path}" | while IFS='' read -r line; do
-		dir_name="$(dirname "${line}")"
+		local dir_name="$(dirname "${line}")"
 		dir_name="${DESTDIR}/${dir_name##"${opt_path}"}"
 		if [[ ! -d "${line}" && -x "${line}" ]]; then
 			exeinto "${dir_name}"
@@ -82,7 +83,7 @@ src_install() {
 	done
 
 	domenu usr/share/applications/moe.sable.client.desktop
-	gzip --decompress usr/share/doc/sable/changelog.gz
+	gzip --decompress usr/share/doc/sable/changelog.gz || die
 	dodoc usr/share/doc/sable/changelog
 	doicon -s 512x512 usr/share/icons/hicolor/512x512/apps/sable.png
 }
