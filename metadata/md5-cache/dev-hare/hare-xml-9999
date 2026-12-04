@@ -1,13 +1,13 @@
 BDEPEND=>=dev-vcs/git-1.8.2.1[curl]
-DEFINED_PHASES=prepare unpack
-DEPEND=>=dev-lang/hare-9999
+DEFINED_PHASES=configure unpack
+DEPEND=>=dev-lang/hare-0.26.3
 DESCRIPTION=XML support for Hare
-EAPI=8
+EAPI=9
 HOMEPAGE=https://git.sr.ht/~sircmpwn/hare-xml
-INHERIT=git-r3
+INHERIT=toolchain-funcs git-r3
 LICENSE=MPL-2.0
 PROPERTIES=live
-RDEPEND=>=dev-lang/hare-9999
+RDEPEND=>=dev-lang/hare-0.26.3
 SLOT=0
-_eclasses_=git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=7a351f10790f53595bce3efa213acb7a
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
+_md5_=754e879eafcdc34566d2a1c809f07c62

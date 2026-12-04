@@ -176,7 +176,7 @@ app-backup/timeshift-autosnap 0.9-r1: Automatically creates a timeshift-snapshot
 app-backup/vorta 0.11.2: A GUI for Borg Backup
 app-benchmarks/k6 1.4.2: Load testing tool
 app-benchmarks/kdiskmark 3.2.0-r1 3.3.0: A simple open-source disk benchmark tool
-app-benchmarks/occt-bin 17.2.0: All-in-one stability, stress test, benchmark and monitoring tool
+app-benchmarks/occt-bin 17.2.6-r1: All-in-one stability, stress test, benchmark and monitoring tool
 app-benchmarks/phoronix-test-suite 10.8.4_p20260419-r2 9999: Phoronix's comprehensive, cross-platform testing and benchmark suite
 app-benchmarks/poop 0.5.0 9999: Performance Optimizer Observation Platform
 app-benchmarks/unigine-superposition 1.1: Game like benchmark (CPU, GPU), for ~5 minutes
@@ -631,10 +631,10 @@ dev-hare/hare-compress 0.25.2.0 9999: Compression algorithms for Hare
 dev-hare/hare-ev 0.26.3.0 9999: Event loop for Hare
 dev-hare/hare-gi 0.1.0: GObject Introspection code generator for Hare
 dev-hare/hare-gtk4-layer-shell 0.1.0: gtk4-layer-shell bindings for Hare
-dev-hare/hare-json 0.26.0.0 9999: JSON support for Hare
+dev-hare/hare-json 0.26.0.0 0.26.3.0 9999: JSON support for Hare
 dev-hare/hare-png 9999: PNG implementation for Hare
 dev-hare/hare-ssh 0.26.0 9999: SSH library for Hare
-dev-hare/hare-xml 0.25.2.0 9999: XML support for Hare
+dev-hare/hare-xml 0.25.2.0 0.26.3.0 9999: XML support for Hare
 dev-haskell/strict-concurrency 0.2.4.3: Strict concurrency abstractions
 dev-java/automaton 1.12.4: Finite-state automata and regular expressions for Java
 dev-java/axmlprinter2 1.0: Parser and printer for Android binary XML
@@ -1248,7 +1248,7 @@ dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to 
 dev-util/gitlab-ci-local-bin 4.43.0 4.47.0 4.56.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
 dev-util/google-antigravity 2.36.0 2.37.0 2.38.0: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.22 1.5.23: Command-line interface for Google's Antigravity agentic development platform
+dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.23 1.5.24: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.7.0 2.8.0 2.9.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
@@ -1692,7 +1692,7 @@ media-libs/blend2d 0.12.0-r1 0.21.2 9999: 2D vector graphics library powered by 
 media-libs/glad 2.0.8: Multi-Language Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator
 media-libs/glee 5.4.0-r3: OpenGL Easy Extension library
 media-libs/grok 11.0.0: World's Leading Open Source JPEG 2000 Codec
-media-libs/imgui 1.89.9-r4 1.91.1 1.91.6 1.91.6-r2 1.92.8-r1: Bloat-free graphical user interface library for C++
+media-libs/imgui 1.89.9-r4 1.91.1 1.91.6 1.91.6-r2 1.92.5 1.92.8-r1: Bloat-free graphical user interface library for C++
 media-libs/implot 0.16-r3 0.17 1.0: Immediate Mode Plotting
 media-libs/libbpg 0.9.8-r1: Better Portable Graphics reference implementation
 media-libs/libunicode 0.6.0 0.7.0 0.8.0: Modern C++20 Unicode library
@@ -1778,7 +1778,7 @@ media-sound/subtui 2.14.3: A lightweight Subsonic TUI music player built in Go w
 media-sound/supersonic 0.21.0 0.21.1 0.22.1: A lightweight and full-featured cross-platform desktop client
 media-sound/tenacity 1.3.4-r4 1.3.5-r1: Easy-to-use, privacy-friendly, FLOSS, cross-platform multi-track audio editor
 media-sound/tidal-hifi-bin 5.16.0-r1 5.17.0 6.1.0 6.2.0 6.3.0 6.3.1 7.0.0 7.0.1: Web version of Tidal running in electron with Hi-Fi support thanks to Widevine
-media-sound/tributary 0.7.3: Rhythmbox-style media manager written in pure Rust with GTK4 and libadwaita
+media-sound/tributary 0.7.3 0.7.5: Rhythmbox-style media manager with unified local and remote backends
 media-sound/yandex-music 5.122.0 5.123.4 5.125.3 5.128.0: Yandex Music streaming service
 media-sound/ymuse 0.22: GTK client for Music Player Daemon (MPD) written in Go
 media-sound/ytm-player 2.0.0 2.1.0 2.2.0 2.3.0 9999: Full-featured YouTube Music TUI client with vim-style navigation
@@ -2140,7 +2140,7 @@ sci-misc/ik_llama-cpp 9999: llama.cpp fork with additional SOTA quants and impro
 sci-misc/praat 7.0.02-r1 7.0.03: Doing phonetics by computer
 sci-misc/stable-diffusion-cpp 9999: Diffusion model(SD,Flux,Wan,Qwen Image,Z-Image,...) inference in pure C/C++
 sci-ml/aichat 0.30.0: All-in-one LLM CLI Tool
-sci-ml/llama-cpp 0.8.0 1.0.0 9999: Port of Facebook's LLaMA model in C/C++
+sci-ml/llama-cpp 1.0.0 1.1.0 1.1.1 9999: Port of Facebook's LLaMA model in C/C++
 sci-physics/openmodelica 1.26.0: Open-source Modelica-based modeling and simulation environment
 sci-physics/ovito 3.10.4 3.10.5 3.10.5-r1: Open Visualization Tool
 sec-keys/openpgp-keys-aepaneshnikov 20221210: OpenPGP keys used by Alexander Epaneshnikov
@@ -2310,7 +2310,7 @@ www-client/browsh 1.8.2 1.8.3: A fully-modern text-based browser, rendering to T
 www-client/chawan 0.5.3-r1 0.5.4 9999: TUI web browser; supports CSS, images, JavaScript, and multiple web protocols
 www-client/helium-bin 0.20.3.1 0.22.0.1 0.22.3.1: Private, fast, and honest web browser based on Chromium
 www-client/immich-go 0.32.0-r1: An alternative to immich-CLI that doesn't depend on nodejs installation
-www-client/mullvad-browser 140.17.0 153.4.3-r1 153.5.1 153.7.1 153.8.2: The Mullvad Browser is developed to minimize tracking and fingerprinting
+www-client/mullvad-browser 140.17.0 153.4.3-r1 153.5.1 153.7.1 153.8.2 153.9.1: The Mullvad Browser is developed to minimize tracking and fingerprinting
 www-client/mullvad-browser-bin 15.0.26-r1 16.0.1: The Mullvad Browser is developed to minimize tracking and fingerprinting
 www-client/nyxt 3.11.8 3.12.0 9999: Nyxt - the hacker's power-browser
 www-client/torbrowser-launcher 0.3.9: A program to help you securely download and run Tor Browser
