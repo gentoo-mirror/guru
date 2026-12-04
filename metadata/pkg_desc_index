@@ -643,6 +643,7 @@ dev-java/jdtls-bin 1.56.0_p202601201639 1.62.0_p202610131109 1.63.0_p20261015183
 dev-java/microsoft-openjdk-bin 11.0.28 17.0.16 21.0.8 25.0.0: Prebuilt Java JDK binaries provided by Microsoft
 dev-java/permit-reflect 0.4: Reflection utilities for Java modules
 dev-java/yajsw 14.01: Yet Another Java Service Wrapper, runs any application as a daemon
+dev-lang/armips 0.11.0: An assembler for various ARM and MIPS platforms
 dev-lang/bun-bin 1.3.14 1.4.4: Fast all-in-one JavaScript runtime, bundler, transpiler, and package manager
 dev-lang/c3c 0.7.5 0.8.4: The C3 programming language compiler
 dev-lang/cc65 2.19-r3 9999-r1: Cross-development package for 65(C)02 systems
@@ -1246,8 +1247,8 @@ dev-util/ghidra 12.2: Software reverse engineering (SRE) framework
 dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to git-pages
 dev-util/gitlab-ci-local-bin 4.43.0 4.47.0 4.56.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
-dev-util/google-antigravity 2.35.2 2.36.0 2.37.0: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.20 1.5.21: Command-line interface for Google's Antigravity agentic development platform
+dev-util/google-antigravity 2.36.0 2.37.0 2.38.0: Google Antigravity 2.0, a dedicated platform to work with agents
+dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.22 1.5.23: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.7.0 2.8.0 2.9.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
@@ -1300,7 +1301,7 @@ dev-util/termux-language-server 0.0.31-r1 0.1.8: A language server for some spec
 dev-util/tflint-bin 0.43.0 0.46.0: A Pluggable Terraform Linter
 dev-util/tinyxxd 1.3.16 1.3.17 9999: Drop-in replacement and standalone version of xxd
 dev-util/tokei 12.1.2 13.0.0 14.0.0 15.0.0 9999: Count your code, quickly
-dev-util/tombi 1.11.2 1.11.3: TOML Formatter / Linter / Language Server
+dev-util/tombi 1.11.2 1.11.3 1.11.4: TOML Formatter / Linter / Language Server
 dev-util/topiary 0.7.3: CLI app for Topiary, the universal code formatter
 dev-util/typescript-language-server 4.1.2 4.3.3 5.1.3: TypeScript & JavaScript Language Server
 dev-util/u-config 0.34.0 0.35.0 9999: Lean and mean pkg-config replacement
@@ -1533,7 +1534,7 @@ gui-apps/shikane 1.0.1 1.1.1: A wayland dynamic output config tool focusing on a
 gui-apps/showmethekey 1.21.0: Show keys you typed on screen
 gui-apps/somebar 1.0.3-r1 9999: dwm-like bar for dwl
 gui-apps/someblocks 1.0.1 9999: Modular status bar for somebar written in c
-gui-apps/sunsetr 0.12.6: Automatic blue light filter for Hyprland, Niri, and everything Wayland
+gui-apps/sunsetr 0.12.6 0.12.7: Automatic blue light filter for Hyprland, Niri, and everything Wayland
 gui-apps/sway-audio-idle-inhibit 0.2.0 9999: Prevents swayidle from idle when an application is outputting or receiving audio
 gui-apps/sway-launcher-desktop 1.7.0: TUI Application launcher with Desktop Entry support
 gui-apps/swaykbdd 1.4: Per-window keyboard layout switcher for Sway
@@ -1899,7 +1900,7 @@ net-im/meowlnir 26.06 26.11: Opinionated Matrix moderation bot
 net-im/nheko 0.12.1 0.12.1-r1 9999: Native desktop client for Matrix using Qt
 net-im/pop 8.0.21-r1: Screen sharing with multiplayer control, with voice
 net-im/revolt-desktop 1.0.8-r2: Revolt Desktop App
-net-im/sable-bin 26.11.6-r1 26.12.1: Sable, a Matrix client
+net-im/sable-bin 26.11.6-r1 26.12.2: Sable, a Matrix client
 net-im/session-desktop-bin 1.15.1 1.15.2: Session Desktop - Onion routing based messenger
 net-im/sliding-sync 0.99.15 0.99.19: Proxy implementation of MSC3575's sync protocol
 net-im/teams-for-linux 2.11.1 2.13.0 2.27.0 2.32.1: Unofficial Microsoft Teams client for Linux. Binary precompiled version
@@ -1929,7 +1930,7 @@ net-libs/syndication-domination 1.0-r1 9999: An RSS/Atom parser, because there's
 net-libs/telepathy-haze 0.8.1: Telepathy connection manager providing libpurple supported protocols
 net-libs/ulfius 2.7.15: HTTP Framework for REST Applications in C
 net-libs/usockets 0.8.8 9999: tiny eventing, networking & crypto for async applications
-net-libs/wpewebkit 2.54.3: Open source web browser engine
+net-libs/wpewebkit 2.54.3 2.54.4: Open source web browser engine
 net-libs/yder 1.4.20-r1: Logging library for C applications
 net-mail/dovecot-fts-flatcurve 1.0.5: Dovecot FTS plugin to enable message indexing using Xapian
 net-mail/dovecot-fts-xapian 1.9.3 9999: Dovecot FTS plugin backed by Xapian
@@ -2208,7 +2209,7 @@ sys-auth/authenticator 4.6.2: 2FA code generator for GNOME
 sys-auth/pam-gnupg 0.4-r1: Unlock GnuPG keys on login
 sys-block/caligula 0.5.0: A user-friendly, lightweight TUI for disk imaging
 sys-block/clonezilla 5.16.25-r2 5.17.15-r2 5.18.12-r1 5.19.30 5.20.24 5.21.10: Clonezilla is a partition and disk imaging/cloning program
-sys-block/partclone 0.3.50 0.3.51 0.3.52 0.3.53 0.3.54 0.3.55 9999: Partition cloning tool
+sys-block/partclone 0.3.50 0.3.51 0.3.52 0.3.53 0.3.54 0.3.55 0.3.56 9999: Partition cloning tool
 sys-block/ublksrv 1.6 1.9: Userspace block device driver
 sys-boot/customrescuecd-x86_64-grub 0.1: Grub menu entries for the .iso image of customrescuecd
 sys-boot/drbl 5.4.2: Diskless Remote Boot in Linux
