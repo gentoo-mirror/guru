@@ -382,7 +382,7 @@ app-misc/via 3.0.0: GUI configurator for supported QMK-based keyboards
 app-misc/vrms-gentoo 0_pre20220820: vrms clone for Gentoo Linux
 app-misc/walld 1.4.4: A Wallpaper daemon
 app-misc/watchexec 2.2.1 2.3.3 2.4.1 2.4.3 2.5.0 9999: Executes commands in response to file modifications
-app-misc/wayvr 26.2.1 26.7.1 26.8.0 9999: A lightweight OpenXR/OpenVR overlay for Wayland and X11 desktops
+app-misc/wayvr 26.8.0 26.12.0 9999: A lightweight OpenXR/OpenVR overlay for Wayland and X11 desktops
 app-misc/wcal 0.1-r1: ISO weekly calendar
 app-misc/wego 2.4: Wego is a weather client for the terminal
 app-misc/wl-kbptr 0.3.0: Control the mouse pointer with the keyboard on Wayland
@@ -662,7 +662,7 @@ dev-lang/uiua 0.18.1: A stack-based array programming language
 dev-lang/wabt 1.0.37: The WebAssembly Binary Toolkit
 dev-libs/M_CLI2 3.2.0: M_CLI2 - parse Unix-like command line arguments from Fortran
 dev-libs/cgicc 3.2.19 3.2.20: A C++ class library for writing CGI applications
-dev-libs/croaring 4.7.0 5.5.5: Roaring bitmaps in C (and C++), with SIMD optimizations
+dev-libs/croaring 4.7.0 5.5.5 5.6.1: Roaring bitmaps in C (and C++), with SIMD optimizations
 dev-libs/cyrus-sasl-xoauth2 0.2: XOAUTH2 mechanism plugin for cyrus-sasl
 dev-libs/discord-rpc 3.4.1: Library for interfacing a game with a locally running Discord desktop client
 dev-libs/dmd_core 0.7.2-r2: Core logic for an AT&T / Teletype DMD 5620 terminal emulator
@@ -977,12 +977,12 @@ dev-python/mozilla-django-oidc 5.0.2: Django OpenID Connect library
 dev-python/mpxj 16.2.0: Read/Write project management files (MPP, MSPDI, MPX, PMXML, XER, etc)
 dev-python/msrest 0.7.1: AutoRest swagger generator Python client runtime
 dev-python/mwclient 0.11.0: Unofficial lib for MediaWiki API
-dev-python/nab 0.0.29 0.0.30 0.0.31: PubGrub-based dependency resolver for Python packages
-dev-python/nab-index 0.0.29-r1 0.0.30-r1 0.0.31: Pypi Simple-API client and on-disk cache for nab
-dev-python/nab-markersets 0.0.29 0.0.30 0.0.31: PEP 508 marker algebra, markers as sets of environments
-dev-python/nab-project 0.0.29 0.0.30 0.0.31: Indexed-backed provider, lockfile emitter, and downloader for nab
-dev-python/nab-provider 0.0.29 0.0.30 0.0.31: IO-free resolution core for nab
-dev-python/nab-resolver 0.0.29 0.0.30 0.0.31: Generic PubGrub dependency-resolver core
+dev-python/nab 0.0.30 0.0.31 0.0.32: PubGrub-based dependency resolver for Python packages
+dev-python/nab-index 0.0.30-r1 0.0.31 0.0.32: Pypi Simple-API client and on-disk cache for nab
+dev-python/nab-markersets 0.0.30 0.0.31 0.0.32: PEP 508 marker algebra, markers as sets of environments
+dev-python/nab-project 0.0.30 0.0.31 0.0.32: Indexed-backed provider, lockfile emitter, and downloader for nab
+dev-python/nab-provider 0.0.30 0.0.31 0.0.32: IO-free resolution core for nab
+dev-python/nab-resolver 0.0.30 0.0.31 0.0.32: Generic PubGrub dependency-resolver core
 dev-python/natizon 0.4.7: Pure Python, native ZON (Zig Object Notation) parser and serializer
 dev-python/ndjson 0.3.1: Ndjson with the same interface as the builtin json module
 dev-python/nested-multipart-parser 1.6.0: Parser for nested data in multipart form
@@ -994,13 +994,13 @@ dev-python/odsgenerator 1.18.0: Generate an OpenDocument Format .ods file from a
 dev-python/odsparsator 1.18.0: Generate a JSON file from an OpenDocument Format .ods file
 dev-python/openai 2.44.0: The official Python library for the openai API
 dev-python/openapi-pydantic 0.5.1: Modern, type-safe OpenAPI schemas in Python using Pydantic 1.8+ and 2.x
-dev-python/opentelemetry-exporter-otlp-common 0.66_beta2: OpenTelemetry OTLP HTTP export utilities
-dev-python/opentelemetry-exporter-otlp-proto-common 1.45.2: OpenTelemetry Protobuf encoding
-dev-python/opentelemetry-exporter-otlp-proto-grpc 1.45.2: OpenTelemetry Collector Protobuf over gRPC Exporter
-dev-python/opentelemetry-exporter-otlp-proto-http 1.45.2: OpenTelemetry Collector Protobuf over HTTP Exporter
-dev-python/opentelemetry-instrumentation 0.66_beta2: Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
-dev-python/opentelemetry-instrumentation-threading 0.66_beta2: Thread context propagation support for OpenTelemetry
-dev-python/opentelemetry-proto 1.45.0 1.45.1 1.45.2: OpenTelemetry Python Proto
+dev-python/opentelemetry-exporter-otlp-common 0.66_beta2 0.67_beta1: OpenTelemetry OTLP HTTP export utilities
+dev-python/opentelemetry-exporter-otlp-proto-common 1.45.2 1.46.1: OpenTelemetry Protobuf encoding
+dev-python/opentelemetry-exporter-otlp-proto-grpc 1.45.2 1.46.1: OpenTelemetry Collector Protobuf over gRPC Exporter
+dev-python/opentelemetry-exporter-otlp-proto-http 1.45.2 1.46.1: OpenTelemetry Collector Protobuf over HTTP Exporter
+dev-python/opentelemetry-instrumentation 0.66_beta2 0.67_beta1: Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
+dev-python/opentelemetry-instrumentation-threading 0.66_beta2 0.67_beta1: Thread context propagation support for OpenTelemetry
+dev-python/opentelemetry-proto 1.45.0 1.45.1 1.45.2 1.46.1: OpenTelemetry Python Proto
 dev-python/opentelemetry-semantic-conventions-ai 0.5.2: OpenTelemetry Semantic Conventions for AI applications
 dev-python/osc-placement 4.9.0 4.9.1: OpenStackClient plugin for Placement service
 dev-python/oscrypto 1.3.0-r2: TLS sockets, key generation, encryption, decryption, signing, verification
@@ -1027,9 +1027,9 @@ dev-python/prefixed 0.9.0: Prefixed alternative numeric library
 dev-python/prometheus_exporter 1.0.0 1.1.0 1.3.0 9999: Python Prometheus exporter library
 dev-python/proselint 0.14.0: A linter for prose
 dev-python/protego 0.4.0: Pure-Python robots.txt parser with support for modern conventions
-dev-python/proton-core 0.7.0 0.7.3: Proton Technologies API wrapper
+dev-python/proton-core 0.7.0 0.7.3 0.7.4: Proton Technologies API wrapper
 dev-python/proton-keyring-linux 0.2.1 0.2.3: Proton Technologies keyring plugins for linux
-dev-python/proton-vpn-api-core 0.46.1 4.19.1 5.5.11 5.8.11: Proton AG VPN Core API
+dev-python/proton-vpn-api-core 0.46.1 4.19.1 5.5.11 5.8.11 6.2.0: Proton AG VPN Core API
 dev-python/proton-vpn-local-agent 1.6.1 1.6.3: Proton VPN local agent written in Rust
 dev-python/proton-vpn-network-manager 0.13.0 0.13.5: Proton VPN Network Manager handler
 dev-python/proxy-py 2.4.10: Python proxy framework
@@ -1248,7 +1248,7 @@ dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to 
 dev-util/gitlab-ci-local-bin 4.43.0 4.47.0 4.56.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
 dev-util/google-antigravity 2.36.0 2.37.0 2.38.0: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.23 1.5.24: Command-line interface for Google's Antigravity agentic development platform
+dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.24 1.5.25: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.7.0 2.8.0 2.9.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
@@ -1419,7 +1419,7 @@ games-util/libtess2 1.0.2: Game and tools oriented refactored version of GLU tes
 games-util/linuxtrack-qt6-wayland 1.4.10 9999: Modernized fork of Linuxtrack headtracking software
 games-util/mangohud 0.8.2-r1 0.8.3 0.8.4 9999: Vulkan and OpenGL overlay for monitoring FPS, sensors, system load and more
 games-util/minigalaxy 1.4.0: A simple GOG client for Linux
-games-util/modrinth-app-bin 0.14.5 0.18.2: Open source launcher letting you play and update your favourite Minecraft mods
+games-util/modrinth-app-bin 0.18.2 0.24.0: Open source launcher letting you play and update your favourite Minecraft mods
 games-util/nsz 5.0.0: Homebrew compatible NSP/XCI compressor/decompressor
 games-util/oversteer 0.8.3 9999: Steering Wheel Manager for Linux
 games-util/protonplus 0.5.19 0.6.8 0.6.9: A modern compatibility tools manager
@@ -1907,7 +1907,7 @@ net-im/sliding-sync 0.99.15 0.99.19: Proxy implementation of MSC3575's sync prot
 net-im/teams-for-linux 2.11.1 2.13.0 2.27.0 2.32.1: Unofficial Microsoft Teams client for Linux. Binary precompiled version
 net-im/tuwunel 1.9.4-r2 2.0.0-r1 2.1.0: High Performance Matrix Homeserver in Rust!
 net-im/vesktop-bin 1.7.0-r2 1.7.1-r2 1.7.2-r2: All-in-one voice and text chat for gamers with Vencord Preinstalled
-net-im/why2 2.6.1: Lightweight, fast and secure chat application powered by WHY2 encryption
+net-im/why2 2.6.2: Lightweight, fast and secure chat application powered by WHY2 encryption
 net-im/zapzap 7.4.5 7.5.1: WhatsApp desktop application written in PyQt6 + PyQt6-WebEngine
 net-im/zendrite 3.9.1 3.10.1 3.11.0: Zendrite is an efficient, reliable, and scalable Matrix homeserver written in Go
 net-im/zulip-desktop-bin 5.13.2: Organized chat for distributed teams
@@ -2029,7 +2029,7 @@ net-proxy/Throne 1.3.0 1.4.2: Qt based cross-platform GUI proxy configuration ma
 net-proxy/byedpi 0.17.2 0.17.3 9999: Bypass DPI SOCKS proxy
 net-proxy/dnss 0.1.1 9999: A small, speedy DNS proxy and bad-stuff-blocker
 net-proxy/gnirehtet 2.5.1-r1: Gnirehtet provides reverse tethering for Android
-net-proxy/ngrok-bin 3.39.11: ngrok is a reverse proxy, firewall, and API gateway
+net-proxy/ngrok-bin 3.39.13: ngrok is a reverse proxy, firewall, and API gateway
 net-proxy/opera-proxy 1.15.0 1.28.0: Standalone Opera VPN proxies client
 net-proxy/shadowsocks-rust 1.22.0: A Rust port of shadowsocks
 net-proxy/snowflake 2.15.3-r1: Pluggable Transport using WebRTC, inspired by Flashproxy
@@ -2045,7 +2045,7 @@ net-vpn/amneziawg-modules 3.0.20260805 3.1.20260812: AmneziaWG Linux kernel modu
 net-vpn/amneziawg-tools 3.0.20260805-r1 3.1.20260812 3.1.20260812-r1: Required tools for AmneziaWG, such as awg(8) and awg-quick(8)
 net-vpn/fastd 22 23: A very small VPN daemon which tunnels IP packets and Ethernet frames over UDP
 net-vpn/mullvadvpn-app 2026.6: Tool used to manage daemon setup
-net-vpn/proton-vpn-gtk-app 4.15.2-r1 4.17.1-r2 4.18.1-r1: Proton VPN GTK app
+net-vpn/proton-vpn-gtk-app 4.15.2-r1 4.17.1-r2 4.18.1-r1 4.20.0: Proton VPN GTK app
 net-vpn/vtun-embedded 3.1.0-r1: Create tunnels over TCP/IP networks with shaping, encryption, and compression
 net-vpn/vtun-ng 3.1.1-r1 3.1.2: Create tunnels over TCP/IP networks with shaping, encryption, and compression
 net-wireless/airspyhf 1.6.8: User mode driver for Airspy HF+

@@ -1,4 +1,4 @@
-BDEPEND=|| ( app-arch/rpm2targz >=app-arch/rpm-4.19.0[lzma(+)] )
+BDEPEND=app-arch/rpm[lzma] || ( app-arch/rpm2targz >=app-arch/rpm-4.19.0[lzma(+)] )
 DEFINED_PHASES=configure install postinst postrm preinst prepare pretend setup unpack
 DESCRIPTION=Unofficial Microsoft Teams client for Linux. Binary precompiled version
 EAPI=8
@@ -13,4 +13,4 @@ RESTRICT=bindist mirror
 SLOT=0
 SRC_URI=amd64? ( https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.32.1/teams-for-linux-2.32.1.x86_64.rpm ) arm64? ( https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.32.1/teams-for-linux-2.32.1.aarch64.rpm )
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	linux-info	efd923656513c879204fec6638eadee5	chromium-2	6be3cf193def84c82ddae5c1f21ddbe5	desktop	e447b5f77146d69797e9f03ff177f3f1	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	estack	c61c368a76fdf3a82fdf8dbaebea3804	rpm	716d8645cb3f94e78951eda6c33e0546	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=b2e8fa4fc053ebf51a0f5b51a022086a
+_md5_=8ac0b917112cccaf65752ae07177a0b8
