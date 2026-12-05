@@ -4,8 +4,9 @@
 EAPI=8
 
 LLVM_COMPAT=({15..21})
+RUST_MIN_VER="1.95"
 
-inherit cargo desktop
+inherit cargo desktop xdg
 
 DESCRIPTION="Access your Wayland/X11 desktop from Monado/WiVRn/SteamVR"
 HOMEPAGE="https://github.com/wlx-team/wayvr"
@@ -32,8 +33,10 @@ REQUIRED_USE="
 IUSE="+openvr +openxr +wayland +X +pipewire +osc"
 
 DEPEND="
+	dev-libs/libinput
+	dev-libs/openssl
 	media-libs/alsa-lib
-	media-libs/shaderc
+	media-libs/dav1d
 	media-libs/fontconfig
 	sys-apps/dbus
 	media-libs/freetype
@@ -58,6 +61,7 @@ DEPEND="
 	)
 "
 BDEPEND="
+	media-libs/shaderc
 	virtual/pkgconfig
 "
 RDEPEND="${DEPEND}"
@@ -66,7 +70,7 @@ src_unpack()
 {
 	cargo_src_unpack
 
-	ln -s "${WORKDIR}/vendor/"* "${CARGO_HOME}/gentoo/"
+	ln -s "${WORKDIR}/vendor/"* "${CARGO_HOME}/gentoo/" || die
 
 	sed -i "${ECARGO_HOME}/config.toml" -e '/source.crates-io/d'  || die
 	sed -i "${ECARGO_HOME}/config.toml" -e '/replace-with = "gentoo"/d'  || die
@@ -94,6 +98,16 @@ src_install()
 	domenu wayvr/wayvr.desktop
 
 	cargo_src_install --frozen --path wayvr
-	#FIXME: wayvrcl fails to install as it tries to use the same features as wayvr itself
+	#FIXME: wayvrctl fails to install as it tries to use the same features as wayvr itself
 	#cargo_src_install --frozen --path wayvrctl
+}
+
+pkg_postinst()
+{
+	xdg_pkg_postinst
+}
+
+pkg_postrm()
+{
+	xdg_pkg_postrm
 }

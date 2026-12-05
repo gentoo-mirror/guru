@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -37,19 +37,18 @@ BDEPEND="app-arch/unzip"
 
 QA_PREBUILT=".*"
 
-PATCHES=(
-	"${FILESDIR}/${PN}-desktop.patch"
-)
-
 src_unpack() {
 	unpack_deb ${A}
 }
 
 src_prepare() {
 	mv "${S}/usr/share/applications/Modrinth App.desktop"\
-		"${S}/usr/share/applications/${PN}.desktop"
+		"${S}/usr/share/applications/${PN}.desktop" || die
 
 	default
+
+	sed -i "s|^Exec=.*|Exec=env MODRINTH_EXTERNAL_UPDATE_PROVIDER=1 /opt/${PN}/${PN} %U|" \
+		"${S}/usr/share/applications/${PN}.desktop" || die
 
 	mv "${S}/usr/bin/ModrinthApp" "${S}/usr/bin/${PN}" || die
 }
