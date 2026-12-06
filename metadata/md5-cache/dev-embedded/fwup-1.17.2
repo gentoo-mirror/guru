@@ -1,0 +1,16 @@
+BDEPEND=virtual/pkgconfig test? ( dev-util/xdelta:3[lzma] ) sys-devel/gnuconfig >=app-portage/elt-patches-20250306 || ( >=dev-build/automake-1.20:1.20 >=dev-build/automake-1.19:1.19 ) || ( >=dev-build/autoconf-2.73:2.73 >=dev-build/autoconf-2.72-r1:2.72 ) >=dev-build/libtool-2.4.7-r3
+DEFINED_PHASES=prepare test
+DEPEND=>=app-arch/libarchive-3.8.11:=[lzma] >=dev-libs/confuse-2.8:=
+DESCRIPTION=Configurable embedded Linux firmware update creator and runner
+EAPI=8
+HOMEPAGE=https://github.com/fwup-home/fwup
+INHERIT=autotools
+IUSE=test
+KEYWORDS=~amd64
+LICENSE=Apache-2.0
+RDEPEND=>=app-arch/libarchive-3.8.11:=[lzma] >=dev-libs/confuse-2.8:= app-arch/zip dev-util/xdelta:3 sys-fs/dosfstools sys-fs/mtools sys-fs/squashfs-tools
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/fwup-home/fwup/archive/refs/tags/v1.17.2.tar.gz -> fwup-1.17.2.tar.gz
+_eclasses_=gnuconfig	b4fa4889c6f586d6b069215a86dd9e53	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	autotools	0bc520f407fb0152b3e41189803c83f7
+_md5_=ab6ebccec975e10ff5a9e96a1522579f
