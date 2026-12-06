@@ -5,7 +5,7 @@ EAPI=8
 
 LLVM_COMPAT=( {17..21} )
 PYTHON_COMPAT=( python3_{13..14} )
-inherit flag-o-matic llvm-r2 multiprocessing python-single-r1
+inherit check-reqs edo flag-o-matic llvm-r2 multiprocessing python-single-r1
 
 DESCRIPTION="A high-level, general-purpose, multi-paradigm, compiled programming language"
 HOMEPAGE="https://www.swift.org"
@@ -108,6 +108,7 @@ BDEPEND="
 "
 
 PKG_PREINST_SWIFT_INTENTIONALLY_SET='true'
+CHECKREQS_DISK_BUILD="17G"
 
 # Adapted from `flag-o-matic.eclass`'s `raw-ldflags`: turns GCC-style flags
 # (`-Wl,-foo`) into Clang-style flags (`-Xlinker -foo`).
@@ -131,6 +132,12 @@ pkg_setup() {
 
 	# Sets up `PATH` to point to the appropriate LLVM toolchain.
 	llvm-r2_pkg_setup
+
+	check-reqs_pkg_setup
+}
+
+pkg_pretend() {
+	check-reqs_pkg_pretend
 }
 
 src_unpack() {
@@ -270,7 +277,9 @@ src_compile() {
 	# * LLVM+Clang; this is the only stage where these are built because as a
 	#   base dependency, their flags never change, and the build products can be
 	#   reused
-	"${S}/swift/utils/build-script" \
+	ebegin "Stage0: building bare swift compiler"
+
+	edo "${S}/swift/utils/build-script" \
 		--verbose-build \
 		--release \
 		--no-assertions \
@@ -286,16 +295,19 @@ src_compile() {
 		--skip-test-cmark \
 		--skip-test-linux \
 		--skip-test-swift \
-		--install-all \
-		|| die
+		--install-all
+
+	eend ${?} "Stage0 failed"
 
 	# stage1:
 	# * Base Swift compiler and driver (bootstrapping from stage0; with macros)
 	# * Base libs: swift-driver depends on llbuild + swiftpm, which depend on
 	#   Foundation + libdispatch + XCTest
+	ebegin "Stage1: bootstrapping base swift compiler from stage0"
+
 	local original_path="${PATH}"
 	export PATH="${S}/stage0/usr/bin:${original_path}"
-	"${S}/swift/utils/build-script" \
+	edo "${S}/swift/utils/build-script" \
 		--verbose-build \
 		--release \
 		--no-assertions \
@@ -314,12 +326,15 @@ src_compile() {
 		--swift-driver --skip-test-swift-driver \
 		--swiftpm --skip-test-swiftpm \
 		--xctest --skip-test-xctest \
-		--install-all \
-		|| die
+		--install-all
+
+	eend ${?} "Stage1 failed"
 
 	# stage2: full Swift toolchain (bootstrapping from stage1)
+	ebegin "Stage2: bootstrapping full swift toolchain using stage1"
+
 	export PATH="${S}/stage1/usr/bin:${original_path}"
-	"${S}/swift/utils/build-script" \
+	edo "${S}/swift/utils/build-script" \
 		--verbose-build \
 		--release \
 		--no-assertions \
@@ -342,10 +357,11 @@ src_compile() {
 		--swiftdocc --skip-test-swiftdocc \
 		--swiftpm --skip-test-swiftpm \
 		--xctest --skip-test-xctest \
-		--install-all \
-		|| die
+		--install-all
 
 	export PATH="${original_path}"
+
+	eend ${?} "Stage2 failed"
 }
 
 src_install() {

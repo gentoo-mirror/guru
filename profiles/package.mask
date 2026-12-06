@@ -18,6 +18,11 @@
 
 # New entries go on top.
 
+# Anna (cybertailor) Vyalkova <cyber+gentoo@sysrq.in> (2026-12-06)
+# Unmaintained in ::guru.
+# Removal on 2027-01-29.
+net-p2p/gridcoin
+
 # Lucio Sauer <watermanpaint@posteo.net> (2026-12-05)
 # Remnants of the Hypr suite, where in the first case, development has
 # ceased upstream two years ago and the second one is unmaintained
@@ -46,47 +51,6 @@ acct-user/whoogle
 # Use net-mail/mox instead
 # Removal on 2026-12-24
 net-mail/mox-bin
-
-# dsaf <ghostyn678+git@gmail.com> (2026-11-01)
-# Archived upstream.
-# No reverse dependencies.
-# Removal on 2026-12-01.
-gui-apps/labwc-tweaks-gtk
-
-# Viorel Munteanu <ceamac@gentoo.org> (2026-11-01)
-# Dependencies of net-misc/maestral, marked for removal.
-# Not used by anything else.
-# Removal on 2026-12-01.
-dev-python/survey
-dev-python/sphinx-paramlinks
-
-# Viorel Munteanu <ceamac@gentoo.org> (2026-11-01)
-# Maestral is archived upstream, does not work with
-# >=dev-python/dropbox-dev-python/dropbox-12.2.2
-# Removal on 2026-12-01.
-net-misc/maestral
-net-misc/maestral-qt
-
-# David Roman <stkw0@disroot.org> (2026-10-31)
-# Unmaintained and/or abandoned. Not compatible with py3.13 or higher
-# Removal after 2026-11-31
-dev-libs/zfp
-dev-python/ascim
-dev-python/asyncinotify
-dev-python/devtools
-
-# Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
-# Hard depend on systemd
-# archived by the owner on May 3, 2026
-# Removal after 2026-11-19
-sys-power/envycontrol
-
-# Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-03)
-# Unmaintained
-# Doesn't build with dev-libs/libcsv::gentoo (requires pkgconfig)
-# Doesn't fetch because it was renamed upstream #975791
-# Removal after 2026-11-03
-dev-db/psequel
 
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
