@@ -76,7 +76,7 @@ src_prepare() {
 	find "${S}" -type d -exec chmod a+rx {} + || die
 	find "${S}" -type f -exec chmod a+r {} + || die
 
-	cd squashfs-root || die
+	cd squashfs-root/usr/lib/logic/ || die
 
 	for f in *.so; do
 		patchelf --set-rpath '$ORIGIN' $f || die
@@ -103,28 +103,25 @@ src_configure() {
 
 src_install() {
 	cd "${S}/squashfs-root" || die
+	(
 
-	insinto /usr/share
-	doins -r ./usr/share/icons
+		local -a toremove=(
+			AppRun
+		)
+		rm -r "${toremove[@]}" || die
 
-	local -a toremove=(
-		.DirIcon
-		AppRun
-		Logic.png
-		usr/lib/libnotify.so.4
-		usr/lib/libXss.so.1
-		usr/lib/libXtst.so.6
+		cd usr/lib/logic || die
+
+		insinto /opt/Logic
+		doins -r ./*
+
+		fperms 4755 /opt/Logic/chrome-sandbox
+		for i in Logic Logic.bin chrome_crashpad_handler *.so*; do
+			fperms +x "/opt/Logic/${i}"
+		done
+
+		doicon -s 1024x1024 resources/linux-x64/LogicIcon.png
+		dosym -r "/opt/Logic/Logic" /usr/bin/Logic
 	)
-	rm -r "${toremove[@]}" || die
-
-	insinto /opt/Logic
-	doins -r ./*
-
-	fperms 4755 /opt/Logic/chrome-sandbox
-	for i in Logic chrome_crashpad_handler *.so* usr/lib/*.so*; do
-		fperms +x "/opt/Logic/${i}"
-	done
-
-	dosym -r "/opt/Logic/Logic" /usr/bin/Logic
 	domenu Logic.desktop
 }
