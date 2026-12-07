@@ -53,11 +53,6 @@ RDEPEND="
 
 QA_PREBUILT="*"
 
-src_unpack() {
-	use amd64 && unpack_deb "equibop_${PV}_amd64.deb"
-	use arm64 && unpack_deb "equibop_${PV}_arm64.deb"
-}
-
 src_prepare() {
 	default
 
@@ -86,8 +81,6 @@ src_install() {
 
 	doins -r "opt/${MY_PN}/locales"
 	doins -r "opt/${MY_PN}/resources"
-
-	fperms +x "opt/${PN}/resources/arrpc/arrpc"
 
 	dosym ../../opt/"${PN}"/"${MY_PN,,}" /usr/bin/"${PN}"
 

@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
+# No 3.15 support in app-crypt/certbot...
 PYTHON_COMPAT=(python3_{13..14})
 
 inherit distutils-r1 pypi
