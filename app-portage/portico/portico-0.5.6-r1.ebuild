@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
@@ -19,8 +19,10 @@ KEYWORDS="~amd64"
 BDEPEND=">=dev-lang/go-1.25.0"
 
 RDEPEND="
+	app-admin/sudo
 	app-eselect/eselect-repository
 	app-portage/gentoolkit
+	sys-apps/portage
 "
 
 src_compile() {
