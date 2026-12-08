@@ -5,9 +5,9 @@ EAPI=8
 
 inherit go-module
 
-DESCRIPTION="Zendrite is a second-generation Matrix homeserver written in Go"
+DESCRIPTION="Zendrite is an efficient, reliable, and scalable Matrix homeserver written in Go"
 HOMEPAGE="
-	https://zendrite.pat-s.me/
+	https://docs.zendrite.xyz/
 	https://codefloe.com/pat-s/zendrite
 "
 

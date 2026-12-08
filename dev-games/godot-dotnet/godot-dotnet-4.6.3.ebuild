@@ -5,7 +5,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 DOTNET_PKG_COMPAT="8.0"
 NUGETS="
 coverlet.collector@6.0.4
@@ -235,7 +235,7 @@ IUSE="
 	+gui pulseaudio raycast speech test +sdl +theora +tools +udev +upnp
 	+vulkan wayland +webp
 "
-REQUIRED_USE="wayland? ( gui )"
+REQUIRED_USE="wayland? ( gui ) tools"
 # TODO: tests still need more figuring out
 RESTRICT="test"
 

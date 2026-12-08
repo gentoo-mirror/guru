@@ -7,17 +7,17 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB en-US es-419 es et fa fi
 		fil fr gu he hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR
 		pt-PT ro ru sk sl sr sv sw ta te th tr uk ur vi zh-CN zh-TW"
 
-inherit chromium-2 desktop optfeature pax-utils shell-completion xdg
+inherit chromium-2 desktop optfeature pax-utils xdg
 
-EXECUTION_ID="4507555968450560"
+EXECUTION_ID="6460267027103744"
 
 MY_PN="${PN#google-}"
-DESCRIPTION="Google Antigravity's Editor view with context-aware agent"
+DESCRIPTION="Google Antigravity 2.0, a dedicated platform to work with agents"
 HOMEPAGE="https://antigravity.google/"
-BASE_URI="https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/${PV}-${EXECUTION_ID}"
+BASE_URI="https://storage.googleapis.com/antigravity-public/antigravity-hub/${PV}-${EXECUTION_ID}"
 SRC_URI="
-	amd64? ( ${BASE_URI}/linux-x64/Antigravity%20IDE.tar.gz -> ${P}_amd64.tar.gz )
-	arm64? ( ${BASE_URI}/linux-arm/Antigravity%20IDE.tar.gz -> ${P}_arm64.tar.gz )
+	amd64? ( ${BASE_URI}/linux-x64/Antigravity.tar.gz -> ${P}_amd64.tar.gz )
+	arm64? ( ${BASE_URI}/linux-arm/Antigravity.tar.gz -> ${P}_arm64.tar.gz )
 "
 S="${WORKDIR}"
 
@@ -25,7 +25,6 @@ S="${WORKDIR}"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
-IUSE="kerberos webkit"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
@@ -63,11 +62,6 @@ RDEPEND="
 	x11-libs/libXScrnSaver
 	x11-libs/pango
 	x11-misc/xdg-utils
-	kerberos? ( app-crypt/mit-krb5 )
-	webkit? (
-		net-libs/libsoup:3.0
-		net-libs/webkit-gtk:4.1
-	)
 "
 
 QA_PREBUILT="*"
@@ -82,7 +76,7 @@ pkg_setup() {
 
 src_unpack() {
 	default
-	mv "Antigravity IDE" "${MY_PN}" || die
+	mv "Antigravity-"* "${MY_PN}" || die
 }
 
 src_prepare() {
@@ -93,14 +87,6 @@ src_prepare() {
 	pushd locales > /dev/null || die
 	chromium_remove_language_paks
 	popd > /dev/null || die
-
-	if ! use kerberos; then
-		rm -r resources/app/node_modules/kerberos || die
-	fi
-
-	if ! use webkit; then
-		rm -r resources/app/extensions/microsoft-authentication || die
-	fi
 }
 
 src_install() {
@@ -109,26 +95,21 @@ src_install() {
 	mkdir -p "${ED}/${AGY_HOME}" || die
 	cp -r . "${ED}/${AGY_HOME}" || die
 
-	pax-mark m "${ED}/${AGY_HOME}/bin/${MY_PN}"
-	fperms 0755 "/${AGY_HOME}/${MY_PN}" "/${AGY_HOME}/bin/${MY_PN}"
-	dosym "/${AGY_HOME}/bin/${MY_PN}" "/usr/bin/${MY_PN}"
+	pax-mark m "${ED}/${AGY_HOME}/${MY_PN}"
+	fperms 0755 "/${AGY_HOME}/${MY_PN}"
+	dosym "/${AGY_HOME}/${MY_PN}" "/usr/bin/${MY_PN}"
 
 	fperms 4711 "/${AGY_HOME}/chrome-sandbox"
 
 	domenu "${FILESDIR}/${MY_PN}.desktop"
-	newicon -s scalable "${ED}/${AGY_HOME}/resources/app/resources/linux/code.png" ${MY_PN}.png
+	newicon -s scalable "${FILESDIR}/${MY_PN}.png" ${MY_PN}.png
 
 	insinto /usr/share/metainfo
 	doins "${FILESDIR}/${MY_PN}.metainfo.xml"
-
-	insinto /usr/share/mime/packages
-	doins "${FILESDIR}/${MY_PN}-workspace.xml"
-
-	newbashcomp "${ED}/${AGY_HOME}/resources/completions/bash/antigravity-ide" antigravity-ide
-	newzshcomp "${ED}/${AGY_HOME}/resources/completions/zsh/_antigravity-ide" _antigravity-ide
 }
 
 pkg_postinst() {
 	xdg_pkg_postinst
+
 	optfeature "desktop notifications" x11-libs/libnotify
 }
