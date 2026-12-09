@@ -1,0 +1,14 @@
+BDEPEND=test? ( || ( dev-lang/python:3.15 dev-lang/python:3.14 dev-lang/python:3.13 ) )
+DEFINED_PHASES=compile install postinst prepare setup test
+DESCRIPTION=Hardened memory allocator from GrapheneOS
+EAPI=8
+HOMEPAGE=https://github.com/GrapheneOS/hardened_malloc
+INHERIT=python-any-r1 toolchain-funcs
+IUSE=test
+KEYWORDS=~amd64
+LICENSE=MIT
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/GrapheneOS/hardened_malloc/archive/refs/tags/2026120400.tar.gz -> hardened_malloc-2026120400.tar.gz
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	python-utils-r1	e45154171a34e8f14a1ea13f5202ce7b	python-any-r1	891415dfe39ad9b41b461f2b86354af0
+_md5_=2a5a1e3460349370f5d85f0071ff6234
