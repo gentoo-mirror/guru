@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,7 +11,7 @@ else
 	KEYWORDS="~amd64"
 fi
 
-inherit linux-info meson
+inherit linux-info meson udev
 
 DESCRIPTION="User-space driver for Asus numpad"
 HOMEPAGE="https://github.com/xytovl/asus-numpad"
@@ -20,12 +20,17 @@ LICENSE="GPL-3"
 SLOT="0"
 
 DEPEND=">=dev-libs/libevdev-1.12.0"
-RDEPEND=${DEPEND}
+RDEPEND="${DEPEND}
+	virtual/udev
+"
+BDEPEND="virtual/pkgconfig"
 
-src_configure() {
-	meson_src_configure
+CONFIG_CHECK="~I2C_CHARDEV"
+
+pkg_postinst() {
+	udev_reload
 }
 
-src_install() {
-	meson_src_install
+pkg_postrm() {
+	udev_reload
 }
