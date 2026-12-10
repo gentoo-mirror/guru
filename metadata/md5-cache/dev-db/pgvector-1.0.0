@@ -1,0 +1,15 @@
+DEFINED_PHASES=compile install prepare setup test
+DEPEND=postgres_targets_postgres19? ( dev-db/postgresql:19=[server] ) postgres_targets_postgres18? ( dev-db/postgresql:18=[server] )
+DESCRIPTION=Open-source vector similarity search for Postgres
+EAPI=8
+HOMEPAGE=https://github.com/pgvector/pgvector
+INHERIT=postgres-multi
+IUSE=postgres_targets_postgres19 postgres_targets_postgres18
+KEYWORDS=~amd64 ~arm64
+LICENSE=POSTGRESQL
+RDEPEND=postgres_targets_postgres19? ( dev-db/postgresql:19=[server] ) postgres_targets_postgres18? ( dev-db/postgresql:18=[server] )
+RESTRICT=test
+SLOT=0
+SRC_URI=https://github.com/pgvector/pgvector/archive/refs/tags/v1.0.0.tar.gz -> pgvector-1.0.0.tar.gz
+_eclasses_=out-of-source-utils	8e5093bd27b7f541a1913271f25d633a	multibuild	83db098a835f71feb71761f72a694aa2	postgres	0dfebce99d79c9e206d224f87e347435	postgres-multi	ccad35d745ce66b41837db8a6ee94601
+_md5_=35399e2d10fb7ffafdea395054dfa791

@@ -1,0 +1,14 @@
+BDEPEND=app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare test
+DEPEND=>=dev-libs/libfmt-12 >=sci-electronics/slang-12.1:= >=sci-electronics/yosys-0.69
+DESCRIPTION=SystemVerilog frontend for Yosys
+EAPI=8
+HOMEPAGE=https://github.com/povik/sv-elab
+INHERIT=cmake
+KEYWORDS=~amd64
+LICENSE=ISC public-domain
+RDEPEND=>=sci-electronics/slang-12.1:= >=sci-electronics/yosys-0.69
+SLOT=0
+SRC_URI=https://github.com/povik/sv-elab/archive/refs/tags/2026-11-24.tar.gz -> yosys-slang-2026.11.24.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6
+_md5_=11dfb099c34ce7ce2e525dde43b70f06
