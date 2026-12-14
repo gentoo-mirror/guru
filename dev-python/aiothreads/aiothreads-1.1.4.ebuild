@@ -19,10 +19,13 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-EPYTEST_PLUGINS=(
-	async-timeout
-	pytest-asyncio
-)
+BDEPEND="
+	test? (
+		>=dev-python/async-timeout-5.0.1[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
 
 src_prepare() {

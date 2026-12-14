@@ -5,12 +5,16 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.88.0"
+RUST_MIN_VER="1.96.0"
 CRATES="
 "
+
+declare -A GIT_CRATES=(
+	[luautf8-rs]='https://github.com/meehl/luautf8-rs;dc74b734e5285108068cf2ffb674c1dc840073c1;luautf8-rs-%commit%'
+)
 LUA_COMPAT=( lua5-1 luajit )
 
-inherit cargo desktop lua-single toolchain-funcs xdg
+inherit cargo desktop lua-single xdg
 
 DESCRIPTION="Cross-platform runtime for Path of Building"
 HOMEPAGE="https://github.com/meehl/rusty-path-of-building"
@@ -27,16 +31,17 @@ fi
 LICENSE="MIT"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MIT
-	MPL-2.0 UoI-NCSA Unicode-3.0 ZLIB
+	Apache-2.0 BSD-2 BSD Boost-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0
+	UoI-NCSA Unicode-3.0 ZLIB
 "
+
 SLOT="0"
 KEYWORDS="~amd64"
 
 REQUIRED_USE="${LUA_REQUIRED_USE}"
 RESTRICT="test"
 
-# lzip requires luajit to build
+# mlua requires luajit
 DEPEND="
 	${LUA_DEPS}
 	dev-lang/luajit:=
@@ -60,35 +65,21 @@ pkg_setup() {
 src_prepare() {
 	default
 
-	sed 's/COMMONFLAGS\s*=.*/COMMONFLAGS = -fPIC $(OS_FLAGS) $(DBG)/' \
-		-i lua/libs/lzip/Makefile || die
+	# Not ideal for HiDPI/multi-monitor users, but beats the alternative...
+	sed '/globals\.set("GetScreenSize"/a \    globals.set("GetVirtualScreenSize", lua.create_function(get_screen_size)?)?;' \
+		-i src/pob/api.rs || die
 }
 
-src_compile() {
-	cargo_src_compile
+src_configure() {
+	local myfeatures=(
+		bundled-luazip
+	)
 
-	pushd lua/libs/lzip >/dev/null || die
-
-	emake \
-		CC="$(tc-getCXX)" \
-		CFLAGS="${CXXFLAGS}" \
-		LDFLAGS="${LDFLAGS}" \
-		LUA_IMPL=luajit
-
-	popd >/dev/null || die
+	cargo_src_configure --no-default-features
 }
 
 src_install() {
 	cargo_src_install
-
-	pushd lua/libs/lzip >/dev/null || die
-
-	emake \
-		DESTDIR="${ED}" \
-		LUA_IMPL=luajit \
-		install
-
-	popd >/dev/null || die
 
 	newicon assets/icon.png ${PN}.png
 

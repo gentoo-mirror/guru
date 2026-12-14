@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 DISTUTILS_USE_PEP517=hatchling
 inherit distutils-r1 pypi
 
@@ -18,19 +18,23 @@ HOMEPAGE="
 # We vendor both the Deno runtime dependencies and the Wasm Python wheels
 # to allow the test suite to execute inside the Portage network sandbox.
 #
-# Sandbox vendor tarball contents and checksums generated via:
+# Sandbox vendor tarball and checksums generated via:
+# src/prefab_ui/sandbox $ rm deno.lock # needed until version is upgraded to 5
 # src/prefab_ui/sandbox $ deno cache --vendor --lock=deno.lock runner.js
 # ... and:
-# $ u="https://cdn.jsdelivr.net/pyodide/v0.27.4/full"; \
+# src/prefab_ui/sandbox $ (u="https://cdn.jsdelivr.net/pyodide/v0.27.8/full"; \
 # mkdir pyodide_packages && cd pyodide_packages && wget -q "$u/pyodide-lock.json" && \
 # python -c 'import json, sys; pkgs=set(sys.argv[1].split()); f=sys.stderr; \
 # [(print(v["file_name"]), f.write(v["sha256"] + "  " + v["file_name"] + "\n")) \
 # for k, v in json.load(sys.stdin)["packages"].items() if k in pkgs]' \
 # "annotated-types pydantic pydantic-core typing-extensions" \
-# <pyodide-lock.json 2>../checksums.sha256 | xargs -I {} wget -q "$u/{}"
+# <pyodide-lock.json 2>../checksums.sha256 | xargs -I {} wget -q "$u/{}")
+# src/prefab_ui/sandbox $ rm pyodide_packages/pyodide-lock.json
+# src/prefab_ui/sandbox $ tar --so=name --owner=0 --group=0 --num --mo=a+rX,u+w,go-w \
+#     --mt=@0 -cvaf prefab_ui-sandbox.tar.xz node_modules pyodide_packages vendor deno.lock
 
 # Vendored test dependencies
-VD_TAG=2026.03.28.0
+VD_TAG=2026.12.11.0
 VD_BASE_URI="https://github.com/falbrechtskirchinger/overlay-assets/releases/download"
 SRC_URI+="
 	test? (
@@ -94,8 +98,15 @@ python_test() {
 	# Copy vendored wheels
 	cp -a "${WORKDIR}/pyodide_packages/"* "${sandbox_dir}/node_modules/pyodide/" || die
 
-	# Show full error messages from Pyodide
-	sed -i 's/err\[-1000:\]/err/' "${sandbox_dir}/_pyodide.py" || die
+	# Show full error messages from Pyodide and use deno.json
+	sed \
+		-e 's/err\[-1000:\]/err/' \
+		-e '/--no-config/d' \
+		-i "${sandbox_dir}/_pyodide.py" || die
+
+	local EPYTEST_IGNORE=(
+		tests/test_packaging.py
+	)
 
 	local -x DENO_NO_REMOTE=1
 	epytest

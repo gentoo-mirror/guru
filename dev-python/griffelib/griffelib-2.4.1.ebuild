@@ -13,12 +13,12 @@ MY_P="${MY_PN}-${PV}"
 
 DESCRIPTION="Signatures for entire Python programs"
 HOMEPAGE="
-	https://mkdocstrings.github.io/griffe
+	https://mkdocstrings.github.io/griffe/
 	https://github.com/mkdocstrings/griffe
 	https://pypi.org/project/griffelib/
 "
 SRC_URI="https://github.com/mkdocstrings/${MY_PN}/archive/${PV}.tar.gz -> ${MY_P}.gh.tar.gz"
-S="${WORKDIR}/${MY_P}"
+S="${WORKDIR}/${MY_P}/packages/griffelib"
 
 LICENSE="ISC"
 SLOT="0"
@@ -28,7 +28,7 @@ KEYWORDS="~amd64 ~arm64"
 BDEPEND="
 	dev-python/pdm-backend[${PYTHON_USEDEP}]
 	test? (
-		>=dev-python/jsonschema-4.17[${PYTHON_USEDEP}]
+		>=dev-python/jsonschema-4.18[${PYTHON_USEDEP}]
 	)
 "
 
@@ -37,18 +37,14 @@ distutils_enable_tests pytest
 
 EPYTEST_IGNORE=(
 	# requires mkdocstrings
-	tests/test_api.py
-	# require griffecli
-	tests/test_cli.py
+	#tests/test_api.py
+	# requires griffecli
 	tests/test_git.py
 )
 
-python_compile() {
-	cd packages/griffelib || die
-	distutils-r1_python_compile
-}
+src_prepare() {
+	distutils-r1_src_prepare
 
-python_install() {
-	cd packages/griffelib || die
-	distutils-r1_python_install
+	# docs/schema.json for tests/test_encoders.py
+	ln -s ../../docs || die
 }

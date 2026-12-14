@@ -1,7 +1,7 @@
 EAPI=8
 
-DISTUTILS_USE_PEP517=poetry
-PYTHON_COMPAT=( python3_{13,14} )
+DISTUTILS_USE_PEP517=hatchling
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1
 

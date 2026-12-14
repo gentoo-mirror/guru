@@ -4,10 +4,10 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
-# See https://github.com/openai/openai-python/blob/main/.stats.yml
-STAINLESS_SPEC_PATH=${PN}/${PN}-b5b621065906a2579dc180db1236ee3b08a4fca9539accc2fbbf88da0ca3923f.yml
+STAINLESS_LOCAL_SPEC=1
+STAINLESS_SPEC_PATH="api_reference/openapi.transformed.yml"
 # See https://github.com/openai/openai-python/blob/main/scripts/mock
 STAINLESS_MOCK_SERVER_VERSION=0.22.1
 STAINLESS_MOCK_SERVER_PACKAGE_JSON="${FILESDIR}/${PN}-2.44.0-mock-server-package.json"
@@ -32,33 +32,33 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
+	>=dev-python/anyio-4.10.0[${PYTHON_USEDEP}]
 	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
-	>=dev-python/httpx-0.23.0[${PYTHON_USEDEP}]
-	>=dev-python/jiter-0.10.0[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.12.0[${PYTHON_USEDEP}]
+	>=dev-python/jiter-0.16.0[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-1.10.13[${PYTHON_USEDEP}]
 	dev-python/sniffio[${PYTHON_USEDEP}]
-	>=dev-python/tqdm-4.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
 "
 
 BDEPEND="
-	dev-python/hatch-fancy-pypi-readme[${PYTHON_USEDEP}]
 	test? (
-		>=dev-python/botocore-1.42.97[${PYTHON_USEDEP}]
-		dev-python/dirty-equals[${PYTHON_USEDEP}]
-		dev-python/distro[${PYTHON_USEDEP}]
-		dev-python/httpx-aiohttp[${PYTHON_USEDEP}]
-		>=dev-python/importlib-metadata-6.7.0[${PYTHON_USEDEP}]
-		>=dev-python/jsonschema-4.23.0[${PYTHON_USEDEP}]
+		>=dev-python/aiohttp-3.14.4[${PYTHON_USEDEP}]
+		>=dev-python/botocore-1.44.13[${PYTHON_USEDEP}]
+		>=dev-python/griffelib-1[${PYTHON_USEDEP}]
+		>=dev-python/multidict-6.9.1[${PYTHON_USEDEP}]
+		>=dev-python/yarl-1.25.1[${PYTHON_USEDEP}]
 	)
 "
 
 EPYTEST_PLUGINS=(
 	inline-snapshot
-	nest-asyncio
 	pytest-{asyncio,xdist}
-	respx
-	time-machine
 )
 distutils_enable_tests pytest
+
+EPYTEST_DESELECT=(
+	# network
+	"tests/test_tls_hostname.py::test_async_tls_verifies_configured_hostname[aiohttp-False]"
+	"tests/test_tls_hostname.py::test_async_tls_verifies_configured_hostname[aiohttp-True]"
+)

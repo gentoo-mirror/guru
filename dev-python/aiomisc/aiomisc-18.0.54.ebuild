@@ -14,7 +14,7 @@ HOMEPAGE="
 	https://pypi.org/project/aiomisc/
 "
 
-MY_COMMIT="22d3bc91f27e1bc0b839f3c907dc07b4022d00bb" # v18.0.26 (untagged, inferred)
+MY_COMMIT="aaabdf33af8ad0a035cf65ee379aabf57cacb42e" # v18.0.54 (untagged, inferred)
 SRC_URI="https://github.com/aiokitchen/${PN}/archive/${MY_COMMIT}.tar.gz -> ${P}.gh.tar.gz"
 S="${WORKDIR}/${PN}-${MY_COMMIT}"
 
@@ -23,20 +23,18 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	>=dev-python/aiothreads-1.0.0[${PYTHON_USEDEP}]
+	>=dev-python/aiothreads-1.1.4[${PYTHON_USEDEP}]
 	>=dev-python/caio-0.9.0[${PYTHON_USEDEP}]
 	>=dev-python/colorlog-6.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	test? (
+		>=dev-python/croniter-2.0[${PYTHON_USEDEP}]
+		>=dev-python/freezegun-0.4.2[${PYTHON_USEDEP}]
 		>=dev-python/rich-12.6[${PYTHON_USEDEP}]
 		>=dev-python/setproctitle-1.3[${PYTHON_USEDEP}]
 	)
 "
-
-PATCHES=(
-	"${FILESDIR}/aiomisc-18.0.26-fix-finalizers-assertion-error.patch"
-)
 
 EPYTEST_PLUGINS=( aiomisc-pytest )
 EPYTEST_XDIST=1
@@ -51,12 +49,6 @@ EPYTEST_IGNORE=(
 	tests/test_dns_server.py # dnslib
 	tests/test_entrypoint.py # various
 	tests/test_raven_service.py # raven
-)
-
-EPYTEST_DESELECT=(
-	# Broken (race conditions)
-	tests/test_thread_pool.py::test_from_thread_channel
-	tests/test_thread_pool.py::test_from_thread_channel_wait_before
 )
 
 pkg_postinst() {

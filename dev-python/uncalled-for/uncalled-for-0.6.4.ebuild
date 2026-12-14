@@ -19,6 +19,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+BDEPEND="
+	test? (
+		>=dev-python/cloudpickle-3.1.3[${PYTHON_USEDEP}]
+	)
+"
+
 EPYTEST_PLUGINS=( pytest-{asyncio,timeout} )
 distutils_enable_tests pytest
 
