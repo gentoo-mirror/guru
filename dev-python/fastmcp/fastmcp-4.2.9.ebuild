@@ -36,9 +36,10 @@ BASE_DEPS="
 
 MCP_DEPS="
 	>=dev-python/exceptiongroup-1.2.2[${PYTHON_USEDEP}]
-	>=dev-python/httpx-0.28.1[${PYTHON_USEDEP}]
-	>=dev-python/mcp-1.24.0[${PYTHON_USEDEP}]
-	>=dev-python/opentelemetry-api-1.20.0[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.5.0[${PYTHON_USEDEP}]
+	>=dev-python/mcp-2.3.0[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-api-1.45.2[${PYTHON_USEDEP}]
+	>=dev-python/pyyaml-6.0[${PYTHON_USEDEP}]
 	>=dev-python/starlette-1.0.1[${PYTHON_USEDEP}]
 "
 
@@ -52,33 +53,39 @@ CLIENT_DEPS="
 	>=dev-python/authlib-1.6.11[${PYTHON_USEDEP}]
 	>=dev-python/cachetools-5.0.0[${PYTHON_USEDEP}]
 	>=dev-python/keyring-25.6.0[${PYTHON_USEDEP}]
-	>=dev-python/py-key-value-aio-0.4.4[${PYTHON_USEDEP}]
+	>=dev-python/py-key-value-aio-0.4.6[${PYTHON_USEDEP}]
 "
 
 # py-key-value-aio[filetree,keyring,memory] from CLIENT_DEPS
+# >=certifi-2026.10.19 (version not in ::gentoo)
 SERVER_DEPS="
 	${MCP_DEPS}
-	>=dev-python/authlib-1.6.11[${PYTHON_USEDEP}]
+	dev-python/certifi[${PYTHON_USEDEP}]
 	>=dev-python/cyclopts-4.0.0[${PYTHON_USEDEP}]
 	>=dev-python/griffelib-2.0.0[${PYTHON_USEDEP}]
-	>=dev-python/joserfc-1.1.0[${PYTHON_USEDEP}]
+	>=dev-python/joserfc-1.7.6[${PYTHON_USEDEP}]
 	>=dev-python/jsonref-1.1.0[${PYTHON_USEDEP}]
+	>=dev-python/jsonschema-4.20.0[${PYTHON_USEDEP}]
 	>=dev-python/jsonschema-path-0.3.4[${PYTHON_USEDEP}]
-	>=dev-python/openapi-pydantic-0.5.1[${PYTHON_USEDEP}]
+	>=dev-python/openapi-pydantic-0.6.0[${PYTHON_USEDEP}]
 	>=dev-python/packaging-24.0[${PYTHON_USEDEP}]
 	>=dev-python/pyperclip-1.9.0[${PYTHON_USEDEP}]
 	>=dev-python/python-multipart-0.0.26[${PYTHON_USEDEP}]
-	>=dev-python/pyyaml-6.0[${PYTHON_USEDEP}]
-	>=dev-python/uncalled-for-0.2.0[${PYTHON_USEDEP}]
+	>=dev-python/uncalled-for-0.6.1[${PYTHON_USEDEP}]
 	>=dev-python/uvicorn-0.35[${PYTHON_USEDEP}]
 	>=dev-python/watchfiles-1.0.0[${PYTHON_USEDEP}]
 	>=dev-python/websockets-15.0.1[${PYTHON_USEDEP}]
+"
+
+TASKS_DEPS="
+	>=dev-python/pydocket-0.29.1[${PYTHON_USEDEP}]
 "
 
 RDEPEND="
 	${BASE_DEPS}
 	${CLIENT_DEPS}
 	${SERVER_DEPS}
+	${TASKS_DEPS}
 "
 
 # TODO fastmcp[anthropic,apps,azure,code-mode,gemini,openai,tasks]
@@ -104,7 +111,7 @@ BDEPEND="
 : ${EPYTEST_TIMEOUT:=10}
 EPYTEST_PLUGINS=(
 	inline-snapshot
-	pytest-{asyncio,env,httpx,timeout}
+	pytest-{asyncio,env,timeout}
 )
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
@@ -121,8 +128,9 @@ src_prepare() {
 }
 
 python_compile() {
+	local d
 	local -x UV_DYNAMIC_VERSIONING_BYPASS=${PV}
-	for d in fastmcp_{slim,remote}; do
+	for d in fastmcp_{slim,remote,events,tasks}; do
 		pushd ${d} >/dev/null || die
 		distutils-r1_python_compile
 		popd >/dev/null || die
@@ -133,6 +141,8 @@ python_test() {
 	local EPYTEST_IGNORE=(
 		# requires pytest-examples
 		tests/docs/test_doc_examples.py
+		tests/docs/test_upgrade_guide_equivalence.py
+		tests/docs/test_upgrade_guide_examples.py
 
 		# requires pydantic-monty
 		tests/experimental/transforms/test_code_mode.py
@@ -143,16 +153,22 @@ python_test() {
 
 		# requires npm package @modelcontextprotocol/conformance@latest
 		tests/conformance/test_conformance.py
+
+		# incompatible with anthropic-2.x
+		tests/client/sampling/handlers/test_anthropic_handler.py
+
+		# maintainer scripts; require git checkout
+		tests/test_public_triage.py
+		tests/test_pbt_coverage.py
 	)
-	local EPYTEST_DESELECT=()
+	local EPYTEST_DESELECT=(
+		# requires pydantic-monty
+		"tests/tasks/server/test_task_catalog_transforms.py::TestNestedCallsRunInForeground::test_code_mode_returns_task_tool_result"
 
-	if [[ ${EPYTHON} == python3.14 ]]; then
-		EPYTEST_DESELECT+=(
-			# fails on Python 3.14 due to changes in functools.partial type hint resolution
-			tests/server/tasks/test_task_tools.py::test_resolve_param_hints_handles_partials
-		)
-	fi
+		# relies on outdated opentelemetry-sdk behavior
+		"tests/telemetry/test_span_attributes.py::test_filtered_attributes_are_not_restored"
+	)
 
-	rm -rf fastmcp_{slim,remote} || die
+	rm -rf fastmcp_{slim,remote,events,tasks} || die
 	epytest
 }

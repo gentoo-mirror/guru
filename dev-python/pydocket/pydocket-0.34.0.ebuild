@@ -15,6 +15,12 @@ HOMEPAGE="
 	https://github.com/chrisguidry/docket
 	https://pypi.org/project/pydocket/
 "
+SRC_URI+="
+	test? (
+		https://raw.githubusercontent.com/chrisguidry/docket/refs/tags/python/v${PV}/conformance/cron-expressions.json
+			-> ${P}-cron-expressions.json
+	)
+"
 
 LICENSE="MIT"
 SLOT="0"
@@ -24,15 +30,16 @@ RDEPEND="
 	>=dev-python/burner-redis-0.1.7[${PYTHON_USEDEP}]
 	>=dev-python/cloudpickle-3.1.1[${PYTHON_USEDEP}]
 	>=dev-python/cronsim-2.6[${PYTHON_USEDEP}]
-	>=dev-python/opentelemetry-api-1.33.0[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-api-1.45.1[${PYTHON_USEDEP}]
 	>=dev-python/prometheus-client-0.21.1[${PYTHON_USEDEP}]
 	>=dev-python/py-key-value-aio-0.3.0[${PYTHON_USEDEP}]
 	>=dev-python/python-json-logger-2.0.7[${PYTHON_USEDEP}]
-	>=dev-python/redis-5[${PYTHON_USEDEP}]
+	>=dev-python/redis-6.2[${PYTHON_USEDEP}]
 	>=dev-python/rich-13.9.4[${PYTHON_USEDEP}]
 	>=dev-python/typer-0.15.1[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.12.0[${PYTHON_USEDEP}]
-	>=dev-python/uncalled-for-0.3.2[${PYTHON_USEDEP}]
+	>=dev-python/uncalled-for-0.6.3[${PYTHON_USEDEP}]
+	>=dev-python/watchfiles-1.1.1[${PYTHON_USEDEP}]
 "
 
 BDEPEND="
@@ -61,6 +68,11 @@ src_prepare() {
 		-e '/--maxprocesses/d' \
 		pyproject.toml || die
 	rm tests/sitecustomize.py || die
+
+	if use test; then
+		mkdir "${WORKDIR}/conformance" || die
+		cp "${DISTDIR}/${P}-cron-expressions.json" "${WORKDIR}/conformance/cron-expressions.json" || die
+	fi
 }
 
 python_test() {
