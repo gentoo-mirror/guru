@@ -412,6 +412,8 @@ app-office/pyspread 2.4: Pyspread is a non-traditional spreadsheet written in Py
 app-office/softmaker-office-nx 1234: SoftMaker Office NX binary package
 app-office/standartnotes-bin 3.183.22: End-to-end encrypted note-taking app, alternative to Evernote
 app-office/wordcraft 0.6.1: WordCraft desktop app
+app-pda/idevicerestore 1.0.0_p20261203: Restore/upgrade firmware of iOS devices
+app-pda/libirecovery 1.4.0: Library and utility to talk to iBoot/iBSS via USB
 app-portage/appswipe 1.2.0: Application for browsing your local Portage repository files
 app-portage/carnage 1.4d 1.5 9999: TUI front-end for Portage and eix
 app-portage/gpkg 1.6.2: Graphical package manager for Gentoo Linux (Portage frontend)
@@ -518,7 +520,7 @@ dev-build/fypp 3.2 3.3: Fypp - Python powered Fortran preprocessor
 dev-build/osc 1.27.1: Command Line Interface to work with an Open Build Service
 dev-build/pdpmake 2.0.4: Public domain POSIX make
 dev-build/qtilitools 0.1.2: Scripts/commands used in the Qtilities organization
-dev-build/xmake 3.1.2 9999: A cross-platform build utility based on Lua
+dev-build/xmake 3.1.3 9999: A cross-platform build utility based on Lua
 dev-cpp/blurhash 0.2.0 0.2.0-r1: C++ blurhash encoder/decoder
 dev-cpp/boxed-cpp 1.4.3: Boxing primitive types in C++
 dev-cpp/cmrc 2.0.1: A Resource Compiler in a Single CMake Script
@@ -905,7 +907,7 @@ dev-python/hid_ups 1.0.1: Python-based library for interpreting UPS HID data
 dev-python/hid_ups_exporter 1.0.1: Python-based library for exporting HID UPS data as metrics for Prometheus
 dev-python/hijridate 2.6.0: Accurate Hijri-Gregorian date converter based on the Umm al-Qura calendar
 dev-python/htmldate 1.11.0: Fast and robust date extraction from web pages
-dev-python/http-ece 1.2.1: Encrypted Content Encoding for HTTP
+dev-python/http-ece 1.2.1 1.2.2: Encrypted Content Encoding for HTTP
 dev-python/http-snapshot 0.1.9: A pytest plugin that snapshots requests made with popular Python HTTP clients
 dev-python/httpx-sse 0.4.3: Consume Server-Sent Event (SSE) messages with HTTPX
 dev-python/i3ipc 2.2.1-r1 2.2.1-r2: An improved Python library to control i3wm and sway
@@ -1047,6 +1049,7 @@ dev-python/pydocket 0.23.1: A distributed background task system for Python func
 dev-python/pydub 0.25.1: Manipulate audio with an simple and easy high level interface
 dev-python/pyee 14.0.0: A rough port of Node.js's EventEmitter to Python with a few tricks of its own
 dev-python/pyfiglet 1.0.2: Pure-python FIGlet implementation
+dev-python/pyforgejo 2.0.7: Client library for accessing the Forgejo API
 dev-python/pyftdi 0.57.2: PyFtdi provides a user-space driver for FTDI devices
 dev-python/pygeotile 1.0.6: Python package to handle tiles and points of different projections
 dev-python/pyghidra 3.2.0: Python interface to Ghidra through JPype
@@ -1218,7 +1221,7 @@ dev-util/bump-my-version 1.2.6 1.2.7 1.3.0: Version bump your Python project
 dev-util/cargo-post 0.1.7: A cargo wrapper that executes a post build script after a successful build
 dev-util/cargo-show-asm 0.2.65: A cargo subcommand that displays the generated assembly of Rust source code
 dev-util/catalyst-lab 1.6.0 1.6.1: An automation tool for building Gentoo release stages and binhost packages
-dev-util/codex 0.177.0 0.177.1: Codex CLI - OpenAI's AI-powered coding agent
+dev-util/codex 0.177.1 0.177.3: Codex CLI - OpenAI's AI-powered coding agent
 dev-util/coq-lsp 0.1.9: Visual Studio Code Extension and Language Server Protocol for Coq
 dev-util/deblob 0.12 0.13 9999: remove binary executables from a directory
 dev-util/distribution-gpg-keys 1.119: Collection of GPG keys used in Linux Distributions
@@ -1245,7 +1248,7 @@ dev-util/ghidra 12.2: Software reverse engineering (SRE) framework
 dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to git-pages
 dev-util/gitlab-ci-local-bin 4.43.0 4.47.0 4.56.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
-dev-util/google-antigravity 2.37.0 2.38.0 2.39.0: Google Antigravity 2.0, a dedicated platform to work with agents
+dev-util/google-antigravity 2.38.0 2.39.0 2.40.0: Google Antigravity 2.0, a dedicated platform to work with agents
 dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.28 1.5.29: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.8.0 2.9.0 2.10.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
@@ -1393,7 +1396,7 @@ games-rpg/open-adventure 1.17 1.18 1.20: Forward-port of the Crowther/Woods Adve
 games-rpg/primordia 3.6.70667: A cyberpunk point-and-click adventure game
 games-rpg/snoot-game 1.12.0: Visual novel parody of Goodbye Volcano High
 games-server/among-sus 20210519: Among Us, but it's a text adventure
-games-simulation/kittenspaceagency-bin 2026.11.25-r5949: A space flight and rocketry simulation
+games-simulation/kittenspaceagency-bin 2026.12.7-r6067: A space flight and rocketry simulation
 games-simulation/youre-the-os 1.11.1 1.11.2 1.12.0: Game where you are a computer's OS and have to manage processes, memory and I/O
 games-strategy/7k-ambition 3.2.16 9999: Seven Kingdoms: Ambition
 games-strategy/gigalomania 1.0.1: Libre clone of Mega-Lo-Mania (original from ~1990), supports original resources
@@ -1572,7 +1575,7 @@ gui-apps/wlsunset 0.4.0 9999: Day/night gamma adjustments for Wayland
 gui-apps/wob 0.15.1-r1 0.16: Lightweight overlay volume/backlight/progress/anything bar for Wayland
 gui-apps/wscreensaver 9999: Xscreensaver screensavers ported to wayland
 gui-apps/wtype 0.4: xdotool type for wayland
-gui-apps/xremap 0.15.19: Key remapper for X11 and Wayland
+gui-apps/xremap 0.15.20: Key remapper for X11 and Wayland
 gui-apps/xwayland-satellite 0.8 0.8.1 0.8.2 0.8.3 0.8.3-r1: Xwayland outside your Wayland
 gui-apps/yambar 1.11.0 9999: Simplistic and highly configurable status panel for X and Wayland
 gui-apps/zapfast 0.21.1 0.21.2 0.21.3 0.22.0: A native WhatsApp client built with Rust and egui
@@ -1692,7 +1695,7 @@ media-libs/glad 2.0.8: Multi-Language Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generato
 media-libs/glee 5.4.0-r3: OpenGL Easy Extension library
 media-libs/grok 11.0.0: World's Leading Open Source JPEG 2000 Codec
 media-libs/imgui 1.89.9-r4 1.91.1 1.91.6 1.91.6-r2 1.92.5 1.92.8-r1: Bloat-free graphical user interface library for C++
-media-libs/implot 0.16-r3 0.17 1.0: Immediate Mode Plotting
+media-libs/implot 0.16-r4 0.17-r1 1.0-r1: Immediate Mode Plotting
 media-libs/libbpg 0.9.8-r1: Better Portable Graphics reference implementation
 media-libs/libunicode 0.6.0 0.7.0 0.8.0: Modern C++20 Unicode library
 media-libs/monado 25.0.0 25.1.0 9999: The open source OpenXR runtime
@@ -1865,7 +1868,7 @@ net-im/Quaternion 0.0.97.1: A Qt-based IM client for Matrix
 net-im/WasIstLos 1.6.5 1.7.0: An unofficial WhatsApp desktop application for Linux
 net-im/abaddon 0.2.3 9999: Alternative Discord client using GTK instead of Electron
 net-im/bbctl 0.13.0 0.15.0: Beeper Bridge Manager
-net-im/beeper 4.3.334 4.3.386: Beeper: Unified Messenger
+net-im/beeper 4.3.386 4.3.418: Beeper: Unified Messenger
 net-im/chatterino 2.5.5 9999: Chat client for https://twitch.tv
 net-im/conduit 0.10.17 0.10.18 9999: Matrix homeserver written in Rust
 net-im/discord-canary-bin 0.0.821: All-in-one voice and text chat
@@ -2144,6 +2147,7 @@ sci-ml/llama-cpp 1.0.0 1.1.0 1.1.1 9999: Port of Facebook's LLaMA model in C/C++
 sci-physics/openmodelica 1.26.0: Open-source Modelica-based modeling and simulation environment
 sci-physics/ovito 3.10.4 3.10.5 3.10.5-r1: Open Visualization Tool
 sec-keys/openpgp-keys-aepaneshnikov 20221210: OpenPGP keys used by Alexander Epaneshnikov
+sec-keys/openpgp-keys-anubis 20261205: OpenPGP keys used to sign Anubis releases
 sec-keys/openpgp-keys-featherwallet 20201209: OpenPGP keys used to sign Feather Wallet releases
 sec-keys/openpgp-keys-google-artifact-registry 20210504: Google Cloud Artifact Registry Automatic Signing Key
 sec-keys/openpgp-keys-monero 0.18.5.4: Monero developer keys
@@ -2235,7 +2239,7 @@ sys-fs/ffmpegfs 2.18 2.50: FUSE-based transcoding filesystem with support from/t
 sys-fs/fstransform 0.9.4: Tool for in-place filesystem conversion
 sys-fs/fsverity-utils 1.6: Userspace utility for file-level integrity/authenticity verification
 sys-fs/gcsfuse 2.11.2: A user-space file system for interacting with Google Cloud Storage
-sys-fs/gdu 5.39.0: Fast disk usage analyzer with console interface written in Go
+sys-fs/gdu 5.39.0 6.0.0: Fast disk usage analyzer with console interface written in Go
 sys-fs/gfs2-utils 3.4.1 3.5.1-r1: Shared-disk cluster file system
 sys-fs/jefferson 0.4.6 0.4.6-r1 0.4.7: JFFS2 filesystem extraction tool
 sys-fs/mdevd 0.1.8.2-r1: small daemon managing kernel hotplug events, similarly to udevd
@@ -2278,7 +2282,7 @@ sys-process/snooze 0.5.1 0.6 9999: Run a command at a particular time
 sys-process/task-spooler 2.0.0 9999: A scheduler for CPU tasks
 sys-process/xe 1.0-r1: Simple xargs and apply replacement with sane defaults
 virtual/crystal-db 0.14-r1 0.15-r1: Virtual for Crystal database drivers
-www-apps/anubis 1.25.0 1.26.2 1.28.2: Weighs the soul of incoming HTTP requests to stop AI crawlers
+www-apps/anubis 1.28.2 1.29.0: Weighs the soul of incoming HTTP requests to stop AI crawlers
 www-apps/byparr 3.0.4 3.0.4-r1: Proxy server to bypass captchas
 www-apps/code-server-bin 4.18.0 4.19.1 4.90.3: VS Code in the browser (binary version with unbundled node and ripgrep)
 www-apps/flaresolverr 3.5.0 3.5.2: Proxy server to bypass Cloudflare protection
