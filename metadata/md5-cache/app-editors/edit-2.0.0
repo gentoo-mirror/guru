@@ -1,0 +1,16 @@
+BDEPEND=virtual/pkgconfig || ( >=dev-lang/rust-bin-1.93.1:* >=dev-lang/rust-1.93.1:* )
+DEFINED_PHASES=compile configure install postinst postrm preinst setup test unpack
+DEPEND=dev-libs/icu
+DESCRIPTION=Microsoft edit
+EAPI=8
+HOMEPAGE=https://github.com/microsoft/edit
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=cargo desktop xdg
+IUSE=debug
+KEYWORDS=~amd64
+LICENSE=MIT Apache-2.0 BSD MIT Unicode-3.0
+RDEPEND=dev-libs/icu
+SLOT=0
+SRC_URI=https://github.com/microsoft/edit/archive/refs/tags/v2.0.0.tar.gz -> edit-2.0.0.tar.gz https://github.com/dilluti0n/gentoo-distfiles/releases/download/edit-2.0.0/edit-2.0.0-crates.tar.xz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	d2da4aa614adc34eea872ca9a6173d0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	cargo	f8a47e4ca9fbceea4d03717afac1261b	desktop	e447b5f77146d69797e9f03ff177f3f1	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=4524eb26a53faf90c4b260ce4ed20e09

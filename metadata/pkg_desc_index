@@ -165,7 +165,7 @@ app-arch/zarchive 0.1.2: Library for creating and reading zstd-compressed file a
 app-backup/blocksync-fast 1.0.3 1.0.4 1.0.6 1.0.7: Fast block device sync with digest, designed to improve block-based backups
 app-backup/btrfs-backup 0.2.4: A program for backup & restoration of btrfs subvolumes
 app-backup/grub-btrfs 4.11-r1 4.12 4.13 9999: Improves Grub by adding btrfs snapshots to the Grub menu
-app-backup/gsnapper 0.3.0: Graphical manager for snapper snapshots, configs and schedules (GTK4/libadwaita)
+app-backup/gsnapper 0.3.1: Graphical manager for snapper snapshots, configs and schedules (GTK4/libadwaita)
 app-backup/kopia 0.23.1: Kopia - Fast And Secure Open-Source Backup
 app-backup/kopia-ui-bin 0.23.1: Kopia - Fast And Secure Open-Source Backup (Electron UI)
 app-backup/pika-backup 0.7.4-r1 0.7.4-r2: Keep your data safe
@@ -225,7 +225,7 @@ app-dicts/rhvoice-ru 2.16 2.17: Russian language support for RHVoice
 app-doc/anarchism 15.3: An anarchist FAQ
 app-doc/openbsd-manpages 8.0: OpenBSD manual pages
 app-doc/stdman 2026.11.13-r1 9999: Formatted C++ stdlib man pages (cppreference)
-app-editors/edit 1.2.0: Microsoft edit
+app-editors/edit 1.2.0 2.0.0: Microsoft edit
 app-editors/emacs-lsp-booster 0.2.1: Emacs LSP performance booster
 app-editors/fresh 0.5.9 0.5.10 0.5.11: Terminal based IDE & text editor: easy, powerful and fast
 app-editors/imhex 1.38.1: A hex editor for reverse engineers, programmers, and eyesight
@@ -269,6 +269,7 @@ app-eselect/eselect-ld 1.0.0: Manage the ld symlink
 app-eselect/eselect-swift 1.0 1.0-r1: Manages Swift symlinks
 app-eselect/eselect-vala 1.0.0: Manage the valac symlink
 app-i18n/fcitx5-lotus 6.0.0-r1 6.1.1 7.0.0: Vietnamese Bamboo input method for Fcitx5 (Lotus branch)
+app-i18n/kime 3.2.0: Korean IME (Rust engine with GTK/Qt/XIM/Wayland frontends)
 app-laptop/clevo-fan-control 0_pre20260722 9999: Fan speed controller for Clevo laptops
 app-laptop/inputactions-ctl 0.9.0.0: InputActions Control Tool
 app-laptop/inputactions-kwin 0.9.2.0 0.9.2.1: KWin plugin for binding keyboard, mouse, touchpad and touchscreen actions
@@ -314,7 +315,7 @@ app-misc/far2l 2.9.0_beta 2.9.1_beta 9999: Linux port of FAR Manager v2
 app-misc/fetch 2.3.0 9999: A donut.c-inspired fetch tool that spins your distro logo in 3D
 app-misc/fetsh 1.8 1.9 9999: A fetch written in POSIX shell without any external commands
 app-misc/fff 2.2: A simple file manager written in bash
-app-misc/fsearch 0.3.2: Fast file search utility, inspired by Everything Search Engine
+app-misc/fsearch 0.3.2 0.3.2-r1: Fast file search utility, inspired by Everything Search Engine
 app-misc/gentodo 0.2.1 1.1.0 1.1.1 9999: Todo program to help enhance your Gentoo workflow
 app-misc/ghq 1.11.2 1.12.0 9999: Remote repository management made easy
 app-misc/github-desktop-bin 3.4.9_rc1: Linux fork of GitHub Desktop
@@ -330,7 +331,7 @@ app-misc/keyd 2.6.0: A key remapping daemon for linux
 app-misc/kloak 0.2.30 0.3.7_p1 9999: A privacy tool that makes keystroke biometrics less effective
 app-misc/kmon 1.6.5 1.7.1: Linux kernel manager and activity monitor
 app-misc/krabby 0.3.0 9999: Print pokemon sprites in your terminal
-app-misc/ledger-live-bin 4.23.0: Manager for the Ledger hardware wallet
+app-misc/ledger-live-bin 4.32.0: Manager for the Ledger hardware wallet
 app-misc/lf 37 38-r1 41 42 9999: Terminal file manager
 app-misc/libation 12.5.3: Libation: Free, open-source Audible library manager
 app-misc/lyfetch 1.1: Small system information script for Linux systems
@@ -881,7 +882,7 @@ dev-python/ezdxf 1.4.4 1.4.5: Python library for creating and manipulating DXF d
 dev-python/factory-boy 3.3.3: Versatile test fixtures replacement based on thoughtbot's factory_bot
 dev-python/fake 0.13.2: Minimalistic, standalone alternative fake data generator with no dependencies
 dev-python/fastapi-sso 0.23.0: FastAPI plugin to enable SSO to most common providers
-dev-python/fastmcp 3.4.3: The fast, Pythonic way to build MCP servers and clients
+dev-python/fastmcp 4.2.9: The fast, Pythonic way to build MCP servers and clients
 dev-python/fastuuid 0.14.0: Python bindings to Rust's UUID library
 dev-python/find-libpython 0.5.1: Finds the libpython associated with the current Python environment
 dev-python/flake8-isort 7.1.0: flake8 plugin that integrates isort
@@ -959,7 +960,8 @@ dev-python/material-color-utilities 0.1.5: Python port of material-color-utiliti
 dev-python/materialyoucolor 9999: Material You color algorithms for python!
 dev-python/mautrix 0.21.1 0.21.2: A Python 3 asyncio Matrix framework
 dev-python/maxminddb 3.2.0: Python MaxMind DB reader extension
-dev-python/mcp 1.28.1: Model Context Protocol SDK
+dev-python/mcp 2.3.0: Model Context Protocol SDK
+dev-python/mcp-types 2.3.0: Model Context Protocol wire types
 dev-python/mdformat 1.0.0: CommonMark compliant Markdown formatter
 dev-python/mdformat-gfm 1.0.0: Mdformat plugin for GitHub Flavored Markdown compatibility
 dev-python/menshen-client 0.2.0: API client for Menshen, the OAuth 2.0 token exchange server
@@ -1040,12 +1042,12 @@ dev-python/psycopg2cffi 2.9.0-r1: Implementation of the psycopg2 module using cf
 dev-python/ptpython 3.0.29: Python REPL build on top of prompt-toolkit
 dev-python/pwdlib 0.3.0: Modern password hashing for Python
 dev-python/py-himitsu 0.0.9 0.0.10: A python client library for himitsu
-dev-python/py-key-value-aio 0.4.5: Async Key-Value Store - A pluggable interface for KV Stores
+dev-python/py-key-value-aio 0.5.0: Async Key-Value Store - A pluggable interface for KV Stores
 dev-python/py-nanoid 0_pre20220201: Python Nanoid
 dev-python/pyclip 0.7.0-r2 9999: Python clipboard module
 dev-python/pydantic-extra-types 2.11.1 2.11.2: Extra Pydantic types
 dev-python/pydispatcher 2.0.7: Multi-producer-multi-consumer signal dispatching mechanism
-dev-python/pydocket 0.23.1: A distributed background task system for Python functions
+dev-python/pydocket 0.34.0: A distributed background task system for Python functions
 dev-python/pydub 0.25.1: Manipulate audio with an simple and easy high level interface
 dev-python/pyee 14.0.0: A rough port of Node.js's EventEmitter to Python with a few tricks of its own
 dev-python/pyfiglet 1.0.2: Pure-python FIGlet implementation
@@ -1108,7 +1110,7 @@ dev-python/pywebview 6.1: A lightweight cross-platform wrapper around a webview 
 dev-python/pyxlsb 1.0.10: Excel 2007+ Binary Workbook (xlsb) reader for Python
 dev-python/questionary 2.1.0 2.1.1: Python library to build pretty command line user prompts
 dev-python/queuelib 1.8.0: Collection of persistent and non-persistent queues for Python
-dev-python/rawji 0.1.0_p20260920: Fujifilm RAF conversion using the camera's own engine over USB
+dev-python/rawji 0.1.0_p20260920 1.1.2: Fujifilm RAF conversion using the camera's own engine over USB
 dev-python/rawpy 0.27.1: Python wrapper for LibRaw, RAW image processing
 dev-python/readability-lxml 0.8.4.1 0.9: Fast html to text parser (article readability tool)
 dev-python/readchar 4.2.1: Python library to read characters and key strokes
@@ -1249,7 +1251,7 @@ dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to 
 dev-util/gitlab-ci-local-bin 4.43.0 4.47.0 4.56.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
 dev-util/google-antigravity 2.38.0 2.39.0 2.40.0: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.28 1.5.29: Command-line interface for Google's Antigravity agentic development platform
+dev-util/google-antigravity-cli 1.3.6 1.4.12 1.5.29 1.5.30: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.8.0 2.9.0 2.10.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
@@ -1445,7 +1447,7 @@ gnome-extra/junction 1.7-r1: Application/browser chooser
 gnome-extra/nautilus-open-any-terminal 0.8.1 0.8.2 0.8.3: A Nautilus extension that adds a context-entry for opening any terminal
 gnome-extra/palette 3.0.0: Colour Palette tool
 gnome-extra/portfolio 0.9.14: A minimalist file manager for those who want to use Linux mobile devices
-gnome-extra/resources 51.0-r4: Keep an eye on system resources (CPU, Memory, GPU, Disk, Network)
+gnome-extra/resources 51.0-r5: Keep an eye on system resources (CPU, Memory, GPU, Disk, Network)
 gnome-extra/vvmplayer 1.4-r1: Visual Voicemail Player
 gnome-extra/wike 3.2.1: Wikipedia Reader for the GNOME Desktop
 gnome-extra/yad 14.1 9999: Display GTK+ dialog boxes from command line or shell scripts
@@ -1663,12 +1665,12 @@ media-gfx/drawy 1.0.2 1.1.0-r1: Your handy, infinite brainstorming tool!
 media-gfx/dustr 0_p20221008 9999: light and interactive tool your crops need
 media-gfx/fontpreview 1.0.6: Highly customizable and minimal font previewer written in bash
 media-gfx/glslViewer 3.2.4: Console-based GLSL live-coding viewer
-media-gfx/grawji 0.9.0: GTK4 frontend for rawji, interactive Fujifilm RAF conversion
+media-gfx/grawji 0.9.1: GTK4 frontend for rawji, interactive Fujifilm RAF conversion
 media-gfx/identity 26.03: Compare images and videos
 media-gfx/mayo 0.10.0: Opensource 3D CAD viewer and converter
 media-gfx/mirage 0.11.2 9999: Fast and simple image viewer based on Python and GTK
 media-gfx/nsxiv 32 33 34 9999: Neo (or New or Not) Simple (or Small or Suckless) X Image Viewer
-media-gfx/oda-file-converter 27.10.0.0: For converting between different versions of .dwg and .dxf
+media-gfx/oda-file-converter 27.11.0.0: For converting between different versions of .dwg and .dxf
 media-gfx/orcaslicer-bin 2.4.2-r1 2.5.3: G-code generator for 3D printers (Bambu, Prusa, Voron, Creality)
 media-gfx/oxvg 0.0.10: Vector image toolchain
 media-gfx/pdf4qt 1.5.3.1 1.6.0.0 9999: Open source PDF WYSIWYG editor based on Qt
@@ -2017,7 +2019,7 @@ net-p2p/fopnu 1.68: P2P file sharing system
 net-p2p/fragments 3.0.1-r1 3.0.1-r2: Fragments is an easy to use BitTorrent client
 net-p2p/gridcoin 5.5.0.0 5.5.1.0: Proof-of-Stake based cryptocurrency that rewards BOINC computation
 net-p2p/ipfs-desktop-bin 0.39.0 0.40.0 0.43.0: A desktop client for IPFS. The IPFS's Native Application
-net-p2p/monero 0.18.5.4-r3 9999: The secure, private, untraceable cryptocurrency
+net-p2p/monero 0.18.5.4-r3 0.18.5.5 9999: The secure, private, untraceable cryptocurrency
 net-p2p/monero-gui-bin 0.18.5.2: An open-source GUI wallet developed by the Monero community
 net-p2p/p2pool 4.18.1-r6: Decentralized pool for Monero mining
 net-p2p/persepolis 5.2.0: Persepolis is a download manager written in Python
@@ -2048,7 +2050,7 @@ net-vpn/fastd 22 23: A very small VPN daemon which tunnels IP packets and Ethern
 net-vpn/mullvadvpn-app 2026.6 2026.7_beta1: Tool used to manage daemon setup
 net-vpn/proton-vpn-gtk-app 4.15.2-r1 4.17.1-r2 4.18.1-r1 4.20.0-r1: Proton VPN GTK app
 net-vpn/vtun-embedded 3.1.0-r1: Create tunnels over TCP/IP networks with shaping, encryption, and compression
-net-vpn/vtun-ng 3.1.1-r1 3.1.2: Create tunnels over TCP/IP networks with shaping, encryption, and compression
+net-vpn/vtun-ng 3.1.2 3.1.3: Create tunnels over TCP/IP networks with shaping, encryption, and compression
 net-wireless/airspyhf 1.6.8: User mode driver for Airspy HF+
 net-wireless/bluetuith 0.2.3 0.2.6 0.2.7 9999: A TUI bluetooth manager for Linux written in Go
 net-wireless/btscreenlocker 1.8.1-r1: Daemon to lock your screen when Bluetooth trusted devices go away
@@ -2383,7 +2385,7 @@ x11-terms/wezterm-nightly-bin 99999999: A GPU-accelerated cross-platform termina
 x11-themes/MoreWaita 50.1 9999: An expanded Adwaita-styled companion icon theme
 x11-themes/adw-gtk3 5.6 5.10 6.5: An unofficial GTK3 port of libadwaita
 x11-themes/adwaita-dark-amoled 9999: GTK-3/4 theme: black background, blue accent
-x11-themes/apple-cursor 2.0.1: Free & Open source macOS Cursors
+x11-themes/apple-cursor 2.0.1-r1: Free & Open source macOS Cursors
 x11-themes/arc-darkest-colors 0_pre20200818 0_pre20201112: Flat, dark-mode theme with transparent elements
 x11-themes/arc-kde 20220908: Port of the popular GTK theme Arc for Plasma 5
 x11-themes/bibata-xcursors 2.0.3 2.0.7: Opensource, compact, and material-designed cursor set
@@ -2404,6 +2406,7 @@ x11-themes/papirus-claws-mail-theme 0_pre20181023 0_pre20201019: Papirus icon th
 x11-themes/phinger-cursors 2.1 2.2: Most likely the most over engineered cursor theme
 x11-themes/phosh-wallpapers 0.41.0 0.42.0: Phosh wallpapers and other artwork
 x11-themes/pop-icon-theme 3.5.0: System76 Pop icon theme for Linux
+x11-themes/posys-cursor-scalable 1.3: Posy's cursor theme, made scalable with SVGs
 x11-themes/qogir-icon-theme 2020.11.22 2025.02.15: A flat colorful design icon theme for linux desktops
 x11-themes/rose-pine-cursors 1.1.0: Soho vibes for your mouse cursor
 x11-themes/solarized-black 1.0: GTK theme Solarized, multiple colors
