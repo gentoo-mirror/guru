@@ -7,13 +7,12 @@
 # @AUTHOR:
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com>
 # @SUPPORTED_EAPIS: 8 9
-# @BLURB: Handle Python SDKs generated via Stainless.
+# @BLURB: Handle Python SDKs generated via Stainless/Castiron.
 # @DESCRIPTION:
 # The stainless-python eclass manages the building and testing of Python SDKs
-# generated via Stainless.
-# It automates fetching the OpenAPI spec, provisioning the steady mock server
-# from local npm packages, and managing the background mock server process
-# lifecycle during tests.
+# generated via Stainless or Castiron.
+# It automates provisioning the steady mock server from local npm packages,
+# and managing the background mock server process lifecycle during tests.
 
 case ${EAPI} in
 	8|9) ;;
@@ -25,32 +24,11 @@ _STAINLESS_PYTHON_ECLASS=1
 
 inherit distutils-r1
 
-# @ECLASS_VARIABLE: STAINLESS_SPEC_BASE_URI
-# @PRE_INHERIT
-# @DESCRIPTION:
-# The base URI for Stainless SDK OpenAPI spec files.
-: "${STAINLESS_SPEC_BASE_URI:=https://storage.googleapis.com/stainless-sdk-openapi-specs}"
-
 # @ECLASS_VARIABLE: STAINLESS_SPEC_PATH
-# @PRE_INHERIT
 # @DEFAULT_UNSET
 # @REQUIRED
 # @DESCRIPTION:
-# If STAINLESS_LOCAL_SPEC is set, the local path to the OpenAPI spec file.
-# If STAINLESS_LOCAL_SPEC is unset, the path of the OpenAPI spec file relative
-# to ${STAINLESS_SPEC_BASE_URI} (deprecated).
-
-# @ECLASS_VARIABLE: STAINLESS_LOCAL_SPEC
-# @PRE_INHERIT
-# @DEFAULT_UNSET
-# @DESCRIPTION:
-# See STAINLESS_SPEC_PATH.
-
-# @ECLASS_VARIABLE: STAINLESS_SPEC_DISTNAME
-# @PRE_INHERIT
-# @DESCRIPTION:
-# The target filename of the OpenAPI spec file in ${DISTDIR}. (deprecated)
-: "${STAINLESS_SPEC_DISTNAME:=${PN}-openapi-spec-${PV}.yml}"
+# The path to the OpenAPI spec file.
 
 # @ECLASS_VARIABLE: STAINLESS_MOCK_SERVER_VERSION
 # @PRE_INHERIT
@@ -111,10 +89,6 @@ STAINLESS_MOCK_SERVER_DISTFILES=()
 # The port the mock server actually bound to.
 
 _stainless_set_globals() {
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		[[ -n ${STAINLESS_SPEC_PATH} ]] ||
-			die "STAINLESS_SPEC_PATH undefined."
-	fi
 	[[ -n ${STAINLESS_MOCK_SERVER_VERSION} ]] ||
 		die "STAINLESS_MOCK_SERVER_VERSION undefined."
 	[[ -n ${STAINLESS_MOCK_SERVER_PACKAGE_JSON} ]] ||
@@ -123,16 +97,8 @@ _stainless_set_globals() {
 	local stdy_base_uri="https://registry.npmjs.org/@stdy"
 	local stdy_pv="${STAINLESS_MOCK_SERVER_VERSION}"
 
-	local spec_src_uri
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		spec_src_uri="${STAINLESS_SPEC_BASE_URI}/${STAINLESS_SPEC_PATH}
-			-> ${STAINLESS_SPEC_DISTNAME}"
-	fi
-
 	SRC_URI="
 		test? (
-			${spec_src_uri}
-
 			${stdy_base_uri}/cli/-/cli-${stdy_pv}.tgz
 				-> stdy-cli-${stdy_pv}.npm.tgz
 
@@ -243,12 +209,18 @@ _stainless_is_mock_server_running() {
 }
 
 # @FUNCTION: _stainless_mock_server_health_check
-# @USAGE:
+# @USAGE: <port>
 # @INTERNAL
 # @DESCRIPTION:
-# Call the mock server health check endpoint.
+# Call the mock server health check endpoint on the given port.
 _stainless_mock_server_health_check() {
-	local base_url="http://127.0.0.1:${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"
+	(( ${#} == 1 )) || die "Usage: ${FUNCNAME} <port>"
+
+	local port="${1}"
+	[[ ${port} =~ ^[1-9][0-9]*$ ]] && (( port <= 65535 )) ||
+		die "${FUNCNAME}: invalid port '${port}'"
+
+	local base_url="http://127.0.0.1:${port}"
 
 	# omit '|| die'; caller checks exit code
 	curl -sf "${base_url}/_x-steady/health" &>/dev/null
@@ -301,7 +273,7 @@ _stainless_wait_for_mock_server() {
 
 			# Confirm startup by connecting to health check endpoint
 			if [[ -n ${STAINLESS_MOCK_SERVER_PORT_ACTUAL} ]]; then
-				if _stainless_mock_server_health_check; then
+				if _stainless_mock_server_health_check "${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"; then
 					ready=1
 					break
 				fi
@@ -323,30 +295,23 @@ _stainless_wait_for_mock_server() {
 }
 
 # @FUNCTION: stainless_start_mock_server
-# @USAGE:
+# @USAGE: <spec_file>
 # @DESCRIPTION:
 # Start the mock server and wait for it to become ready.
 stainless_start_mock_server() {
-	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
-		die "STAINLESS_SPEC_PATH undefined."
+	(( ${#} == 1 )) || die "Usage: ${FUNCNAME} <spec_file>"
 
-	local spec_file
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		spec_file="${DISTDIR}/${STAINLESS_SPEC_DISTNAME}"
-	elif [[ ${STAINLESS_SPEC_PATH} == /* ]]; then
-		spec_file="${STAINLESS_SPEC_PATH}"
-	else
-		spec_file="${S}/${STAINLESS_SPEC_PATH}"
-	fi
-
+	local spec_file="${1}"
 	[[ -f ${spec_file} ]] ||
 		die "OpenAPI spec file not found: ${spec_file}"
 
 	if (( STAINLESS_MOCK_SERVER_PORT != 0 )); then
-		if _stainless_mock_server_health_check; then
+		if _stainless_mock_server_health_check "${STAINLESS_MOCK_SERVER_PORT}"; then
 			die "Mock server address already in use"
 		fi
 	fi
+
+	unset STAINLESS_MOCK_SERVER_PORT_ACTUAL
 
 	einfo "Starting mock server ..."
 
@@ -378,6 +343,8 @@ stainless_stop_mock_server() {
 		kill "${STAINLESS_MOCK_SERVER_PID}" || die
 		wait "${STAINLESS_MOCK_SERVER_PID}" 2>/dev/null
 	fi
+
+	unset STAINLESS_MOCK_SERVER_PID STAINLESS_MOCK_SERVER_PORT_ACTUAL
 }
 
 # @FUNCTION: stainless-python_pkg_setup
@@ -422,9 +389,17 @@ stainless-python_src_unpack() {
 # @DESCRIPTION:
 # Implement the mock server setup, startup, test run, and shutdown logic.
 stainless-python_src_test() {
+	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
+		die "STAINLESS_SPEC_PATH undefined."
+
 	stainless_setup_mock_server
 
-	stainless_start_mock_server
+	local spec_file="${STAINLESS_SPEC_PATH}"
+	if [[ ${spec_file} != /* ]]; then
+		spec_file="${S}/${spec_file}"
+	fi
+
+	stainless_start_mock_server "${spec_file}"
 
 	local -x TEST_API_BASE_URL="http://127.0.0.1:${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"
 	nonfatal distutils-r1_src_test
