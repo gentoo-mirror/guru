@@ -1,7 +1,7 @@
 BDEPEND=>=dev-lang/go-1.26.0 >=dev-lang/go-1.24.11:= app-arch/unzip
-DEFINED_PHASES=compile install test unpack
+DEFINED_PHASES=compile configure install test unpack
 DESCRIPTION=Fast disk usage analyzer with console interface written in Go
-EAPI=8
+EAPI=9
 HOMEPAGE=https://github.com/dundee/gdu
 INHERIT=go-module
 KEYWORDS=~amd64
@@ -9,4 +9,4 @@ LICENSE=Apache-2.0 BSD BSD-2 MIT
 SLOT=0
 SRC_URI=https://github.com/dundee/gdu/archive/v6.0.0.tar.gz -> gdu-6.0.0.tar.gz https://github.com/yamader/gentoo-deps/releases/download/gdu-6.0.0/gdu-6.0.0-deps.tar.xz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	sysroot	4c36abaf94ebd3ab32f8abea9a444121	go-env	45700f9aca0a5bd59e0542b62d40e631	go-module	3d4b6f3f29b3ebdeb708785b3cb1743b
-_md5_=b3e1cee6ec904dffb5d4b5495644adba
+_md5_=a507dea98d51b4e2fc14380178dc2b44

@@ -1,0 +1,12 @@
+DEFINED_PHASES=compile install
+DESCRIPTION=Run gitlab pipelines locally as shell executor or docker executor
+EAPI=9
+HOMEPAGE=https://github.com/firecow/gitlab-ci-local
+INHERIT=shell-completion
+KEYWORDS=~amd64
+LICENSE=MIT
+RESTRICT=strip
+SLOT=0
+SRC_URI=https://github.com/firecow/gitlab-ci-local/releases/download/4.78.0/gitlab-ci-local-linux-amd64.tar.gz -> gitlab-ci-local-bin-4.78.0-amd64.tar.gz
+_eclasses_=shell-completion	42587a281b8b546975e45fad82edcb50
+_md5_=6aeebe2f587432a60e06e238a53106c7

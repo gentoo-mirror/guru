@@ -1,0 +1,15 @@
+BDEPEND=>=dev-lang/go-1.27.0 test? ( dev-libs/olm ) >=dev-lang/go-1.24.11:= app-arch/unzip
+DEFINED_PHASES=compile configure install test unpack
+DESCRIPTION=Zendrite is an efficient, reliable, and scalable Matrix homeserver written in Go
+EAPI=9
+HOMEPAGE=https://docs.zendrite.xyz/ https://codefloe.com/pat-s/zendrite
+INHERIT=go-module
+IUSE=test
+KEYWORDS=~amd64 ~arm64
+LICENSE=AGPL-3+ Apache-2.0 BSD MIT MPL-2.0 ZLIB
+RDEPEND=acct-user/zendrite acct-group/zendrite
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://codefloe.com/pat-s/zendrite/archive/v4.0.0.tar.gz -> zendrite-4.0.0.tar.gz https://github.com/gentoo-golang-dist/zendrite/releases/download/v4.0.0/zendrite-4.0.0-vendor.tar.xz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	sysroot	4c36abaf94ebd3ab32f8abea9a444121	go-env	45700f9aca0a5bd59e0542b62d40e631	go-module	3d4b6f3f29b3ebdeb708785b3cb1743b
+_md5_=d910e3ed65209b2194e5a0f3db92dfeb

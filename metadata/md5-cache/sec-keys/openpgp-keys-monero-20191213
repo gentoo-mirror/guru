@@ -1,0 +1,15 @@
+BDEPEND=app-alternatives/gpg test? ( app-crypt/pgpdump )
+DEFINED_PHASES=compile install test
+DESCRIPTION=OpenPGP keys of Monero developers
+EAPI=8
+HOMEPAGE=https://www.getmonero.org
+INHERIT=sec-keys
+IUSE=test
+KEYWORDS=~amd64
+LICENSE=public-domain
+PROPERTIES=test_network
+RESTRICT=!test? ( test ) test
+SLOT=0
+SRC_URI=https://raw.githubusercontent.com/monero-project/monero/aa9ba3064e4b59f7c378561f2716ca129bc7f846/utils/gpg_keys/binaryfate.asc -> binaryfate_openpgp-keys-monero-20191213.asc
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2	sec-keys	5079b308dfcf0a725867581a89ce52e8
+_md5_=e850055ffd0059944aae5df0c70c5194
