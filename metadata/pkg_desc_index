@@ -126,7 +126,7 @@ app-admin/fatrace 0.20.0: report system wide file access events
 app-admin/gentoo_update 0.2.4: Gentoo Linux updater
 app-admin/git-credential-oauth 0.17.2: A Git credential helper that securely authenticates using OAuth
 app-admin/grub-customizer 5.2.5: A graphical grub2 settings manager
-app-admin/hardinfo2 2.3.1: System Information and Benchmark for Linux Systems
+app-admin/hardinfo2 2.3.7: System Information and Benchmark for Linux Systems
 app-admin/himitsu 0.10-r1 0.11 9999: Secret storage system for Unix, suitable for storing passwords, keys, ...
 app-admin/himitsu-keyring 0.2.0: graphical frontend for managing a Himitsu key store
 app-admin/himitsu-secret-service 0.1: himitsu secret-service integration
@@ -165,7 +165,7 @@ app-arch/zarchive 0.1.2: Library for creating and reading zstd-compressed file a
 app-backup/blocksync-fast 1.0.3 1.0.4 1.0.6 1.0.7: Fast block device sync with digest, designed to improve block-based backups
 app-backup/btrfs-backup 0.2.4: A program for backup & restoration of btrfs subvolumes
 app-backup/grub-btrfs 4.11-r1 4.12 4.13 9999: Improves Grub by adding btrfs snapshots to the Grub menu
-app-backup/gsnapper 0.3.1: Graphical manager for snapper snapshots, configs and schedules (GTK4/libadwaita)
+app-backup/gsnapper 0.3.2: Graphical manager for snapper snapshots, configs and schedules (GTK4/libadwaita)
 app-backup/kopia 0.23.1: Kopia - Fast And Secure Open-Source Backup
 app-backup/kopia-ui-bin 0.23.1: Kopia - Fast And Secure Open-Source Backup (Electron UI)
 app-backup/pika-backup 0.7.4-r1 0.7.4-r2: Keep your data safe
@@ -328,7 +328,7 @@ app-misc/grit 0.3.0: An personal task manager that represents tasks as multitree
 app-misc/infnoise 0.3.3: infinite noise TRNG program
 app-misc/interception-caps2esc 0.3.2: Interception tools plugin switching CAPS and ESC
 app-misc/interception-tools 0.6.8-r2: A minimal composable infrastructure on top of libudev and libevdev
-app-misc/kanata 1.12.0-r1: Multi-layer keyboard customization
+app-misc/kanata 1.12.0-r1 1.13.0: Multi-layer keyboard customization
 app-misc/keyd 2.6.0: A key remapping daemon for linux
 app-misc/kloak 0.2.30 0.3.7_p1 9999: A privacy tool that makes keystroke biometrics less effective
 app-misc/kmon 1.6.5 1.7.1: Linux kernel manager and activity monitor
@@ -419,7 +419,7 @@ app-pda/idevicerestore 1.0.0_p20261203: Restore/upgrade firmware of iOS devices
 app-pda/libirecovery 1.4.0: Library and utility to talk to iBoot/iBSS via USB
 app-portage/appswipe 1.2.0: Application for browsing your local Portage repository files
 app-portage/carnage 1.4d 1.5 9999: TUI front-end for Portage and eix
-app-portage/gpkg 1.7.1: Graphical package manager for Gentoo Linux (Portage frontend)
+app-portage/gpkg 1.8.0: Graphical package manager for Gentoo Linux (Portage frontend)
 app-portage/pacvis 0.4.2: Displays dependency graphs of packages
 app-portage/portage-lostfiles 0.5.6-r1: A simple script to identify files not tracked by Portage package manager
 app-portage/portage-wizard 0.1: A tool to accept licenses in a windows install wizard fashion
@@ -542,6 +542,9 @@ dev-cpp/hydrocarbon 0.1.2: Simple, self-contained C++23 HTTP library
 dev-cpp/indicators 2.3 2.3-r1: Activity indicators for modern C++
 dev-cpp/jacinth 0.1.0: JSON for Postmodern C++
 dev-cpp/mustache 4.1 4.1_p20211210: Mustache implementation for modern C++
+dev-cpp/pajlada-serialize 0.3.0: c++ serialize/deserialize helper functions based on rapidjson
+dev-cpp/pajlada-settings 0.5.1_pre: C++ Settings library
+dev-cpp/pajlada-signals 0.1.3: simple C++ signal library
 dev-cpp/qt-jdenticon 0.3.0_p20240107 0.3.1: Qt5 / C++14 Port of Jdenticon
 dev-cpp/reflection-cpp 0.2.0 0.3.0 0.4.0: Boxing primitive types in C++
 dev-cpp/robotraconteur 1.3.2: Robot Raconteur C++ library with Python bindings
@@ -927,7 +930,7 @@ dev-python/invoke 3.0.3: Pythonic task execution
 dev-python/isosurfaces 0.1.2: Construct isolines/isosurfaces of a 2D/3D scalar field defined by a function
 dev-python/iuliia 0.13.0: Transliterate Cyrillic to Latin in every possible way
 dev-python/jinja2-cli 0.8.2: CLI for Jinja2
-dev-python/jiter 0.20.1: Fast iterable JSON parser
+dev-python/jiter 0.21.0: Fast iterable JSON parser
 dev-python/jplephem 2.23 2.24: Python version of NASA DE4xx ephemerides for Astronomical Alamanac
 dev-python/jpype 1.7.1: Bridge to allow Python programs full access to Java class libraries
 dev-python/json-repair 0.64.10: A package to repair broken json strings
@@ -982,12 +985,12 @@ dev-python/mozilla-django-oidc 5.0.2: Django OpenID Connect library
 dev-python/mpxj 16.2.0: Read/Write project management files (MPP, MSPDI, MPX, PMXML, XER, etc)
 dev-python/msrest 0.7.1: AutoRest swagger generator Python client runtime
 dev-python/mwclient 0.11.0: Unofficial lib for MediaWiki API
-dev-python/nab 0.0.30 0.0.31 0.0.32: PubGrub-based dependency resolver for Python packages
-dev-python/nab-index 0.0.30-r1 0.0.31 0.0.32: Pypi Simple-API client and on-disk cache for nab
-dev-python/nab-markersets 0.0.30 0.0.31 0.0.32: PEP 508 marker algebra, markers as sets of environments
-dev-python/nab-project 0.0.30 0.0.31 0.0.32: Indexed-backed provider, lockfile emitter, and downloader for nab
-dev-python/nab-provider 0.0.30 0.0.31 0.0.32: IO-free resolution core for nab
-dev-python/nab-resolver 0.0.30 0.0.31 0.0.32: Generic PubGrub dependency-resolver core
+dev-python/nab 0.0.34: PubGrub-based dependency resolver for Python packages
+dev-python/nab-index 0.0.34: Pypi Simple-API client and on-disk cache for nab
+dev-python/nab-markersets 0.0.34: PEP 508 marker algebra, markers as sets of environments
+dev-python/nab-project 0.0.34: Indexed-backed provider, lockfile emitter, and downloader for nab
+dev-python/nab-provider 0.0.34: IO-free resolution core for nab
+dev-python/nab-resolver 0.0.34: Generic PubGrub dependency-resolver core
 dev-python/natizon 0.4.7: Pure Python, native ZON (Zig Object Notation) parser and serializer
 dev-python/ndjson 0.3.1: Ndjson with the same interface as the builtin json module
 dev-python/nested-multipart-parser 1.6.0: Parser for nested data in multipart form
@@ -997,15 +1000,15 @@ dev-python/nkdfu 0.2: Python DFU tool for updating Nitrokey firmware
 dev-python/odfdo 3.18.2: Python library for OpenDocument format (ODF)
 dev-python/odsgenerator 1.18.0: Generate an OpenDocument Format .ods file from a .json or .yaml file
 dev-python/odsparsator 1.18.0: Generate a JSON file from an OpenDocument Format .ods file
-dev-python/openai 3.71.0: The official Python library for the openai API
+dev-python/openai 3.74.0: The official Python library for the openai API
 dev-python/openapi-pydantic 0.6.0: Modern, type-safe OpenAPI schemas in Python using Pydantic 1.8+ and 2.x
-dev-python/opentelemetry-exporter-otlp-common 0.66_beta2 0.67_beta1: OpenTelemetry OTLP HTTP export utilities
-dev-python/opentelemetry-exporter-otlp-proto-common 1.45.2 1.46.1: OpenTelemetry Protobuf encoding
-dev-python/opentelemetry-exporter-otlp-proto-grpc 1.45.2 1.46.1: OpenTelemetry Collector Protobuf over gRPC Exporter
-dev-python/opentelemetry-exporter-otlp-proto-http 1.45.2 1.46.1: OpenTelemetry Collector Protobuf over HTTP Exporter
-dev-python/opentelemetry-instrumentation 0.66_beta2 0.67_beta1: Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
-dev-python/opentelemetry-instrumentation-threading 0.66_beta2 0.67_beta1: Thread context propagation support for OpenTelemetry
-dev-python/opentelemetry-proto 1.45.2 1.46.1: OpenTelemetry Python Proto
+dev-python/opentelemetry-exporter-otlp-common 0.66_beta2 0.67_beta1 0.67_beta2: OpenTelemetry OTLP HTTP export utilities
+dev-python/opentelemetry-exporter-otlp-proto-common 1.45.2 1.46.1 1.46.2: OpenTelemetry Protobuf encoding
+dev-python/opentelemetry-exporter-otlp-proto-grpc 1.45.2 1.46.1 1.46.2: OpenTelemetry Collector Protobuf over gRPC Exporter
+dev-python/opentelemetry-exporter-otlp-proto-http 1.45.2 1.46.1 1.46.2: OpenTelemetry Collector Protobuf over HTTP Exporter
+dev-python/opentelemetry-instrumentation 0.66_beta2 0.67_beta1 0.67_beta2: Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
+dev-python/opentelemetry-instrumentation-threading 0.66_beta2 0.67_beta1 0.67_beta2: Thread context propagation support for OpenTelemetry
+dev-python/opentelemetry-proto 1.45.2 1.46.1 1.46.2: OpenTelemetry Python Proto
 dev-python/opentelemetry-semantic-conventions-ai 0.5.2: OpenTelemetry Semantic Conventions for AI applications
 dev-python/osc-placement 4.9.0 4.9.1: OpenStackClient plugin for Placement service
 dev-python/oscrypto 1.3.0-r2: TLS sockets, key generation, encryption, decryption, signing, verification
@@ -1252,8 +1255,8 @@ dev-util/ghidra 12.2: Software reverse engineering (SRE) framework
 dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to git-pages
 dev-util/gitlab-ci-local-bin 4.56.0 4.78.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
-dev-util/google-antigravity 2.40.0 2.41.1 2.41.2: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.4.12 1.5.31 1.5.32: Command-line interface for Google's Antigravity agentic development platform
+dev-util/google-antigravity 2.41.2 2.42.0: Google Antigravity 2.0, a dedicated platform to work with agents
+dev-util/google-antigravity-cli 1.5.32 1.6.0: Command-line interface for Google's Antigravity agentic development platform
 dev-util/google-antigravity-ide 2.9.0 2.10.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
@@ -1438,7 +1441,7 @@ games-util/rusty-path-of-building 0.3.7: Cross-platform runtime for Path of Buil
 games-util/sdl2-gamepad-mapper 0.0.8-r1: GUI application to generate an SDL2 mapping string from a generic controller
 games-util/steamtinkerlaunch 12.12 9999: Wrapper script for Steam custom launch options
 games-util/umu-launcher 1.4.4: Unified launcher for Windows games on Linux
-games-util/xivlauncher 1.4.0: Custom Launcher for Final Fantasy XIV Online (Crossplatform rewrite)
+games-util/xivlauncher 1.4.0-r1: Custom Launcher for Final Fantasy XIV Online (Crossplatform rewrite)
 games-util/xone 0.5.8: Linux kernel driver for Xbox One and Xbox Series X|S accessories
 gnome-extra/Refine 0.9.0: Tweak various aspects of GNOME
 gnome-extra/commit 4.1-r1 4.2 4.3: Commit message editor
@@ -1598,7 +1601,7 @@ gui-wm/beansprout 1.2.0 9999: A tiling window manager for the river Wayland comp
 gui-wm/cage 0.2.1 0.3.0 0.3.1 9999: A Wayland kiosk
 gui-wm/canoe 0.5.1 0.6.2 0.7.0: Canoe, a River window manager implementation in Rust
 gui-wm/kwm 0.3.0 9999: A window manager based on River Wayland compositor
-gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.15 0.19.16 9999: A fast, feature-rich Wayland compositor built on dwl
+gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.15 0.19.16 0.19.17 9999: A fast, feature-rich Wayland compositor built on dwl
 gui-wm/miracle-wm 0.10.1: Tiling Wayland compositor based on Mir
 gui-wm/niri 26.04 9999: Scrollable-tiling Wayland compositor
 gui-wm/phoc 0.50.0 0.52.0 0.53.0: Wayland compositor for mobile phones
@@ -2146,7 +2149,7 @@ sci-misc/ik_llama-cpp 9999: llama.cpp fork with additional SOTA quants and impro
 sci-misc/praat 7.0.02-r1 7.0.03: Doing phonetics by computer
 sci-misc/stable-diffusion-cpp 9999: Diffusion model(SD,Flux,Wan,Qwen Image,Z-Image,...) inference in pure C/C++
 sci-ml/aichat 0.30.0: All-in-one LLM CLI Tool
-sci-ml/llama-cpp 1.0.0 1.1.0 1.1.1 9999: Port of Facebook's LLaMA model in C/C++
+sci-ml/llama-cpp 1.1.1 9999: Port of Facebook's LLaMA model in C/C++
 sci-physics/openmodelica 1.26.0: Open-source Modelica-based modeling and simulation environment
 sci-physics/ovito 3.10.4 3.10.5 3.10.5-r1: Open Visualization Tool
 sec-keys/openpgp-keys-aepaneshnikov 20221210: OpenPGP keys used by Alexander Epaneshnikov
