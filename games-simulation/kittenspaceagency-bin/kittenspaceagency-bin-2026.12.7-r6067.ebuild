@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit desktop
+inherit desktop wrapper
+
+MY_PN="${PN%-bin}"
 
 DESCRIPTION="A space flight and rocketry simulation"
 HOMEPAGE="https://ksa.ahwoo.com"
@@ -26,26 +28,33 @@ RDEPEND="
 	virtual/dotnet-sdk:10.0
 "
 
+QA_PREBUILT="*"
+
 src_prepare() {
 	default
 
 	# scanelf: rpath_security_checks(): Security problem NULL DT_RUNPATH in
 	# /var/tmp/portage/.../libRakNetDLL.so
 	patchelf --remove-rpath libRakNetDLL.so || die
+
+	# This should only be needed when debugging the game.  Since it introduces
+	# an additional dependency (dev-util/lttng-ust), it seems simpler to just
+	# remove it.
+	rm --force libcoreclrtraceptprovider.so || die
 }
 
 src_install() {
-	insinto "/opt/kittenspaceagency"
+	insinto "/opt/${MY_PN}"
 	doins -r .
 
-	exeinto "/opt/kittenspaceagency"
+	exeinto "/opt/${MY_PN}"
 	doexe "KSA"
 	doexe "Brutal.Monitor.Subprocess"
 
-	dobin "${FILESDIR}"/kittenspaceagency
+	make_wrapper ${MY_PN} ./KSA /opt/${MY_PN}
 
-	make_desktop_entry --eapi9 "/usr/bin/kittenspaceagency" \
-		-d "kittenspaceagency" \
+	make_desktop_entry --eapi9 ${MY_PN} \
+		-d "${MY_PN}" \
 		-n "Kitten Space Agency" \
 		-C "${DESCRIPTION}"
 }

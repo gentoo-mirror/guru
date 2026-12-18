@@ -65,7 +65,7 @@ system.threading.tasks.extensions@4.5.4
 system.windows.extensions@6.0.0
 "
 
-inherit dotnet-pkg desktop optfeature xdg
+inherit dotnet-pkg desktop xdg
 
 XIVQL_COMMIT="40ed6e93e7eb73e1c18f4d4871e05f32ab5fd2c6"
 
@@ -101,6 +101,7 @@ RDEPEND="
 	|| ( sys-libs/libunwind llvm-runtimes/libunwind )
 	media-libs/freetype:2
 	media-libs/glu
+	net-misc/aria2
 	x11-libs/libSM
 	dev-libs/glib
 "
@@ -127,5 +128,4 @@ src_install() {
 
 pkg_postinst() {
 	xdg_pkg_postinst
-	optfeature "Patch downloading with aria2" net-misc/aria2
 }

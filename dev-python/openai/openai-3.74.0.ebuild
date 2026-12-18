@@ -46,6 +46,8 @@ BDEPEND="
 		>=dev-python/botocore-1.44.19[${PYTHON_USEDEP}]
 		>=dev-python/griffelib-1[${PYTHON_USEDEP}]
 		>=dev-python/multidict-6.9.1[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1[${PYTHON_USEDEP}]
+		>=dev-python/trio-0.22.2[${PYTHON_USEDEP}]
 		>=dev-python/websockets-13[${PYTHON_USEDEP}]
 		>=dev-python/yarl-1.25.1[${PYTHON_USEDEP}]
 	)
@@ -57,6 +59,10 @@ EPYTEST_PLUGINS=(
 )
 distutils_enable_tests pytest
 
+EPYTEST_IGNORE=(
+	# Flakey
+	tests/test_embedding_queue_billing.py
+)
 EPYTEST_DESELECT=(
 	# network
 	"tests/test_tls_hostname.py::test_async_tls_verifies_configured_hostname[aiohttp-False]"

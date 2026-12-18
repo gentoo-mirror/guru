@@ -9,7 +9,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB en-US es-419 es et fa fi
 
 inherit chromium-2 desktop optfeature pax-utils xdg
 
-EXECUTION_ID="6030960702128128"
+EXECUTION_ID="6194469217894400"
 
 MY_PN="${PN#google-}"
 DESCRIPTION="Google Antigravity 2.0, a dedicated platform to work with agents"
@@ -95,17 +95,17 @@ src_install() {
 	mkdir -p "${ED}/${AGY_HOME}" || die
 	cp -r . "${ED}/${AGY_HOME}" || die
 
-	pax-mark m "${ED}/${AGY_HOME}/${MY_PN}"
-	fperms 0755 "/${AGY_HOME}/${MY_PN}"
-	dosym "/${AGY_HOME}/${MY_PN}" "/usr/bin/${MY_PN}"
+	pax-mark m "${ED}/${AGY_HOME}/${MY_PN}-app"
+	fperms 0755 "/${AGY_HOME}/${MY_PN}-app"
+	dosym "/${AGY_HOME}/${MY_PN}-app" "/usr/bin/${MY_PN}-app"
 
 	fperms 4711 "/${AGY_HOME}/chrome-sandbox"
 
-	domenu "${FILESDIR}/${MY_PN}.desktop"
-	newicon -s scalable "${FILESDIR}/${MY_PN}.png" ${MY_PN}.png
+	domenu "${FILESDIR}/${MY_PN}-app.desktop"
+	newicon -s scalable "${FILESDIR}/${MY_PN}.png" "${MY_PN}-app.png"
 
 	insinto /usr/share/metainfo
-	doins "${FILESDIR}/${MY_PN}.metainfo.xml"
+	doins "${FILESDIR}/${MY_PN}-app.metainfo.xml"
 }
 
 pkg_postinst() {

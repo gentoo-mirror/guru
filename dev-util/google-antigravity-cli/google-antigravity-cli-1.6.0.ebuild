@@ -3,7 +3,7 @@
 
 EAPI=8
 
-EXECUTION_ID="4768735748292608"
+EXECUTION_ID="6289397793030144"
 
 MY_PN="${PN#google-}"
 DESCRIPTION="Command-line interface for Google's Antigravity agentic development platform"

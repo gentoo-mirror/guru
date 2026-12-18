@@ -7,46 +7,16 @@ DESCRIPTION="Chat client for https://twitch.tv"
 HOMEPAGE="https://chatterino.com/"
 
 CERTIFY_COMMIT="a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2"
-DATE_COMMIT="179a6b921ccd6179b5b04dce812a89f71a51b4df"
-EXPECTED_COMMIT="622f7c263958f92ee33428599317b061dde278c3"
-FMT_COMMIT="123913715afeb8a437e6388b4473fcc4753e1c9a"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
 LUA_COMMIT="1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3"
-MAGIC_COMMIT="8b69251a96d755dc9364fdf31c0f4056efdad365"
-MINIAUDIO_COMMIT="877ea4a7c2601c7b0f2a44e83dfac42e6470fea6"
-RAPIDJSON_COMMIT="24b5e7a8b27f42fa16b96fc70aade9106cf7102f"
-SERIALIZE_COMMIT="a3103cdf29f66da243c150b0962a3c20e7d059eb"
-SETTINGS_COMMIT="ddf880fd64e987c6bc71d45e394a96c322c1732d"
-SIGNALS_COMMIT="d5fdf0e823a6cd3153e5982ec9aa40f737f59b21"
-SOL2_COMMIT="2b0d2fe8ba0074e16b499940c4f3126b9c7d3471"
 
 SRC_URI="
 	https://github.com/Chatterino/certify/archive/${CERTIFY_COMMIT}.tar.gz
 		-> ${PN}-certify-${CERTIFY_COMMIT}.tar.gz
-	https://github.com/HowardHinnant/date/archive/${DATE_COMMIT}.tar.gz
-		-> ${PN}-date-${DATE_COMMIT}.tar.gz
-	https://github.com/nonstd-lite/expected-lite/archive/${EXPECTED_COMMIT}.tar.gz
-		-> ${PN}-expected-${EXPECTED_COMMIT}.tar.gz
-	https://github.com/fmtlib/fmt/archive/${FMT_COMMIT}.tar.gz
-		-> ${PN}-fmt-${FMT_COMMIT}.tar.gz
 	https://github.com/Chatterino/libcommuni/archive/${LIBCOMMUNI_COMMIT}.tar.gz
 		-> ${PN}-libcommuni-${LIBCOMMUNI_COMMIT}.tar.gz
 	https://github.com/lua/lua/archive/${LUA_COMMIT}.tar.gz
 		-> ${PN}-lua-${LUA_COMMIT}.tar.gz
-	https://github.com/Neargye/magic_enum/archive/${MAGIC_COMMIT}.tar.gz
-		-> ${PN}-magic-${MAGIC_COMMIT}.tar.gz
-	https://github.com/mackron/miniaudio/archive/${MINIAUDIO_COMMIT}.tar.gz
-		-> ${PN}-miniaudio-${MINIAUDIO_COMMIT}.tar.gz
-	https://github.com/Tencent/rapidjson/archive/${RAPIDJSON_COMMIT}.tar.gz
-		-> ${PN}-rapidjson-${RAPIDJSON_COMMIT}.tar.gz
-	https://github.com/pajlada/serialize/archive/${SERIALIZE_COMMIT}.tar.gz
-		-> ${PN}-serialize-${SERIALIZE_COMMIT}.tar.gz
-	https://github.com/pajlada/settings/archive/${SETTINGS_COMMIT}.tar.gz
-		-> ${PN}-settings-${SETTINGS_COMMIT}.tar.gz
-	https://github.com/pajlada/signals/archive/${SIGNALS_COMMIT}.tar.gz
-		-> ${PN}-signals-${SIGNALS_COMMIT}.tar.gz
-	https://github.com/ThePhD/sol2/archive/${SOL2_COMMIT}.tar.gz
-		-> ${PN}-sol2-${SOL2_COMMIT}.tar.gz
 "
 
 if [[ "${PV}" == "9999" ]]; then
@@ -74,6 +44,7 @@ RESTRICT="mirror"
 
 RDEPEND="
 	dev-libs/openssl:=
+	>=dev-cpp/pajlada-settings-0.5.1_pre
 	dev-qt/qtbase:6[concurrent,gui,network,widgets]
 	dev-qt/qtsvg:6
 	dev-qt/qtimageformats:6
@@ -86,15 +57,26 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	dev-cpp/expected-lite
+	dev-cpp/magic_enum
+	>=dev-cpp/pajlada-serialize-0.3.0
+	>=dev-cpp/pajlada-signals-0.1.3
+	dev-cpp/sol2
+	dev-libs/miniaudio
 	dev-libs/boost:=
+	dev-libs/rapidjson
 "
 BDEPEND="dev-qt/qttools:6[linguist]"
+
+PATCHES=(
+	"${FILESDIR}/${P}-find-system-packages.patch"
+)
 
 pkg_pretend() {
 	if ! test-flag-CXX -std=c++23; then
 		eerror "${P} requires C++23-capable C++ compiler. Your current compiler"
 		eerror "does not seem to support -std=c++23 option. Please upgrade your compiler"
-		eerror "to gcc-11 or an equivalent version supporting C++23."
+		eerror "to gcc-13 or an equivalent version supporting C++23."
 		die "Currently active compiler does not support -std=c++23"
 	fi
 }
@@ -104,18 +86,8 @@ src_unpack() {
 	local pkg
 	local -a pkgs=(
 		certify-${CERTIFY_COMMIT}
-		date-${DATE_COMMIT}
-		expected-${EXPECTED_COMMIT}
-		fmt-${FMT_COMMIT}
 		libcommuni-${LIBCOMMUNI_COMMIT}
 		lua-${LUA_COMMIT}
-		magic-${MAGIC_COMMIT}
-		miniaudio-${MINIAUDIO_COMMIT}
-		rapidjson-${RAPIDJSON_COMMIT}
-		serialize-${SERIALIZE_COMMIT}
-		settings-${SETTINGS_COMMIT}
-		signals-${SIGNALS_COMMIT}
-		sol2-${SOL2_COMMIT}
 	)
 
 	for pkg in "${pkgs[@]}"; do
@@ -130,15 +102,7 @@ src_prepare() {
 	local lib sublib
 	local -a libs=(
 		certify
-		expected-lite
 		libcommuni
-		magic_enum
-		miniaudio
-		rapidjson
-		serialize
-		settings
-		signals
-		sol2
 	)
 
 	for lib in "${libs[@]}"; do
@@ -146,37 +110,19 @@ src_prepare() {
 		ln -sr ../"${lib}"-* ./lib/"${lib}" || die "failed to create symlink for ${lib}"
 	done
 
-	# bundled sublibs for twitch-eventsub-ws lib
-	libs=(
-		date
-		fmt
-	)
-
-	for lib in "${libs[@]}"; do
-		sublib=lib/twitch-eventsub-ws/lib/"${lib}"
-		rmdir "${sublib}" || die "can't remove stubbed libdir: ${lib}"
-		ln -sr ../"${lib}"-* ./"${sublib}" || die "failed to create symlink for ${lib}"
-	done
-	# --
-
 	# bundled lua -- see chatterino2/pull/6495
 	rmdir lib/lua/src || die
 	ln -sr ../lua-* lib/lua/src || die
 
 	# delete ccache detection - already handled by portage
-	sed -i -e '/CCACHE_PROGRAM ccache/,+6d' CMakeLists.txt || die "Sed ccache1 broke !"
-	sed -i -e '/CCACHE_FOUND ccache/,+8d' lib/rapidjson/CMakeLists.txt || "Sed ccache2 broke !"
+	sed -i -e '/CCACHE_PROGRAM ccache/,+6d' CMakeLists.txt || die "Sed ccache broke !"
 
 	# disable doxygen automagic detection
 	# doyxgen doc generation seems anyway broken for now
-	sed -i -e '/find_package(Doxygen)/d' CMakeLists.txt || die "Sed doxygen1 broke !"
-	sed -i -e 's/Build rapidjson documentation." ON/Build rapidjson documentation." OFF/g' \
-		lib/rapidjson/CMakeLists.txt || die "Sed doxygen2 broke !"
+	sed -i -e '/find_package(Doxygen)/d' CMakeLists.txt || die "Sed doxygen broke !"
 
 	# bug 936966
-	sed 's/-Werror[^[:space:])"]*//' -i --follow-symlinks \
-		{src,lib/{magic_enum/test,rapidjson,serialize,settings}}/CMakeLists.txt || \
-			die "Sed Werror broke !"
+	sed 's/-Werror[^[:space:])"]*//' -i src/CMakeLists.txt || die "Sed Werror broke !"
 
 	cmake_src_prepare
 }
@@ -190,8 +136,10 @@ src_configure() {
 		-DCHATTERINO_PLUGINS=$(usex plugins)
 		-DCHATTERINO_SPELLCHECK=$(usex spell)
 		-DCHATTERINO_UPDATER=OFF
+		-DUSE_SYSTEM_MINIAUDIO=ON
 	)
 
+	append-cppflags -I/usr/include/miniaudio
 	use debug || append-cxxflags -DNDEBUG
 
 	cmake_src_configure
