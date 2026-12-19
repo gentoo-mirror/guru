@@ -73,11 +73,13 @@ PATCHES=(
 )
 
 pkg_pretend() {
-	if ! test-flag-CXX -std=c++23; then
-		eerror "${P} requires C++23-capable C++ compiler. Your current compiler"
-		eerror "does not seem to support -std=c++23 option. Please upgrade your compiler"
-		eerror "to gcc-13 or an equivalent version supporting C++23."
-		die "Currently active compiler does not support -std=c++23"
+	if [[ ${MERGE_TYPE} != binary ]]; then
+		if ! test-flag-CXX -std=c++23; then
+			eerror "${P} requires C++23-capable C++ compiler. Your current compiler"
+			eerror "does not seem to support -std=c++23 option. Please upgrade your compiler"
+			eerror "to gcc-13 or an equivalent version supporting C++23."
+			die "Currently active compiler does not support -std=c++23"
+		fi
 	fi
 }
 
@@ -139,7 +141,7 @@ src_configure() {
 		-DUSE_SYSTEM_MINIAUDIO=ON
 	)
 
-	append-cppflags -I/usr/include/miniaudio
+	append-cppflags -I"${ESYSROOT}"/usr/include/miniaudio
 	use debug || append-cxxflags -DNDEBUG
 
 	cmake_src_configure

@@ -16,20 +16,25 @@ S="${WORKDIR}/settings-${SETTINGS_COMMIT}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 DEPEND="
 	dev-cpp/pajlada-signals
 	dev-cpp/pajlada-serialize
 	dev-libs/rapidjson
+	test? ( dev-cpp/gtest )
 "
 RDEPEND="${DEPEND}"
 
 pkg_pretend() {
-	if ! test-flag-CXX -std=c++20; then
-		eerror "${P} requires C++20-capable C++ compiler. Your current compiler"
-		eerror "does not seem to support -std=c++20 option. Please upgrade your compiler"
-		eerror "to gcc-11 or an equivalent version supporting C++20."
-		die "Currently active compiler does not support -std=c++20"
+	if [[ ${MERGE_TYPE} != binary ]]; then
+		if ! test-flag-CXX -std=c++20; then
+			eerror "${P} requires C++20-capable C++ compiler. Your current compiler"
+			eerror "does not seem to support -std=c++20 option. Please upgrade your compiler"
+			eerror "to gcc-11 or an equivalent version supporting C++20."
+			die "Currently active compiler does not support -std=c++20"
+		fi
 	fi
 }
 
@@ -42,7 +47,7 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
-		-DPAJLADA_SETTINGS_BUILD_TESTS=OFF
+		-DPAJLADA_SETTINGS_BUILD_TESTS=$(usex test)
 		-DPAJLADA_SETTINGS_USE_CONAN=OFF
 	)
 

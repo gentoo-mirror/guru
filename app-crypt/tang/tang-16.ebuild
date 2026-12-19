@@ -59,7 +59,7 @@ pkg_postinst() {
 		elog "app-crypt/tang has switched to using upstream systemd scripts which are socket activated"
 		elog "Disable the current unit with \"systemctl disable --now tangd.service\""
 		elog
-		elog "THe socket-activated unit listens on port 80 by default. To change the listening port,"
+		elog "The socket-activated unit listens on port 80 by default. To change the listening port,"
 		elog "create an override unit using \"systemctl edit tangd.socket\""
 	fi
 }

@@ -64,7 +64,7 @@ RDEPEND="
 RESTRICT="!test? ( test )"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-24-cleanup-meson-deprecation-warnings.patch"
+	"${FILESDIR}/${PN}-25-cleanup-meson-deprecation-warnings.patch"
 	"${FILESDIR}/${PN}-24-disable-automagic.patch"
 	"${FILESDIR}/${PN}-24-fix-tests.patch"
 )
