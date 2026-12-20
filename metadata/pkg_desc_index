@@ -227,7 +227,7 @@ app-doc/openbsd-manpages 8.0: OpenBSD manual pages
 app-doc/stdman 2026.11.13-r1 9999: Formatted C++ stdlib man pages (cppreference)
 app-editors/edit 1.2.0 2.0.0: Microsoft edit
 app-editors/emacs-lsp-booster 0.2.1: Emacs LSP performance booster
-app-editors/fresh 0.5.9 0.5.10 0.5.11: Terminal based IDE & text editor: easy, powerful and fast
+app-editors/fresh 0.5.10 0.5.11 0.5.13: Terminal based IDE & text editor: easy, powerful and fast
 app-editors/imhex 1.38.1: A hex editor for reverse engineers, programmers, and eyesight
 app-editors/janus 0.9.8: Simple native GTK text editor with binary editing fallback
 app-editors/kakoune-lsp 22.0.0: Kakoune Language Server Protocol Client
@@ -268,7 +268,7 @@ app-eselect/eselect-bluespec 1.0.2: Manages the /usr/bin/bsc (bluespec) symlink
 app-eselect/eselect-ld 1.0.0: Manage the ld symlink
 app-eselect/eselect-swift 1.0 1.0-r1: Manages Swift symlinks
 app-eselect/eselect-vala 1.0.0: Manage the valac symlink
-app-i18n/fcitx5-lotus 6.0.0-r1 6.1.1 7.0.0 7.1.0: Vietnamese Bamboo input method for Fcitx5 (Lotus branch)
+app-i18n/fcitx5-lotus 6.0.0-r1 6.1.1 7.0.0 7.1.0-r1: Vietnamese Bamboo input method for Fcitx5 (Lotus branch)
 app-i18n/kime 3.2.0: Korean IME (Rust engine with GTK/Qt/XIM/Wayland frontends)
 app-laptop/clevo-fan-control 0_pre20260722 9999: Fan speed controller for Clevo laptops
 app-laptop/inputactions-ctl 0.9.0.0: InputActions Control Tool
@@ -513,14 +513,14 @@ app-voices/rhvoice-arina 4.0: RHVoice voice: arina (ru)
 app-voices/rhvoice-bdl 4.1: RHVoice voice: bdl (en)
 app-voices/rhvoice-clb 4.0: RHVoice voice: clb (en)
 app-voices/rhvoice-slt 4.1: RHVoice voice: slt (en)
-dev-build/buildstream 2.7.0 2.8.1 2.8.2: The software integration tool
-dev-build/buildstream-plugins 2.7.0 2.8.0: A collection of plugins for the BuildStream project
+dev-build/buildstream 2.8.2: The software integration tool
+dev-build/buildstream-plugins 2.8.0: A collection of plugins for the BuildStream project
 dev-build/buildstream-plugins-community 2.3.1 2.5.0: A collection of community maintained plugins for the BuildStream project
 dev-build/cargo-make 0.37.24: Rust task runner and build tool
 dev-build/fobis 3.9.8: FoBiS.py, a Fortran Building System for poor men
 dev-build/fpm 0.12.0-r1 0.14.0: Fortran Package Manager (fpm)
 dev-build/fypp 3.2 3.3: Fypp - Python powered Fortran preprocessor
-dev-build/osc 1.27.1: Command Line Interface to work with an Open Build Service
+dev-build/osc 1.27.1 1.28.0: Command Line Interface to work with an Open Build Service
 dev-build/pdpmake 2.0.4: Public domain POSIX make
 dev-build/qtilitools 0.1.2: Scripts/commands used in the Qtilities organization
 dev-build/xmake 3.1.3 9999: A cross-platform build utility based on Lua
@@ -542,7 +542,7 @@ dev-cpp/hydrocarbon 0.1.2: Simple, self-contained C++23 HTTP library
 dev-cpp/indicators 2.3 2.3-r1: Activity indicators for modern C++
 dev-cpp/jacinth 0.1.0: JSON for Postmodern C++
 dev-cpp/mustache 4.1 4.1_p20211210: Mustache implementation for modern C++
-dev-cpp/pajlada-serialize 0.3.0: c++ serialize/deserialize helper functions based on rapidjson
+dev-cpp/pajlada-serialize 0.3.0 0.3.1: C++ serialize/deserialize helper functions based on rapidjson
 dev-cpp/pajlada-settings 0.5.1_pre: C++ Settings library
 dev-cpp/pajlada-signals 0.1.3: simple C++ signal library
 dev-cpp/qt-jdenticon 0.3.0_p20240107 0.3.1: Qt5 / C++14 Port of Jdenticon
@@ -602,7 +602,7 @@ dev-embedded/arduino-cli 1.0.4 1.1.1 1.3.1: Next-generation arduino command line
 dev-embedded/arduino-ide 2.3.10 2.3.11: Arduino IDE 2.x - A modern open-source IDE for Arduino development
 dev-embedded/bcm2-utils 0.9.8: Utilities for Broadcom-based cable modems
 dev-embedded/esp-coredump 1.15.0 1.16.0 1.18.1: Utility that helps users to retrieve and analyse core dumps
-dev-embedded/esp-idf 5.4.4 5.5.6 6.0.3-r1 6.1 6.1.1: Espressif IoT Development Framework
+dev-embedded/esp-idf 5.5.6 6.0.3-r1 6.1 6.1.1: Espressif IoT Development Framework
 dev-embedded/esp-idf-diag 0.2.0: A tool to gather diagnostic information about the ESP-IDF environment
 dev-embedded/esp-idf-kconfig 2.5.2 3.11.1-r1 3.13.0-r1 3.14.0: Kconfig tooling for esp-idf
 dev-embedded/esp-idf-monitor 1.9.0 1.10.0-r1: Python object-oriented database
@@ -613,7 +613,7 @@ dev-embedded/flip-link 0.1.12: Flips the memory layout of embedded programs to p
 dev-embedded/freertos-gdb 1.0.4: Python module for operating with freeRTOS-kernel objects in GDB
 dev-embedded/fwup 1.16.0 1.17.1 1.17.2: Configurable embedded Linux firmware update creator and runner
 dev-embedded/idf-component-manager 2.4.6 3.0.3 3.1.2-r1: Tool for installing ESP-IDF components
-dev-embedded/imsprog 1.8.6 1.9.2: I2C, MicroWire and SPI EEPROM/Flash chip Programmer
+dev-embedded/imsprog 1.8.6 1.9.2-r1: I2C, MicroWire and SPI EEPROM/Flash chip Programmer
 dev-embedded/mv88e6xxx-dump 0.2.0_pre20210327: Dump information about Marvell mv88e6xxx Ethernet switches
 dev-embedded/nxp-gui-guider 2.0.0 2.0.1: GUI Guider is a user-friendly GUI development tool for LVGL
 dev-embedded/pico-sdk 2.1.1 2.2.0 2.3.0 2.3.1: Libraries and tools for C/C++ development on RP2040 and RP2350 microcontrollers
@@ -672,7 +672,7 @@ dev-lang/uiua 0.18.1: A stack-based array programming language
 dev-lang/wabt 1.0.37: The WebAssembly Binary Toolkit
 dev-libs/M_CLI2 3.2.0: M_CLI2 - parse Unix-like command line arguments from Fortran
 dev-libs/cgicc 3.2.19 3.2.20: A C++ class library for writing CGI applications
-dev-libs/croaring 4.7.0 5.5.5 5.6.1: Roaring bitmaps in C (and C++), with SIMD optimizations
+dev-libs/croaring 4.7.0 5.5.5 5.6.1 5.7.0: Roaring bitmaps in C (and C++), with SIMD optimizations
 dev-libs/cyrus-sasl-xoauth2 0.2: XOAUTH2 mechanism plugin for cyrus-sasl
 dev-libs/discord-rpc 3.4.1: Library for interfacing a game with a locally running Discord desktop client
 dev-libs/dmd_core 0.7.2-r2: Core logic for an AT&T / Teletype DMD 5620 terminal emulator
@@ -807,7 +807,7 @@ dev-python/aiomisc 18.0.59: aiomisc - miscellaneous utils for asyncio
 dev-python/aiomisc-pytest 2.0.0: pytest integration for aiomisc
 dev-python/aiothreads 1.1.4: glue between async and thread worlds
 dev-python/aisuite 0.1.7: Simple, unified interface to multiple Generative AI providers
-dev-python/anthropic 2.22.0: The official Python library for the anthropic API
+dev-python/anthropic 2.23.0: The official Python library for the anthropic API
 dev-python/arpy 2.3.0: Library for accessing ar files
 dev-python/asgi-lifespan 2.1.0-r1: Programmatic startup/shutdown of ASGI apps
 dev-python/asyncpg 0.32.0: An asyncio PostgreSQL driver
@@ -848,7 +848,7 @@ dev-python/cronsim 2.9: Cron expression parser and evaluator
 dev-python/cross-web 0.6.0 0.7.0: A library for working with web frameworks
 dev-python/cryptg 0.6.0 0.6.1: Cryptographic utilities for Telegram
 dev-python/curl-cffi 0.16.3 0.17.0: Python bindings for curl-impersonate
-dev-python/cyclopts 4.23.3 5.7.6: Intuitive, easy CLIs based on type hints
+dev-python/cyclopts 4.23.3 5.7.6 5.8.1: Intuitive, easy CLIs based on type hints
 dev-python/dacite 1.8.1: This module simplifies creation of data classes (PEP 557) from dictionaries
 dev-python/daff 1.4.2: The daff can produce and apply tabular diffs
 dev-python/daiquiri 3.3.0 3.4.0: Library to configure Python logging easily
@@ -965,8 +965,8 @@ dev-python/material-color-utilities 0.1.5: Python port of material-color-utiliti
 dev-python/materialyoucolor 9999: Material You color algorithms for python!
 dev-python/mautrix 0.21.1 0.21.2: A Python 3 asyncio Matrix framework
 dev-python/maxminddb 3.2.0: Python MaxMind DB reader extension
-dev-python/mcp 2.3.0: Model Context Protocol SDK
-dev-python/mcp-types 2.3.0: Model Context Protocol wire types
+dev-python/mcp 2.4.0: Model Context Protocol SDK
+dev-python/mcp-types 2.3.0 2.4.0: Model Context Protocol wire types
 dev-python/mdformat 1.0.0: CommonMark compliant Markdown formatter
 dev-python/mdformat-gfm 1.0.0: Mdformat plugin for GitHub Flavored Markdown compatibility
 dev-python/menshen-client 0.2.0: API client for Menshen, the OAuth 2.0 token exchange server
@@ -1000,7 +1000,7 @@ dev-python/nkdfu 0.2: Python DFU tool for updating Nitrokey firmware
 dev-python/odfdo 3.18.2: Python library for OpenDocument format (ODF)
 dev-python/odsgenerator 1.18.0: Generate an OpenDocument Format .ods file from a .json or .yaml file
 dev-python/odsparsator 1.18.0: Generate a JSON file from an OpenDocument Format .ods file
-dev-python/openai 3.74.0: The official Python library for the openai API
+dev-python/openai 3.74.1: The official Python library for the openai API
 dev-python/openapi-pydantic 0.6.0: Modern, type-safe OpenAPI schemas in Python using Pydantic 1.8+ and 2.x
 dev-python/opentelemetry-exporter-otlp-common 0.66_beta2 0.67_beta1 0.67_beta2: OpenTelemetry OTLP HTTP export utilities
 dev-python/opentelemetry-exporter-otlp-proto-common 1.45.2 1.46.1 1.46.2: OpenTelemetry Protobuf encoding
@@ -1052,7 +1052,7 @@ dev-python/py-nanoid 0_pre20220201: Python Nanoid
 dev-python/pyclip 0.7.0-r2 9999: Python clipboard module
 dev-python/pydantic-extra-types 2.11.1 2.11.2: Extra Pydantic types
 dev-python/pydispatcher 2.0.7: Multi-producer-multi-consumer signal dispatching mechanism
-dev-python/pydocket 0.36.1: A distributed background task system for Python functions
+dev-python/pydocket 0.36.1 0.36.2: A distributed background task system for Python functions
 dev-python/pydub 0.25.1: Manipulate audio with an simple and easy high level interface
 dev-python/pyee 14.0.0: A rough port of Node.js's EventEmitter to Python with a few tricks of its own
 dev-python/pyfiglet 1.0.2: Pure-python FIGlet implementation
@@ -1077,7 +1077,7 @@ dev-python/pyproject2ebuild 0.0.3: Convert pyproject.toml to Gentoo ebuilds auto
 dev-python/pyrefly 1.5.1 1.5.2 1.5.3: A fast type checker and language server for Python with powerful IDE features
 dev-python/pyright 1.1.414: Static type checker for Python
 dev-python/pyrime 0.0.7: rime for python
-dev-python/pyroaring 1.1.0 1.2.0: Python wrapper for the C library CRoaring
+dev-python/pyroaring 1.1.0 1.2.0 1.2.0-r1: Python wrapper for the C library CRoaring
 dev-python/pysdl3 0.9.9_beta1: A pure Python wrapper for SDL3
 dev-python/pysnooper 1.2.1 1.2.3: Never use print for debugging again
 dev-python/pystardict 0.8-r1: Library for manipulating StarDict dictionaries from within Python
@@ -1149,7 +1149,7 @@ dev-python/sphinxcontrib-katex 0.9.11: KaTeX Sphinx extension for rendering of m
 dev-python/sphinxext-opengraph 0.13.0: Sphinx extension to generate unique OpenGraph metadata
 dev-python/sphinxnotes-mock 1.1: Sphinx extension for mocking directives and roles without modifying documents
 dev-python/sqlmodel 0.0.38: SQL databases in Python, designed for simplicity, compatibility, and robustness
-dev-python/sse-starlette 3.4.3 3.4.4: Server-Sent Events for Starlette and FastAPI
+dev-python/sse-starlette 3.4.4 4.0.1: Server-Sent Events for Starlette and FastAPI
 dev-python/standardwebhooks 1.4.2: Standard Webhooks
 dev-python/starkbank-ecdsa 2.2.0-r1: A lightweight and fast pure python ECDSA library
 dev-python/steam 2.0.0-r1: Python package for interacting with Steam
@@ -1218,6 +1218,9 @@ dev-tex/tabularray 2025.11.27: Typeset tabulars and arrays with LATEX3
 dev-tex/tectonic 0.15.0 0.15.0-r1 0.17.0: A modernized, complete, embeddable TeX/LaTeX engine
 dev-util/DirectXShaderCompiler 1.8.2502 1.8.2505: Microsoft DirectX Shader Compiler which is based on LLVM/Clang
 dev-util/addlicense 1.2.0: A program which ensures source code files have copyright license headers
+dev-util/antigravity-app 2.42.0: Google's dedicated platform to orchestrate autonomous agents
+dev-util/antigravity-cli 1.6.1: Google's terminal-first surface to interact with agents
+dev-util/antigravity-ide 2.10.0: Google's AI-powered editor with a context-aware, configurable agent
 dev-util/bash-language-server 5.3.3 5.4.0 5.4.2 5.4.3 5.6.0: A language server for Bash
 dev-util/bats-assert 2.2.0: Common assertions for Bats
 dev-util/bats-support 0.3.0: Supporting library for Bats test helpers
@@ -1255,9 +1258,6 @@ dev-util/ghidra 12.2: Software reverse engineering (SRE) framework
 dev-util/git-pages-cli 1.10.1: Command-line application for publishing sites to git-pages
 dev-util/gitlab-ci-local-bin 4.56.0 4.78.0: Run gitlab pipelines locally as shell executor or docker executor
 dev-util/go-task 3.53.1 3.54.0: A task runner / simpler Make alternative written in Go
-dev-util/google-antigravity 2.41.2 2.42.0: Google Antigravity 2.0, a dedicated platform to work with agents
-dev-util/google-antigravity-cli 1.5.32 1.6.0: Command-line interface for Google's Antigravity agentic development platform
-dev-util/google-antigravity-ide 2.9.0 2.10.0: Google Antigravity's Editor view with context-aware agent
 dev-util/grok-build 1.0.41 1.0.45: SpaceXAI's coding agent harness and TUI
 dev-util/gshards 0.2 0.2-r1: Small helper tools to aid installing Crystal packages in Gentoo
 dev-util/hare-update 0.26.0.0-r1 9999: assist in upgrading a codebase to a newer Hare release
@@ -1309,7 +1309,7 @@ dev-util/termux-language-server 0.0.31-r1 0.1.8: A language server for some spec
 dev-util/tflint-bin 0.43.0 0.46.0: A Pluggable Terraform Linter
 dev-util/tinyxxd 1.3.16 1.3.17 9999: Drop-in replacement and standalone version of xxd
 dev-util/tokei 12.1.2 13.0.0 14.0.0 15.0.0 9999: Count your code, quickly
-dev-util/tombi 1.11.4 1.12.0: TOML Formatter / Linter / Language Server
+dev-util/tombi 1.12.0 1.12.1: TOML Formatter / Linter / Language Server
 dev-util/topiary 0.7.3: CLI app for Topiary, the universal code formatter
 dev-util/typescript-language-server 4.1.2 4.3.3 5.1.3: TypeScript & JavaScript Language Server
 dev-util/u-config 0.34.0 0.35.0 9999: Lean and mean pkg-config replacement
@@ -1333,7 +1333,7 @@ dev-vcs/gitcomet 0.3.0 0.3.4 0.3.5 0.3.6: GitComet is user interface for GIT wor
 dev-vcs/gitkay 1.2.0: A fast, native Wayland git history viewer — gitk, but okay
 dev-vcs/gitqlient 1.6.3 9999: Multi-platform Git client written with Qt
 dev-vcs/got 0.127 0.128 0.131: Version control system prioritizing ease of use over flexibility
-dev-vcs/lazygit 0.66.2-r1 0.66.3 0.67.0 9999: Simple terminal UI for git commands
+dev-vcs/lazygit 0.66.3-r1 0.67.0-r1 0.68.0-r1 9999: Simple terminal UI for git commands
 dev-vcs/llm-git 5.4.0-r1 6.0.2: AI-powered git commit message generator using LLMs via OpenAI-compat APIs
 dev-vcs/pijul 1.0.0_beta9 1.0.0_beta15 1.0.0_beta24: A distributed version control system based on a theory of patches
 dev-zig/zls 0.10.0-r2 0.15.0 0.16.0 0.17.0 9999: Non-official language server for Zig
@@ -1351,6 +1351,7 @@ games-action/netrek-brmh 2.6.1: brmh client for netrek
 games-action/netrek-cow 3.3.2: cow client for netrek
 games-action/technic-launcher 4.768 4.822: Minecraft launcher for community-made modpacks on the Technic Platform
 games-arcade/SpaceCadetPinball 2.0 2.0.1 2.1.0 9999: Decompilation of 3D Pinball for Windows - Space Cadet
+games-arcade/lbreakouthd 1.2.4: Scaleable remake of LBreakout2 : Breakout clone written with the SDL2 library
 games-arcade/opensurge 0.6.1.2 9999: fun 2D retro platformer inspired by old-school Sonic games
 games-arcade/shiromino 0.2.1: fast-paced puzzle game with roots in the arcade
 games-arcade/taisei 1.4.5 1.4.6 9999: Clone of the Touhou series, written in C using SDL/OpenGL/OpenAL
@@ -1397,7 +1398,7 @@ games-puzzle/krank 8: Little casual game
 games-puzzle/superflu-riteurnz 1.5.5: Artisanal video-game about Superflu, the useless super-hero
 games-puzzle/superflu-riteurnz-data 12: Artisanal video-game about Superflu, the useless super-hero (data files)
 games-puzzle/xdemineur 2.1.1-r1: Minesweeper clone for the X11 windowing system
-games-roguelike/ShatteredPD 4.0.2: A traditional roguelike dungeon crawler
+games-roguelike/ShatteredPD 4.0.4: A traditional roguelike dungeon crawler
 games-roguelike/cataclysm-dda 0h-r1 9999: A turn-based survival game set in a post-apocalyptic world
 games-rpg/open-adventure 1.17 1.18 1.20: Forward-port of the Crowther/Woods Adventure 2.5
 games-rpg/primordia 3.6.70667: A cyberpunk point-and-click adventure game
@@ -1419,7 +1420,7 @@ games-util/gamehub 0.16.3.2-r2: GameHub is a unified library for all your games
 games-util/goverlay 1.2: Graphical UI to help manage Linux game overlays (MangoHud)
 games-util/grapejuice 7.20.12 9999: A Wine+Roblox management application
 games-util/hid-nintendo 3.2_p20220722 9999: A Nintendo HID kernel module
-games-util/hydra-launcher-bin 3.9.9 4.0.1 4.0.2 4.1.1: Open-source gaming platform and launcher
+games-util/hydra-launcher-bin 5.0.2: Open-source gaming platform and launcher (native Hydra Neo build)
 games-util/input-remapper 2.2.1 9999: A tool to change and program the mapping of your input device buttons
 games-util/itch-bin 25.5.1-r2 26.1.9: itch.io game browser, installer and launcher
 games-util/legendary 0.20.34-r2: A free and open-source replacement for the Epic Games Launcher
@@ -1490,7 +1491,7 @@ gui-apps/dosage 2.1.9 2.1.10: Keep track of your treatments
 gui-apps/espanso 2.3.0 2.4.0 2.4.1: Cross-platform Text Expander written in Rust
 gui-apps/eww 0.6.0-r3 9999: Elkowars Wacky Widgets is a standalone widget system made in Rust
 gui-apps/fnott 1.7.1 1.8.0 9999: Keyboard driven and lightweight Wayland notification daemon
-gui-apps/fuzzel 1.13.1 1.14.1 1.15.0: Application launcher for wlroots based Wayland compositors
+gui-apps/fuzzel 1.14.1 1.15.0 1.15.1: Application launcher for wlroots based Wayland compositors
 gui-apps/fyi 1.0.4 9999: A notify-send alternative
 gui-apps/gcolor3 2.4.0: A simple color chooser written in GTK3
 gui-apps/gradience 0.4.1: Change the look of Adwaita with ease
@@ -1601,7 +1602,7 @@ gui-wm/beansprout 1.2.0 9999: A tiling window manager for the river Wayland comp
 gui-wm/cage 0.2.1 0.3.0 0.3.1 9999: A Wayland kiosk
 gui-wm/canoe 0.5.1 0.6.2 0.7.0: Canoe, a River window manager implementation in Rust
 gui-wm/kwm 0.3.0 9999: A window manager based on River Wayland compositor
-gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.15 0.19.16 0.19.17 9999: A fast, feature-rich Wayland compositor built on dwl
+gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.17 0.19.18 9999: A fast, feature-rich Wayland compositor built on dwl
 gui-wm/miracle-wm 0.10.1: Tiling Wayland compositor based on Mir
 gui-wm/niri 26.04 9999: Scrollable-tiling Wayland compositor
 gui-wm/phoc 0.50.0 0.52.0 0.53.0: Wayland compositor for mobile phones
@@ -1616,7 +1617,7 @@ kde-misc/katemark 0.4.6: A Kate Markdown side panel plugin (katdown fork)
 kde-misc/kcgroups-dmemcg 0.1: KDE library to manipulate cgroups and boost foreground apps, with dmem cgroup support
 kde-misc/kio-gemini 20250730: Gemini KIO worker
 kde-misc/plasma-foreground-booster-dmemcg 0.1: KDE helper to boost foreground apps using dmem cgroup limits
-mail-client/betterbird-bin 153.6.0_p12 153.7.0_p13 153.8.0_p14: Betterbird is a fine-tuned version of Mozilla Thunderbird
+mail-client/betterbird-bin 153.6.0_p12 153.7.0_p13 153.8.0_p14 153.9.0_p15: Betterbird is a fine-tuned version of Mozilla Thunderbird
 mail-client/convey 51.0: Email client for GNOME, forked from Geary
 mail-client/mailspring-bin 1.25.0: A beautiful, fast and fully open source mail client for Mac, Windows and Linux
 mail-client/proton-mail-bin 1.11.0-r1 1.12.1: Beta Client for Proton Mail
@@ -2054,7 +2055,7 @@ net-vpn/fastd 22 23: A very small VPN daemon which tunnels IP packets and Ethern
 net-vpn/mullvadvpn-app 2026.6 2026.7_beta1: Tool used to manage daemon setup
 net-vpn/proton-vpn-gtk-app 4.15.2-r1 4.17.1-r2 4.18.1-r1 4.20.0-r1: Proton VPN GTK app
 net-vpn/vtun-embedded 3.1.0-r1: Create tunnels over TCP/IP networks with shaping, encryption, and compression
-net-vpn/vtun-ng 3.1.2 3.1.3: Create tunnels over TCP/IP networks with shaping, encryption, and compression
+net-vpn/vtun-ng 3.1.2 3.1.3-r1: Create tunnels over TCP/IP networks with shaping, encryption, and compression
 net-wireless/airspyhf 1.6.8: User mode driver for Airspy HF+
 net-wireless/bluetuith 0.2.3 0.2.6 0.2.7 9999: A TUI bluetooth manager for Linux written in Go
 net-wireless/btscreenlocker 1.8.1-r1: Daemon to lock your screen when Bluetooth trusted devices go away
@@ -2365,7 +2366,7 @@ x11-misc/leftwm-theme 0.1.2 0.1.3: Theme mangager for LeftWM
 x11-misc/ly 1.3.2 1.4.0 1.4.1 1.5.0: A lightweight TUI (ncurses-like) display manager for Linux and BSD
 x11-misc/matugen 2.4.1 4.1.0 4.2.0: A material you and base16 color generation tool with templates
 x11-misc/pywal16 3.6.0 3.7.2 3.8.15: 16 colors fork of pywal
-x11-misc/rofi-emoji 3.3.0 3.4.1 4.1.0: Emoji selector plugin for Rofi
+x11-misc/rofi-emoji 3.4.1 4.1.0 4.2.0: Emoji selector plugin for Rofi
 x11-misc/selx 2.0.0 2.0.1: Minimal X11 rectangle selection tool
 x11-misc/silent-sddm-theme 1.4.2 1.5.0 9999: Highly customizable SDDM theme
 x11-misc/slstatus 1.0-r1 1.1: Status monitor for window managers that use WM_NAME/stdin to fill the status bar

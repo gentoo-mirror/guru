@@ -1,0 +1,14 @@
+DEFINED_PHASES=install postinst postrm preinst unpack
+DESCRIPTION=Open-source gaming platform and launcher (native Hydra Neo build)
+EAPI=8
+HOMEPAGE=https://hydralauncher.gg/ https://github.com/hydralauncher/hydra
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=desktop unpacker xdg
+KEYWORDS=-* ~amd64
+LICENSE=Apache-2.0 Commons-Clause-1.0 BSD BSD-2 Boost-1.0 GPL-3 GPL-3+ ISC LGPL-2.1+ MIT MPL-2.0 OFL-1.1 Unicode-3.0 unRAR ZLIB
+RDEPEND=dev-libs/glib:2 dev-libs/openssl:= media-libs/alsa-lib media-libs/dav1d:= media-libs/fontconfig media-libs/libva:= media-libs/mesa media-libs/vulkan-loader media-video/pipewire:= net-libs/libsoup:3.0 net-libs/webkit-gtk:4.1 virtual/libudev:= virtual/zlib:= x11-libs/gdk-pixbuf:2 x11-libs/gtk+:3 x11-libs/libX11 x11-libs/libvdpau x11-libs/libxcb:= x11-libs/libxkbcommon[X] x11-misc/xdg-utils
+RESTRICT=bindist mirror strip
+SLOT=0
+SRC_URI=https://github.com/hydralauncher/hydra/releases/download/v5.0.2/Hydra-Neo-5.0.2-0439e44-amd64.deb -> hydra-launcher-bin-5.0.2.deb
+_eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	unpacker	4332a3f8fa974013f54f3bf39bab0de4	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=1504ab88fe09c98d42fcbc29a6f06375
