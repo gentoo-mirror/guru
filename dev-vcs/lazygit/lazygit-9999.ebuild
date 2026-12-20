@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
@@ -22,7 +22,7 @@ SLOT="0"
 IUSE="test"
 RESTRICT="!test? ( test )"
 BDEPEND="
-	>=dev-lang/go-1.25.0
+	>=dev-lang/go-1.27.0
 	test? ( dev-build/just )
 "
 RDEPEND="dev-vcs/git"
