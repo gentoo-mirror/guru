@@ -460,10 +460,6 @@ gui-apps/swaylock-plugin:gdk-pixbuf - Enable additional image format support via
 gui-apps/wayle:settings - Build the settings GUI
 gui-apps/wl-mirror:examples - Also install wl-present
 gui-apps/wl-mirror:gbm - Enable capturing with libgbm (generally more efficient).
-gui-apps/wlogout:bash-completions - Enable completions for bash shell
-gui-apps/wlogout:fish-completions - Enable completions for fish shell
-gui-apps/wlogout:layershell - Enable transparency
-gui-apps/wlogout:zsh-completions - Enable completions for zsh shell
 gui-apps/wob:seccomp - Linux kernel syscall filtering
 gui-apps/xremap:cosmic - build client for COSMIC Wayland
 gui-apps/xremap:gnome - build client for GNOME Wayland
@@ -823,6 +819,9 @@ net-misc/warp:qrcode - Enable QR code scanning with media-gfx/zbar
 net-misc/xmrig-mo:donate - Set the default donation level to 1% instead of 0
 net-misc/xmrig-mo:hwloc - Use sys-apps/hwloc for CPU affinity support
 net-misc/xmrig-mo:opencl - Enable OpenCL support
+net-misc/xrdp:freetype - Build the xrdp-mkfv1 utility
+net-misc/xrdp:fuse - Enable clipboard file / device redirection via sys-fs/fuse
+net-misc/xrdp:openh264 - Enable H.264 encoding support via media-libs/openh264
 net-nntp/inn:cancel-locks - Enable Cancel-Lock header functionality
 net-nntp/inn:low-memory - Use tagged hash table for history to reduce memory footprint
 net-nntp/pan:dbus - Use DBUS. Support running multiple instances

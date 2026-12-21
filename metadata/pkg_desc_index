@@ -45,6 +45,7 @@ acct-group/whisparr-eros 0: Group for www-apps/whisparr-eros
 acct-group/whoogle 0: Group for www-apps/whoogle-search
 acct-group/wsdd 0: Group for net-misc/wsdd
 acct-group/xray 0: Group for net-misc/xray-core
+acct-group/xrdp 0: System group: xrdp
 acct-group/yacy 0: Group for net-misc/yacy
 acct-group/yggdrasil 1: System group: yggdrasil
 acct-group/zendrite 0: Group zendrite
@@ -100,6 +101,7 @@ acct-user/whisparr-eros 0: User for www-apps/whisparr-eros
 acct-user/whoogle 0: User for www-apps/whoogle-search
 acct-user/wsdd 0: User for net-misc/wsdd
 acct-user/xray 0: User for net-misc/xray-core
+acct-user/xrdp 0: System user: xrdp
 acct-user/yacy 0: User for net-misc/yacy
 acct-user/yggdrasil 1: Yggdrasil user
 acct-user/zendrite 0: User for zendrite matrix server
@@ -198,7 +200,7 @@ app-crypt/certbot-dns-gandi 1.6.2: Certbot plugin for authentication using Gandi
 app-crypt/certbot-dns-infomaniak 0.2.5 0.3.2 0.3.3: Infomaniak DNS Authenticator plugin for Certbot
 app-crypt/certbot-dns-poweradmin 0.2.8 0.3.3 0.4.0: Certbot plugin for authentication using PowerAdmin
 app-crypt/certbot-dns-rfc2136 3.2.0-r100: RFC 2136 DNS Authenticator plugin for Certbot (Let’s Encrypt Client)
-app-crypt/clevis 25: Automated Encryption Framework
+app-crypt/clevis 26: Automated Encryption Framework
 app-crypt/cryptsetup-scripts-dinit 2.8.6: Debian cryptsetup-scripts with patches for service usage
 app-crypt/firefox-decrypt 1.1.1 1.1.3: Tool to extract passwords from Mozilla (Firefox, Thunderbird, etc.) profiles
 app-crypt/ifcplugin-bin 3.1.1.0: Crypto Interface Web Browser Plugin
@@ -212,7 +214,7 @@ app-crypt/pynitrokey 0.13.0-r1: A command line interface for the Nitrokey FIDO2,
 app-crypt/rage 0.11.2: A simple, secure, and modern encryption tool
 app-crypt/reop 2.1.1-r2: reasonable expectation of privacy
 app-crypt/sac-core 10.8.1050-r1: Thales/Gemalto SafeNet Authentication Client
-app-crypt/tang 16: Tang binding daemon
+app-crypt/tang 17: Tang binding daemon
 app-crypt/tomb 2.13: The Linux Crypto Undertaker
 app-crypt/totp-cli-bin 1.9.2: Authy/Google Authenticator like TOTP CLI tool written in Go
 app-dicts/crow-translate 4.0.2: Application that allows you to translate and speak text
@@ -547,7 +549,7 @@ dev-cpp/pajlada-settings 0.5.1_pre: C++ Settings library
 dev-cpp/pajlada-signals 0.1.3: simple C++ signal library
 dev-cpp/qt-jdenticon 0.3.0_p20240107 0.3.1: Qt5 / C++14 Port of Jdenticon
 dev-cpp/reflection-cpp 0.2.0 0.3.0 0.4.0: Boxing primitive types in C++
-dev-cpp/robotraconteur 1.3.2: Robot Raconteur C++ library with Python bindings
+dev-cpp/robotraconteur 1.3.2 1.4.0: Robot Raconteur C++ library with Python bindings
 dev-cpp/robotraconteur-companion 0.4.4: Robot Raconteur C++ Companion Library
 dev-cpp/safeint 3.0.28a: A class library for C++ that manages integer overflows
 dev-cpp/scnlib 4.0.1: scanf for modern C++
@@ -916,7 +918,7 @@ dev-python/htmldate 1.11.0: Fast and robust date extraction from web pages
 dev-python/http-ece 1.2.1 1.2.2: Encrypted Content Encoding for HTTP
 dev-python/http-snapshot 0.1.9: A pytest plugin that snapshots requests made with popular Python HTTP clients
 dev-python/httpx-sse 0.4.3: Consume Server-Sent Event (SSE) messages with HTTPX
-dev-python/i3ipc 2.2.1-r1 2.2.1-r2: An improved Python library to control i3wm and sway
+dev-python/i3ipc 2.2.1-r2: An improved Python library to control i3wm and sway
 dev-python/icecream 2.1.8 2.2.0: Pythonic task execution
 dev-python/icoextract 0.3.0: Icon extractor for Windows executables (.exe/.dll/.mun)
 dev-python/ignore-python 0.3.3 0.4.1: Rust ignore crate Python bindings
@@ -1151,7 +1153,7 @@ dev-python/sphinxnotes-mock 1.1: Sphinx extension for mocking directives and rol
 dev-python/sqlmodel 0.0.38: SQL databases in Python, designed for simplicity, compatibility, and robustness
 dev-python/sse-starlette 3.4.4 4.0.1: Server-Sent Events for Starlette and FastAPI
 dev-python/standardwebhooks 1.4.2: Standard Webhooks
-dev-python/starkbank-ecdsa 2.2.0-r1: A lightweight and fast pure python ECDSA library
+dev-python/starkbank-ecdsa 2.2.0-r1 3.0.1: A lightweight and fast pure python ECDSA library
 dev-python/steam 2.0.0-r1: Python package for interacting with Steam
 dev-python/stone 3.5.5: The Official Api Spec Language for Dropbox
 dev-python/strawberry-graphql 0.315.5 0.316.0: A library for creating GraphQL APIs
@@ -1285,7 +1287,7 @@ dev-util/nvchecker 2.21 2.22: New version checker for software releases
 dev-util/ocamlformat 0.26.2-r1 0.30.0: Auto-formatter for OCaml code
 dev-util/ocp-indent 1.8.2 1.10.0: Indentation tool for OCaml, to be used from editors like Emacs and Vim
 dev-util/ols 2026.05 9999: Language server for Odin Programming language
-dev-util/opencode-bin 1.19.6 2.4.6 2.5.0 2.5.1: The open source coding agent
+dev-util/opencode-bin 1.19.6 2.4.6 2.5.0 2.5.1 2.6.5: The open source coding agent
 dev-util/payload-dumper-go 2.1.0: an android OTA payload dumper written in Go
 dev-util/pcpp 1.30: A C99 preprocessor written in pure Python
 dev-util/pifpaf 3.3.0: Suite of tools and fixtures to manage daemons for testing
@@ -1575,7 +1577,7 @@ gui-apps/wl-clip-persist 0.5.0 9999: Keep Wayland clipboard even after programs 
 gui-apps/wl-mirror 0.18.1-r2 0.18.3 9999: A simple Wayland output mirror client
 gui-apps/wl-scripts 1.2.3-r1 1.3.1 9999: A set of utils for wlroots window managers
 gui-apps/wlgreet 0.4.1 0.5.0: Wayland based greeter for greetd
-gui-apps/wlogout 1.1.1 1.2.2-r1 9999: A wayland based logout menu
+gui-apps/wlogout 1.2.2-r1 9999: A wayland based logout menu
 gui-apps/wlopm 1.0.0 9999: wlr-output-power-management-v1 client
 gui-apps/wlr-dpms 0_p20260305: change output power modes in wlroots compositors
 gui-apps/wlr-randr 0.4.1 0.5.0: xrandr clone for wlroots compositors
@@ -1602,7 +1604,7 @@ gui-wm/beansprout 1.2.0 9999: A tiling window manager for the river Wayland comp
 gui-wm/cage 0.2.1 0.3.0 0.3.1 9999: A Wayland kiosk
 gui-wm/canoe 0.5.1 0.6.2 0.7.0: Canoe, a River window manager implementation in Rust
 gui-wm/kwm 0.3.0 9999: A window manager based on River Wayland compositor
-gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.17 0.19.18 9999: A fast, feature-rich Wayland compositor built on dwl
+gui-wm/mangowm 0.18.5 0.18.6 0.19.0 0.19.17 0.19.18 0.19.19 9999: A fast, feature-rich Wayland compositor built on dwl
 gui-wm/miracle-wm 0.10.1: Tiling Wayland compositor based on Mir
 gui-wm/niri 26.04 9999: Scrollable-tiling Wayland compositor
 gui-wm/phoc 0.50.0 0.52.0 0.53.0: Wayland compositor for mobile phones
@@ -1775,6 +1777,7 @@ media-sound/qloud 1.4.2 1.4.3: Tool to measure loudspeaker frequency and step re
 media-sound/qobine 2026.11.04 2026.11.13 2026.11.19: Tui, web and rfid player for Qobuz
 media-sound/rexamp 3.3.0: A simple TUI for playing music from Plex
 media-sound/rmpc 0.11.0-r1 0.12.0 9999: A beautiful and configurable TUI client for MPD
+media-sound/rmpcd 0_pre20261206: A small MPD client to serve as a companion for RMPC or other MPD frontends
 media-sound/rsgain 3.5.1-r1 3.5.3-r1: Really Simple replay Gain calculator for tagging audio files
 media-sound/sd2 1.1.2: Music album analysis tool
 media-sound/shortwave 5.0.0 5.1.0: An internet radio player
@@ -1883,7 +1886,7 @@ net-im/discord-ptb-bin 0.0.137: All-in-one voice and text chat
 net-im/discordo 0_pre20251202-r1 9999: A lightweight, secure, and feature-rich Discord TUI client.
 net-im/dissent 0.0.37: Tiny native Discord app
 net-im/element-desktop 1.12.3 1.12.6 1.12.7: A glossy Matrix collaboration client for desktop
-net-im/equibop-bin 3.3.2 3.3.3 3.3.4 3.3.6: Equibop is a customizable and privacy friendly Discord desktop app
+net-im/equibop-bin 3.3.2 3.3.3 3.3.4 3.3.6 3.3.7: Equibop is a customizable and privacy friendly Discord desktop app
 net-im/eturnal 1.12.2 1.12.3: STUN/TURN server
 net-im/flare 0.12.0-r1: Chat with your friends on Signal
 net-im/fluffychat-bin 2.11.5 2.11.6: The cutest instant messenger in the [matrix]
@@ -2007,6 +2010,8 @@ net-misc/wstunnel 11.0.0 11.1.0: Tunnel all your traffic over Websocket or HTTP2
 net-misc/xh 0.26.1 0.26.2 0.26.3: Friendly and fast tool for sending HTTP requests
 net-misc/xkcd-handler 1.1.4: A handler for XKCD urls
 net-misc/xmrig-mo 6.21.2 6.22.2: MoneroOcean fork of xmrig that supports algo switching
+net-misc/xorgxrdp 0.10.5: An open source Remote Desktop Protocol server; connector for local Xorg session
+net-misc/xrdp 0.10.7: An open source Remote Desktop Protocol server
 net-misc/yacy 1.930.202405130205: YaCy - p2p based distributed web-search engine
 net-misc/yt-dlg 2024.03.19: A cross platform front-end GUI of the popular youtube-dl written in wxPython
 net-misc/ytdl-sub 2026.06.12: Automate downloading and metadata generation with YoutubeDL
@@ -2320,7 +2325,7 @@ www-client/browsh 1.8.2 1.8.3: A fully-modern text-based browser, rendering to T
 www-client/chawan 0.5.3-r1 0.5.4 9999: TUI web browser; supports CSS, images, JavaScript, and multiple web protocols
 www-client/helium-bin 0.22.0.1 0.22.3.1 0.23.1.1: Private, fast, and honest web browser based on Chromium
 www-client/immich-go 0.32.0-r1: An alternative to immich-CLI that doesn't depend on nodejs installation
-www-client/mullvad-browser 140.17.0 153.4.3-r1 153.5.1 153.7.1 153.8.2 153.9.2: The Mullvad Browser is developed to minimize tracking and fingerprinting
+www-client/mullvad-browser 140.17.0 153.7.1 153.8.2 153.9.2: The Mullvad Browser is developed to minimize tracking and fingerprinting
 www-client/mullvad-browser-bin 15.0.26-r1 16.0.4: The Mullvad Browser is developed to minimize tracking and fingerprinting
 www-client/nyxt 3.11.8 3.12.0 9999: Nyxt - the hacker's power-browser
 www-client/torbrowser-launcher 0.3.9 0.3.9-r1: A program to help you securely download and run Tor Browser

@@ -1,0 +1,17 @@
+BDEPEND=dev-lang/nasm dev-libs/openssl virtual/pkgconfig sys-devel/gnuconfig >=app-portage/elt-patches-20250306 || ( >=dev-build/automake-1.20:1.20 >=dev-build/automake-1.19:1.19 ) || ( >=dev-build/autoconf-2.73:2.73 >=dev-build/autoconf-2.72-r1:2.72 ) >=dev-build/libtool-2.4.7-r3 virtual/pkgconfig
+DEFINED_PHASES=configure install postinst prepare
+DEPEND=acct-user/xrdp >=dev-libs/openssl-0.9.8:= x11-libs/libX11 x11-libs/libXfixes x11-libs/libXrandr >=x11-libs/pixman-0.1.0 aac? ( >=media-libs/fdk-aac-0.1.0:= ) freetype? ( >=media-libs/freetype-2.8.0:2 ) fuse? ( >=sys-fs/fuse-3.1.0:3= ) imlib? ( >=media-libs/imlib2-1.4.5[png] ) jpeg? ( media-libs/libjpeg-turbo:= ) kerberos? ( virtual/krb5 ) lame? ( media-sound/lame ) openh264? ( >=media-libs/openh264-2.0.0:= ) opus? ( media-libs/opus ) pam? ( sys-libs/pam ) x264? ( media-libs/x264:= ) test? ( >=dev-libs/check-0.10.0 dev-util/cmocka )
+DESCRIPTION=An open source Remote Desktop Protocol server
+EAPI=8
+HOMEPAGE=https://www.xrdp.org/
+INHERIT=autotools optfeature systemd
+IUSE=aac debug freetype fuse imlib jpeg kerberos lame openh264 opus pam test x264
+KEYWORDS=~amd64 ~x86
+LICENSE=Apache-2.0 GPL-2+ MIT
+RDEPEND=acct-user/xrdp >=dev-libs/openssl-0.9.8:= x11-libs/libX11 x11-libs/libXfixes x11-libs/libXrandr >=x11-libs/pixman-0.1.0 aac? ( >=media-libs/fdk-aac-0.1.0:= ) freetype? ( >=media-libs/freetype-2.8.0:2 ) fuse? ( >=sys-fs/fuse-3.1.0:3= ) imlib? ( >=media-libs/imlib2-1.4.5[png] ) jpeg? ( media-libs/libjpeg-turbo:= ) kerberos? ( virtual/krb5 ) lame? ( media-sound/lame ) openh264? ( >=media-libs/openh264-2.0.0:= ) opus? ( media-libs/opus ) pam? ( sys-libs/pam ) x264? ( media-libs/x264:= )
+REQUIRED_USE=^^ ( kerberos pam )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/neutrinolabs/xrdp/releases/download/v0.10.7/xrdp-0.10.7.tar.gz
+_eclasses_=gnuconfig	b4fa4889c6f586d6b069215a86dd9e53	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	autotools	0bc520f407fb0152b3e41189803c83f7	optfeature	58cc13bdc4e9a204077e1e7c9a1d7988	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=c6d010b299aa7bfde60e6a5669122e77
