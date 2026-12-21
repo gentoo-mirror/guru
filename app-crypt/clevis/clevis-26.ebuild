@@ -38,7 +38,7 @@ PINS_AUTOMAGIC_DEPEND="
 DEPEND="
 	${PINS_AUTOMAGIC_DEPEND}
 	dev-libs/jansson
-	dev-libs/jose
+	>=dev-libs/jose-16
 	dev-libs/luksmeta
 	sys-fs/cryptsetup
 	dracut? ( sys-kernel/dracut )
@@ -64,9 +64,9 @@ RDEPEND="
 RESTRICT="!test? ( test )"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-25-cleanup-meson-deprecation-warnings.patch"
-	"${FILESDIR}/${PN}-24-disable-automagic.patch"
-	"${FILESDIR}/${PN}-24-fix-tests.patch"
+	"${FILESDIR}/${PN}-26-cleanup-meson-deprecation-warnings.patch"
+	"${FILESDIR}/${PN}-26-disable-automagic.patch"
+	"${FILESDIR}/${PN}-26-fix-tests.patch"
 )
 
 src_configure() {

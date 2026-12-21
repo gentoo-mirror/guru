@@ -1,11 +1,11 @@
 diff --git a/meson_options.txt b/meson_options.txt
-index 11e3bbf..ab72ab5 100644
+index c0e6493..c44c917 100644
 --- a/meson_options.txt
 +++ b/meson_options.txt
-@@ -2,3 +2,7 @@ option('user', type: 'string', value: 'clevis', description: 'Unprivileged user
- option('group', type: 'string', value: 'clevis', description: 'Unprivileged group for secure clevis operations')
+@@ -3,3 +3,7 @@ option('group', type: 'string', value: 'clevis', description: 'Unprivileged grou
  option('tpm1', type: 'feature', value: 'auto', description: 'Enable TPM 1.2 pin support')
  option('pkcs11', type: 'feature', value: 'auto', description: 'Enable PKCS11 pin support')
+ option('tang-pqc', type: 'feature', value: 'auto', description: 'Enable Tang hybrid post-quantum (ECC+ML-KEM) pin support')
 +option('dracut', type: 'feature', value: 'auto', description: 'Enable dracut support for clevis')
 +option('udisks', type: 'feature', value: 'auto', description: 'Enable udisks2 support for clevis')
 +option('bashcompdir', type: 'string', value: '', description: 'Directory for bash completion files')
@@ -131,18 +131,21 @@ index 8a6821e..378b852 100644
    warning('Will not install dracut module due to missing dependencies!')
  endif
 diff --git a/src/luks/dracut/meson.build b/src/luks/dracut/meson.build
-index d78af7d..fb61872 100644
+index 29b86e5..58d02df 100644
 --- a/src/luks/dracut/meson.build
 +++ b/src/luks/dracut/meson.build
-@@ -1,9 +1,12 @@
+@@ -1,12 +1,15 @@
 -subdir('clevis')
 -subdir('clevis-pin-tang')
--if not get_option('tpm1').disabled()
--  subdir('clevis-pin-tpm1')
+-if build_tang_pqc
+-  subdir('clevis-pin-tang-pqc')
 +dracut = dependency('dracut', required: get_option('dracut'))
 +if dracut.found()
 +  subdir('clevis')
 +  subdir('clevis-pin-tang')
++  if build_tang_pqc
++    subdir('clevis-pin-tang-pqc')
++  endif
 +  if not get_option('tpm1').disabled()
 +    subdir('clevis-pin-tpm1')
 +  endif
@@ -151,6 +154,9 @@ index d78af7d..fb61872 100644
 +  subdir('clevis-pin-null')
 +  subdir('clevis-pin-pkcs11')
  endif
+-if not get_option('tpm1').disabled()
+-  subdir('clevis-pin-tpm1')
+-endif
 -subdir('clevis-pin-tpm2')
 -subdir('clevis-pin-sss')
 -subdir('clevis-pin-null')

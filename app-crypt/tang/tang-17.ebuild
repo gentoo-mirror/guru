@@ -1,4 +1,4 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -24,7 +24,7 @@ BDEPEND="app-text/asciidoc
 # tangd does not explicity link against jansson, but it does use it. Because dev-libs/jose
 # uses jansson too, it just happens to work
 DEPEND="dev-libs/jansson
-	dev-libs/jose
+	>=dev-libs/jose-16
 	net-libs/llhttp
 "
 RDEPEND="
@@ -38,6 +38,7 @@ RESTRICT="!test? ( test )"
 src_configure() {
 	local emesonargs=(
 		"--localstatedir=/var"
+		"-Dpqc=enabled"
 	)
 	meson_src_configure
 }

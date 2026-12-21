@@ -1,11 +1,11 @@
 diff --git a/meson.build b/meson.build
-index 382c887..6b70b95 100644
+index 22d31a6..b06faeb 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -1,6 +1,10 @@
  project('clevis', 'c', license: 'GPL3+',
-   version: '25',
--  default_options: 'c_std=c99'
+   version: '26',
+-  default_options: ['c_std=c99']
 +  default_options: [
 +    'c_std=c99',
 +    'warning_level=2',
@@ -169,10 +169,10 @@ index 913ee2e..f2f92cd 100644
    configure_file(
      input: 'clevis-luks-askpass.service.in',
 diff --git a/src/luks/tests/meson.build b/src/luks/tests/meson.build
-index 92df21e..a0f5bec 100644
+index 022b614..e79e166 100644
 --- a/src/luks/tests/meson.build
 +++ b/src/luks/tests/meson.build
-@@ -22,21 +22,21 @@ common_functions = configure_file(input: 'luks-common-test-functions.in',
+@@ -22,24 +22,24 @@ common_functions = configure_file(input: 'luks-common-test-functions.in',
  
  env = environment()
  env.prepend('PATH',
@@ -180,12 +180,14 @@ index 92df21e..a0f5bec 100644
 -  join_paths(meson.source_root(), 'src', 'luks'),
 -  join_paths(meson.source_root(), 'src', 'pins', 'sss'),
 -  join_paths(meson.source_root(), 'src', 'pins', 'tang'),
+-  join_paths(meson.source_root(), 'src', 'pins', 'tang-pqc'),
 -  join_paths(meson.source_root(), 'src', 'pins', 'tpm1'),
 -  join_paths(meson.source_root(), 'src', 'pins', 'tpm2'),
 +  join_paths(meson.project_source_root(), 'src'),
 +  join_paths(meson.project_source_root(), 'src', 'luks'),
 +  join_paths(meson.project_source_root(), 'src', 'pins', 'sss'),
 +  join_paths(meson.project_source_root(), 'src', 'pins', 'tang'),
++  join_paths(meson.project_source_root(), 'src', 'pins', 'tang-pqc'),
 +  join_paths(meson.project_source_root(), 'src', 'pins', 'tpm1'),
 +  join_paths(meson.project_source_root(), 'src', 'pins', 'tpm2'),
    meson.current_source_dir(),
@@ -195,6 +197,8 @@ index 92df21e..a0f5bec 100644
 -  join_paths(meson.build_root(), 'src', 'pins', 'sss'),
 -  join_paths(meson.build_root(), 'src', 'pins', 'tang'),
 -  join_paths(meson.build_root(), 'src', 'pins', 'tang', 'tests'),
+-  join_paths(meson.build_root(), 'src', 'pins', 'tang-pqc'),
+-  join_paths(meson.build_root(), 'src', 'pins', 'tang-pqc', 'tests'),
 -  join_paths(meson.build_root(), 'src', 'pins', 'tpm1'),
 -  join_paths(meson.build_root(), 'src', 'pins', 'tpm2'),
 +  join_paths(meson.project_build_root(), 'src'),
@@ -202,6 +206,8 @@ index 92df21e..a0f5bec 100644
 +  join_paths(meson.project_build_root(), 'src', 'pins', 'sss'),
 +  join_paths(meson.project_build_root(), 'src', 'pins', 'tang'),
 +  join_paths(meson.project_build_root(), 'src', 'pins', 'tang', 'tests'),
++  join_paths(meson.project_build_root(), 'src', 'pins', 'tang-pqc'),
++  join_paths(meson.project_build_root(), 'src', 'pins', 'tang-pqc', 'tests'),
 +  join_paths(meson.project_build_root(), 'src', 'pins', 'tpm1'),
 +  join_paths(meson.project_build_root(), 'src', 'pins', 'tpm2'),
    separator: ':'
@@ -289,7 +295,7 @@ index 2a5295a..d77fa24 100644
      '/usr/libexec',
      libexecdir,
 diff --git a/src/pins/tang/tests/meson.build b/src/pins/tang/tests/meson.build
-index dae3812..e6011cb 100644
+index 7c8b447..86d9827 100644
 --- a/src/pins/tang/tests/meson.build
 +++ b/src/pins/tang/tests/meson.build
 @@ -23,15 +23,15 @@ tang_data.set('TANGD_KEYGEN', '')
