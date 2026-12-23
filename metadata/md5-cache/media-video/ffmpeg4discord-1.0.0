@@ -1,0 +1,13 @@
+BDEPEND=>=dev-lang/go-1.27.1 >=dev-lang/go-1.24.11:= app-arch/unzip
+DEFINED_PHASES=compile install postinst unpack
+DESCRIPTION=Target File Size Video Compression for Discord with FFmpeg
+EAPI=8
+HOMEPAGE=https://github.com/zfleeman/ffmpeg4discord
+INHERIT=go-module
+KEYWORDS=~amd64
+LICENSE=GPL-3
+RDEPEND=media-video/ffmpeg[x264,gpl]
+SLOT=0
+SRC_URI=https://github.com/zfleeman/ffmpeg4discord/archive/refs/tags/v1.0.0.tar.gz -> ffmpeg4discord-1.0.0.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	sysroot	4c36abaf94ebd3ab32f8abea9a444121	go-env	45700f9aca0a5bd59e0542b62d40e631	go-module	3d4b6f3f29b3ebdeb708785b3cb1743b
+_md5_=d2de6a735d9e98f6e43bbf3304f14e48
