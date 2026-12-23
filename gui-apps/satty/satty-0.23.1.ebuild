@@ -5,8 +5,9 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.92"
-CRATES=" "
+RUST_MIN_VER="1.93"
+CRATES="
+"
 
 inherit cargo desktop xdg
 
@@ -17,11 +18,13 @@ if [[ "${PV}" == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/Satty-org/Satty.git"
 else
+	M_PN=Satty
 	SRC_URI="
 		https://github.com/Satty-org/Satty/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-		https://codeberg.org/ceres-sees-all/guru-distfiles/releases/download/${P}-deps.tar.xz/${P}-deps.tar.xz
+		https://github.com/gentoo-crate-dist/Satty/releases/download/v${PV}/${M_PN}-${PV}-crates.tar.xz ->
+		${P}-crates.tar.xz
+		${CARGO_CRATE_URIS}
 	"
-	M_PN=Satty
 	S="${WORKDIR}/${M_PN}-${PV}"
 	KEYWORDS="~amd64"
 fi
@@ -48,8 +51,6 @@ RDEPEND="
 "
 
 QA_FLAGS_IGNORED="usr/bin/${PN}"
-
-ECARGO_VENDOR="${WORKDIR}/vendor"
 
 src_unpack() {
 	if [[ "${PV}" == 9999 ]]; then

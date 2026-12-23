@@ -123,5 +123,7 @@ src_install() {
 		doicon -s 1024x1024 resources/linux-x64/LogicIcon.png
 		dosym -r "/opt/Logic/Logic" /usr/bin/Logic
 	)
+
+	sed -i 's/logic;//' Logic.desktop || die
 	domenu Logic.desktop
 }

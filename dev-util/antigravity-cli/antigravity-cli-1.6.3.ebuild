@@ -3,7 +3,7 @@
 
 EAPI=8
 
-EXECUTION_ID="5833254750781440"
+EXECUTION_ID="6436761342181376"
 
 DESCRIPTION="Google's terminal-first surface to interact with agents"
 HOMEPAGE="https://antigravity.google/"

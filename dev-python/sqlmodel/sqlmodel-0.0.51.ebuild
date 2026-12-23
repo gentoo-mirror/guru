@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=pdm-backend
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1 pypi
 
@@ -21,16 +21,18 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/pydantic-2.11.0[${PYTHON_USEDEP}]
-	<dev-python/sqlalchemy-2.1.0[${PYTHON_USEDEP}]
+	<dev-python/sqlalchemy-2.2.0[${PYTHON_USEDEP}]
 	>=dev-python/sqlalchemy-2.0.14[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.5.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	test? (
+		dev-python/alembic[${PYTHON_USEDEP}]
+		dev-python/dirty-equals[${PYTHON_USEDEP}]
 		dev-python/fastapi[${PYTHON_USEDEP}]
 		dev-python/httpx[${PYTHON_USEDEP}]
-		dev-python/dirty-equals[${PYTHON_USEDEP}]
 		dev-python/jinja2[${PYTHON_USEDEP}]
+		dev-python/typer[${PYTHON_USEDEP}]
 	)
 "
 
@@ -52,6 +54,8 @@ EPYTEST_IGNORE=(
 	# TIP: Search for imports of coverage_run
 	"tests/test_tutorial/test_create_db_and_table/test_tutorial001.py"
 	"tests/test_tutorial/test_create_db_and_table/test_tutorial001_py310.py"
+	# Requires sqlalchemy asyncio support, which is not available in Gentoo
+	"tests/test_asyncio.py"
 )
 
 python_test() {

@@ -10,8 +10,7 @@ if [[ "${PV}" == "9999" ]]; then
 	EGIT_REPO_URI="https://git.sr.ht/~sircmpwn/himitsu-ssh"
 else
 	SRC_URI="https://git.sr.ht/~sircmpwn/himitsu-ssh/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	# re-keyword after https://codeberg.org/gentoo/gentoo/pulls/2584
-	#KEYWORDS="~amd64"
+	KEYWORDS="~amd64"
 fi
 
 DESCRIPTION="SSH integration for Himitsu"
@@ -21,12 +20,12 @@ SLOT="0"
 
 RDEPEND="
 	>=app-admin/himitsu-0.11:=
-	>=dev-hare/hare-ssh-0.26.3:=
-	>=dev-hare/hare-ev-0.26.3:=
+	>=dev-hare/hare-ssh-0.26.0:=
+	>=dev-hare/hare-ev-0.26.3.0:=
 "
 DEPEND="
 	${RDEPEND}
-	>=dev-lang/hare-0.26.0:=
+	>=dev-lang/hare-0.26.3:=
 "
 BDEPEND="app-text/scdoc"
 

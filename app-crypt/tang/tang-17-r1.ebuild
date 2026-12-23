@@ -30,6 +30,7 @@ DEPEND="dev-libs/jansson
 RDEPEND="
 	${DEPEND}
 	acct-user/tang
+	>=dev-libs/openssl-3.5
 	!systemd? ( net-misc/socat )
 "
 
