@@ -10,21 +10,20 @@ RUST_MIN_VER="1.98.0"
 CRATES="
 	ab_glyph@0.2.32
 	ab_glyph_rasterizer@0.1.10
-	accesskit@0.24.1
-	accesskit_atspi_common@0.18.1
-	accesskit_consumer@0.35.0
-	accesskit_consumer@0.36.0
-	accesskit_consumer@0.38.0
-	accesskit_macos@0.26.3
-	accesskit_unix@0.21.1
-	accesskit_windows@0.32.1
-	accesskit_winit@0.32.2
+	accesskit@0.25.2
+	accesskit_atspi_common@0.21.1
+	accesskit_consumer@0.39.2
+	accesskit_ios@0.2.2
+	accesskit_macos@0.27.2
+	accesskit_unix@0.24.1
+	accesskit_windows@0.35.2
+	accesskit_winit@0.34.2
 	adler2@2.0.1
 	aead@0.5.2
 	aead@0.6.1
 	aes-gcm@0.11.1
 	aes@0.8.4
-	aes@0.9.3
+	aes@0.9.4
 	ahash@0.8.12
 	aho-corasick@1.1.5
 	alsa-sys@0.4.0
@@ -37,8 +36,8 @@ CRATES="
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
 	anstyle@1.0.14
-	anyhow@1.0.104
-	apple-native-keyring-store@1.0.2
+	anyhow@1.0.105
+	apple-native-keyring-store@1.0.3
 	arboard@3.7.0
 	arrayref@0.3.9
 	arrayvec@0.7.8
@@ -58,6 +57,7 @@ CRATES="
 	async-signal@0.2.14
 	async-task@4.7.1
 	async-trait@0.1.92
+	atomic-polyfill@1.0.3
 	atomic-waker@1.1.2
 	atspi-common@0.13.0
 	atspi-proxies@0.13.0
@@ -84,10 +84,6 @@ CRATES="
 	bon-macros@3.10.0
 	bon@3.10.0
 	borrow-or-share@0.2.4
-	buffa-build@0.9.2
-	buffa-codegen@0.9.2
-	buffa-descriptor@0.9.2
-	buffa@0.9.2
 	bumpalo@3.20.3
 	bytecheck@0.8.3
 	bytecheck_derive@0.8.3
@@ -111,17 +107,17 @@ CRATES="
 	cfg_aliases@0.2.2
 	cgl@0.3.2
 	chacha20@0.10.2
-	chrono@0.4.45
 	cipher@0.4.4
 	cipher@0.5.2
 	clang-sys@1.9.1
-	clap@4.6.7
-	clap_builder@4.6.7
-	clap_derive@4.6.7
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_derive@4.6.9
 	clap_lex@1.1.0
 	clipboard-win@5.4.3
 	cmake@0.1.58
 	cmov@0.5.4
+	cobs@0.3.0
 	cocoa-foundation@0.2.1
 	cocoa@0.20.2
 	codespan-reporting@0.13.1
@@ -151,6 +147,7 @@ CRATES="
 	cpufeatures@0.3.1
 	crc32c@0.6.8
 	crc32fast@1.5.1
+	critical-section@1.2.0
 	crossbeam-channel@0.5.16
 	crossbeam-utils@0.8.22
 	crunchy@0.2.4
@@ -177,7 +174,6 @@ CRATES="
 	diesel@2.4.0
 	diesel_attribute_parser@0.1.0
 	diesel_derives@2.4.0
-	diesel_migrations@2.4.0
 	diesel_table_macro_syntax@0.4.0
 	digest@0.10.7
 	digest@0.11.3
@@ -192,18 +188,21 @@ CRATES="
 	downcast-rs@2.0.2
 	dpi@0.1.2
 	dsl_auto_type@0.3.0
+	egui_table@0.12.0
 	either@1.18.0
+	embedded-io@0.4.0
+	embedded-io@0.6.1
 	emojis@0.9.1
 	encoding_rs@0.8.35
 	endi@1.1.1
-	enum-map-derive@0.17.0
-	enum-map@2.7.3
+	enum-map-derive@1.0.1
+	enum-map@3.1.0
 	enum-primitive-derive@0.3.0
 	enumflags2@0.7.12
 	enumflags2_derive@0.7.12
 	enumn@0.1.14
 	env_filter@2.0.0
-	env_logger@0.11.11
+	env_logger@0.11.13
 	equivalent@1.0.2
 	errno@0.3.14
 	error-code@3.4.0
@@ -216,23 +215,24 @@ CRATES="
 	fastrand@2.5.0
 	fax@0.2.7
 	fdeflate@0.3.7
-	fearless_simd@0.4.1
+	fearless_simd@1.3.0
+	fearless_simd_macros@0.1.0
 	find-msvc-tools@0.1.11
 	fixedbitset@0.5.7
 	flate2@1.1.10
 	float-cmp@0.9.0
 	fluent-uri@0.4.1
 	flume@0.11.1
+	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
-	font-types@0.12.4
+	font-types@0.12.7
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.1.1
 	foreign-types-shared@0.3.1
 	foreign-types@0.3.2
 	foreign-types@0.5.0
-	form_urlencoded@1.2.2
-	fsevent-sys@4.1.0
+	form_urlencoded@1.2.3
 	futures-channel@0.3.34
 	futures-core@0.3.34
 	futures-executor@0.3.34
@@ -248,11 +248,11 @@ CRATES="
 	gethostname@1.1.0
 	getrandom@0.2.17
 	getrandom@0.3.4
-	getrandom@0.4.3
+	getrandom@0.4.4
 	ghash@0.6.0
 	gif@0.14.2
 	gl_generator@0.14.0
-	glifo@0.2.0
+	glifo@0.5.0
 	glob@0.3.4
 	gloo-timers@0.4.0
 	glow@0.17.0
@@ -263,11 +263,13 @@ CRATES="
 	glutin_wgl_sys@0.6.1
 	guillotiere@0.7.0
 	half@2.7.1
-	harfrust@0.12.0
+	harfrust@0.15.0
+	harfrust@0.16.2
+	hash32@0.2.1
 	hashbrown@0.15.5
-	hashbrown@0.16.1
 	hashbrown@0.17.1
 	hashlink@0.12.1
+	heapless@0.7.17
 	heck@0.5.0
 	hermit-abi@0.5.2
 	hex@0.4.3
@@ -295,6 +297,7 @@ CRATES="
 	image-webp@0.2.4
 	image@0.25.10
 	imagesize@0.13.0
+	imagesize@0.15.0
 	include-po@0.2.1
 	indexmap@2.14.1
 	inotify-sys@0.1.8
@@ -309,10 +312,15 @@ CRATES="
 	itertools@0.15.0
 	itoa@1.0.18
 	jiff-core@0.1.0
+	jiff-core@1.0.2
 	jiff-static@0.2.38
+	jiff-static@1.0.3
 	jiff-tzdb-platform@0.1.3
+	jiff-tzdb-platform@1.0.0
 	jiff-tzdb@0.1.8
+	jiff-tzdb@1.0.0
 	jiff@0.2.38
+	jiff@1.0.3
 	jni-macros@0.22.4
 	jni-sys-macros@0.4.1
 	jni-sys@0.3.1
@@ -321,7 +329,7 @@ CRATES="
 	jobserver@0.1.35
 	js-sys@0.3.104
 	keyboard-types@0.8.3
-	keyring-core@1.0.1
+	keyring-core@1.1.0
 	khronos_api@3.1.0
 	kqueue-sys@1.1.2
 	kqueue@1.2.1
@@ -340,6 +348,7 @@ CRATES="
 	libwebp-sys2@0.2.0
 	linebender_resource_handle@0.1.1
 	linereader@0.4.0
+	linked-hash-map@0.5.6
 	linux-raw-sys@0.12.1
 	linux-raw-sys@0.4.15
 	linuxvideo@0.3.5
@@ -347,8 +356,8 @@ CRATES="
 	litrs@1.0.0
 	lock_api@0.4.14
 	lock_api@0.5.0
-	log@0.4.34
-	lru-slab@0.1.3
+	log@0.4.35
+	lru-cache@0.1.2
 	mac-usernotifications@0.3.1
 	mach2@0.6.0
 	malloc_buf@0.0.6
@@ -357,8 +366,6 @@ CRATES="
 	memmap2@0.9.11
 	memoffset@0.9.1
 	metal@0.18.0
-	migrations_internals@2.4.0
-	migrations_macros@2.4.0
 	mime@0.3.17
 	mime_guess2@2.3.1
 	minimal-lexical@0.2.1
@@ -366,7 +373,7 @@ CRATES="
 	miniz_oxide@0.9.1
 	mio@1.2.2
 	moxcms@0.8.1
-	muda@0.20.0
+	muda@0.22.0
 	munge@0.4.7
 	munge_macro@0.4.7
 	naga-types@30.0.1
@@ -385,8 +392,8 @@ CRATES="
 	nom-language@0.1.0
 	nom@7.1.3
 	nom@8.0.0
-	notify-types@2.1.0
-	notify@8.2.0
+	notify-types@2.3.1
+	notify@9.0.0
 	num-bigint@0.4.8
 	num-complex@0.4.6
 	num-conv@0.2.2
@@ -413,6 +420,7 @@ CRATES="
 	objc2-core-image@0.2.2
 	objc2-core-location@0.2.2
 	objc2-core-location@0.3.2
+	objc2-core-services@0.3.2
 	objc2-encode@4.1.0
 	objc2-foundation@0.2.2
 	objc2-foundation@0.3.2
@@ -437,9 +445,11 @@ CRATES="
 	oid-registry@0.8.1
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
+	oncemutex@0.1.1
 	open@5.4.5
-	openh264-sys2@0.9.9
-	openh264@0.9.9
+	openh264-sys2@0.9.10
+	openh264@0.9.10
+	openssl-probe@0.2.2
 	openssl-src@300.6.1+3.6.3
 	openssl-sys@0.9.117
 	option-ext@0.2.0
@@ -463,12 +473,15 @@ CRATES="
 	petgraph@0.8.3
 	phf@0.11.3
 	phf@0.13.1
+	phf@0.14.0
 	phf_generator@0.11.3
-	phf_generator@0.13.1
+	phf_generator@0.14.0
 	phf_macros@0.11.3
-	phf_macros@0.13.1
+	phf_macros@0.14.0
 	phf_shared@0.11.3
 	phf_shared@0.13.1
+	phf_shared@0.14.0
+	phonenumber@0.3.10+9.0.33
 	pico-args@0.5.0
 	pin-project-internal@1.1.13
 	pin-project-lite@0.2.17
@@ -487,9 +500,9 @@ CRATES="
 	polyval@0.7.3
 	portable-atomic-util@0.2.7
 	portable-atomic@1.15.0
+	postcard@1.1.3
 	potential_utf@0.1.6
 	powerfmt@0.2.0
-	prettyplease@0.2.37
 	prettyplease@0.3.0
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.107
@@ -501,23 +514,20 @@ CRATES="
 	qrcode@0.14.1
 	quick-error@2.0.1
 	quick-xml@0.41.0
-	quinn-proto@0.11.19
-	quinn-udp@0.5.16
-	quinn@0.11.12
 	quote@1.0.47
 	r-efi@5.3.0
-	r-efi@6.0.0
+	r-efi@7.2.0
 	r2d2@0.8.10
 	rancor@0.1.3
-	rand@0.10.3
+	rand@0.10.5
 	rand@0.8.8
 	rand_core@0.10.1
 	rand_core@0.6.4
-	rand_pcg@0.10.2
 	rasterlottie@0.2.4
 	raw-window-handle@0.6.2
 	rcgen@0.14.10
-	read-fonts@0.41.0
+	read-fonts@0.46.0
+	read-fonts@0.47.0
 	redox_syscall@0.4.1
 	redox_syscall@0.5.18
 	redox_syscall@0.9.3
@@ -525,19 +535,22 @@ CRATES="
 	ref-cast-impl@1.0.27
 	ref-cast@1.0.27
 	regex-automata@0.4.18
+	regex-cache@0.2.1
+	regex-syntax@0.6.29
 	regex-syntax@0.8.11
 	regex@1.13.1
 	rend@0.5.4
 	renderdoc-sys@1.1.0
-	reqwest@0.12.28
+	reqwest@0.13.5
 	resvg@0.45.1
+	resvg@0.50.0
 	rfd@0.17.2
 	rgb@0.8.53
 	ring@0.17.14
 	rkyv@0.8.18
 	rkyv_derive@0.8.18
-	ron@0.12.2
 	roxmltree@0.20.0
+	roxmltree@0.21.2
 	rsqlite-vfs@0.2.0
 	rtc-crypto@0.21.1
 	rtc-datachannel@0.21.1
@@ -553,14 +566,17 @@ CRATES="
 	rusticata-macros@4.1.0
 	rustix@0.38.44
 	rustix@1.1.4
+	rustls-native-certs@0.8.5
 	rustls-pki-types@1.15.1
+	rustls-platform-verifier-android@0.2.0
+	rustls-platform-verifier@0.7.1
 	rustls-webpki@0.103.16
 	rustls@0.23.46
 	rustversion@1.0.23
-	ryu@1.0.23
 	safe_arch@1.2.0
 	same-file@1.0.6
 	sansio@1.0.1
+	schannel@0.1.30
 	scheduled-thread-pool@0.2.8
 	scoped-tls@1.0.1
 	scopeguard@1.2.0
@@ -572,16 +588,16 @@ CRATES="
 	semver@1.0.28
 	send_wrapper@0.6.0
 	serde-big-array@0.5.1
-	serde@1.0.229
-	serde_core@1.0.229
-	serde_derive@1.0.229
-	serde_json@1.0.154
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_json@1.0.157
 	serde_repr@0.1.21
 	serde_spanned@1.1.1
-	serde_urlencoded@0.7.1
 	sha1@0.10.7
 	sha1@0.11.0
-	sha2@0.11.1
+	sha1_smol@1.0.1
+	sha2@0.11.3
 	shlex@1.3.0
 	shlex@2.0.1
 	signal-hook-registry@1.4.8
@@ -590,10 +606,11 @@ CRATES="
 	simdutf8@0.1.5
 	simplecss@0.2.2
 	siphasher@1.0.3
-	skrifa@0.44.0
+	skrifa@0.49.0
+	skrifa@0.50.0
 	slab@0.4.12
 	slotmap@1.1.1
-	smallvec@1.15.2
+	smallvec@1.16.6
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
 	smithay-clipboard@0.7.3
@@ -615,9 +632,12 @@ CRATES="
 	static_assertions@1.1.0
 	strict-num@0.1.1
 	strsim@0.11.1
+	strum@0.27.2
+	strum_macros@0.27.2
 	substring@1.4.5
 	subtle@2.6.1
 	svgtypes@0.15.3
+	svgtypes@0.16.2
 	symphonia-bundle-mp3@0.5.5
 	symphonia-codec-aac@0.5.5
 	symphonia-codec-pcm@0.5.5
@@ -630,7 +650,7 @@ CRATES="
 	symphonia-utils-xiph@0.5.5
 	symphonia@0.5.5
 	syn@2.0.119
-	syn@3.0.4
+	syn@3.0.10
 	sync_wrapper@1.0.2
 	synstructure@0.13.2
 	sys-locale@0.3.2
@@ -654,7 +674,7 @@ CRATES="
 	tokio-macros@2.7.2
 	tokio-rustls@0.26.4
 	tokio-util@0.7.19
-	tokio-websockets@0.13.3
+	tokio-websockets@0.13.4
 	tokio@1.53.3
 	toml@1.1.4+spec-1.1.0
 	toml_datetime@1.1.1+spec-1.1.0
@@ -669,19 +689,19 @@ CRATES="
 	tracing-attributes@0.1.31
 	tracing-core@0.1.36
 	tracing@0.1.44
-	tray-icon@0.25.1
+	tray-icon@0.27.0
 	tree_magic_mini@3.2.2
 	try-lock@0.2.5
 	ttf-parser@0.25.1
 	type-map@0.5.1
 	typed-path@0.12.3
-	typeid@1.0.3
 	typenum@1.20.1
 	uds_windows@1.2.1
 	unicase@2.9.0
 	unicode-bidi@0.3.18
 	unicode-general-category@1.1.0
 	unicode-ident@1.0.24
+	unicode-properties@0.1.5
 	unicode-segmentation@1.13.3
 	unicode-width@0.2.2
 	unicode-xid@0.2.6
@@ -690,15 +710,17 @@ CRATES="
 	uoctl@1.0.1
 	ureq-proto@0.6.5
 	ureq@3.5.0
-	url@2.5.8
+	url@2.5.9
 	usvg@0.45.1
+	usvg@0.50.0
 	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.26.0
 	vcpkg@0.2.15
-	vello_common@0.1.0
-	vello_cpu@0.1.0
+	vec1@1.12.1
+	vello_common@0.4.0
+	vello_cpu@0.4.0
 	version-compare@0.2.1
 	version_check@0.9.5
 	visibility@0.1.1
@@ -726,6 +748,7 @@ CRATES="
 	web-time@1.1.0
 	webbrowser@1.2.4
 	webp-animation@0.10.0
+	webpki-root-certs@1.0.12
 	webpki-roots@1.0.10
 	weezl@0.1.12
 	wgpu-core-deps-windows-linux-android@30.0.1
@@ -776,7 +799,7 @@ CRATES="
 	winnow@1.0.4
 	winresource@0.1.34
 	wit-bindgen@0.57.1
-	wl-clipboard-rs@0.9.3
+	wl-clipboard-rs@0.9.5
 	writeable@0.6.4
 	x11-dl@2.21.0
 	x11rb-protocol@0.13.2
@@ -788,6 +811,7 @@ CRATES="
 	xkeysym@0.2.1
 	xml-rs@0.8.29
 	xmlwriter@0.1.0
+	xxhash-rust@0.8.21
 	yasna@0.6.0
 	yoke-derive@0.8.2
 	yoke@0.8.3
@@ -803,7 +827,7 @@ CRATES="
 	zerocopy@0.8.56
 	zerofrom-derive@0.1.7
 	zerofrom@0.1.8
-	zeroize@1.9.1
+	zeroize@1.9.2
 	zerotrie@0.2.5
 	zerovec-derive@0.11.6
 	zerovec@0.11.8
@@ -820,52 +844,53 @@ CRATES="
 
 declare -A GIT_CRATES=(
 	[cpal]='https://github.com/crmne/cpal;fcd8b6ebee9d822426fa8d6839cdd89af6e0d491;cpal-%commit%'
-	[dpi]='https://github.com/crmne/winit;dc09323e032a405a8a165aeda9ceb48b3251cebd;winit-%commit%/dpi'
-	[ecolor]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/ecolor'
-	[eframe]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/eframe'
-	[egui-wgpu]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/egui-wgpu'
-	[egui-winit]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/egui-winit'
-	[egui]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/egui'
-	[egui_extras]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/egui_extras'
-	[egui_glow]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/egui_glow'
-	[emath]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/emath'
-	[epaint]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/epaint'
-	[epaint_default_fonts]='https://github.com/crmne/egui;06da5ee2b57c16d5b2fb5240c7b22aaf305e1cfa;egui-%commit%/crates/epaint_default_fonts'
-	[fastframe-audio]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-audio'
-	[fastframe-autostart]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-autostart'
-	[fastframe-desktop]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-desktop'
-	[fastframe-dirs]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-dirs'
-	[fastframe-dock]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-dock'
-	[fastframe-emoji]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-emoji'
-	[fastframe-file]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-file'
-	[fastframe-fonts]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-fonts'
-	[fastframe-i18n]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-i18n'
-	[fastframe-icons]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-icons'
-	[fastframe-instance]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-instance'
-	[fastframe-log]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-log'
-	[fastframe-notifications]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-notifications'
-	[fastframe-power]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-power'
-	[fastframe-scroll]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-scroll'
-	[fastframe-shell]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-shell'
-	[fastframe-text]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-text'
-	[fastframe-theme]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-theme'
-	[fastframe-titlebar]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-titlebar'
-	[fastframe-tray]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-tray'
-	[fastframe-update]='https://github.com/crmne/fastframe;d5ae46d52f055ec8942765f64be4207c8c7c75bf;fastframe-%commit%/crates/fastframe-update'
+	[dpi]='https://github.com/crmne/winit;87de1de06e4561e7a77a1f05ab337fbaac4adbb9;winit-%commit%/dpi'
+	[ecolor]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/ecolor'
+	[eframe]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/eframe'
+	[egui-wgpu]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/egui-wgpu'
+	[egui-winit]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/egui-winit'
+	[egui]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/egui'
+	[egui_extras]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/egui_extras'
+	[egui_glow]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/egui_glow'
+	[emath]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/emath'
+	[epaint]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/epaint'
+	[epaint_default_fonts]='https://github.com/crmne/egui;2df0f7e8e0ceaf0437986a3a7f4f2a8fc8dcefd2;egui-%commit%/crates/epaint_default_fonts'
+	[fastframe-audio]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-audio'
+	[fastframe-autostart]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-autostart'
+	[fastframe-desktop]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-desktop'
+	[fastframe-dirs]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-dirs'
+	[fastframe-dock]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-dock'
+	[fastframe-emoji]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-emoji'
+	[fastframe-file]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-file'
+	[fastframe-fonts]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-fonts'
+	[fastframe-i18n]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-i18n'
+	[fastframe-icons]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-icons'
+	[fastframe-instance]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-instance'
+	[fastframe-log]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-log'
+	[fastframe-notifications]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-notifications'
+	[fastframe-power]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-power'
+	[fastframe-scroll]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-scroll'
+	[fastframe-shell]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-shell'
+	[fastframe-text]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-text'
+	[fastframe-theme]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-theme'
+	[fastframe-titlebar]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-titlebar'
+	[fastframe-tray]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-tray'
+	[fastframe-ui]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-ui'
+	[fastframe-update]='https://github.com/crmne/fastframe;f142683166d072838277c8502e83786d492c00b2;fastframe-%commit%/crates/fastframe-update'
 	[mp4]='https://github.com/crmne/mp4-rust;35560e94f5e871a2b2d88bfe964013b39af131e8;mp4-rust-%commit%'
 	[rodio]='https://github.com/crmne/rodio;742090d57a4c83b23bd990ba0dcf939d09dbeb94;rodio-%commit%'
-	[wacore-appstate]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore/appstate'
-	[wacore-binary]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore/binary'
-	[wacore-derive]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore/derive'
-	[wacore-libsignal]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore/libsignal'
-	[wacore-noise]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore/noise'
-	[wacore]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/wacore'
-	[waproto]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/waproto'
-	[whatsapp-rust-sqlite-storage]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/storages/sqlite-storage'
-	[whatsapp-rust-tokio-transport]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/transports/tokio-transport'
-	[whatsapp-rust-ureq-http-client]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%/http_clients/ureq-client'
-	[whatsapp-rust]='https://github.com/oxidezap/whatsapp-rust;719f29498124acaede51c555c8f1c7a1c423fb3d;whatsapp-rust-%commit%'
-	[winit]='https://github.com/crmne/winit;dc09323e032a405a8a165aeda9ceb48b3251cebd;winit-%commit%'
+	[wacore-appstate]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore/appstate'
+	[wacore-binary]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore/binary'
+	[wacore-derive]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore/derive'
+	[wacore-libsignal]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore/libsignal'
+	[wacore-noise]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore/noise'
+	[wacore]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/wacore'
+	[waproto]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/waproto'
+	[whatsapp-rust-sqlite-storage]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/storages/sqlite-storage'
+	[whatsapp-rust-tokio-transport]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/transports/tokio-transport'
+	[whatsapp-rust-ureq-http-client]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%/http_clients/ureq-client'
+	[whatsapp-rust]='https://github.com/oxidezap/whatsapp-rust;8d17998a49e08ffbc3d7ff24ba0df88819928572;whatsapp-rust-%commit%'
+	[winit]='https://github.com/crmne/winit;87de1de06e4561e7a77a1f05ab337fbaac4adbb9;winit-%commit%'
 )
 
 inherit cargo desktop optfeature xdg
@@ -882,7 +907,7 @@ LICENSE="MIT"
 LICENSE+="
 	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
 	CC0-1.0 CDLA-Permissive-2.0 ISC MIT MIT-0 MPL-2.0 OFL-1.1
-	Unicode-3.0 Unlicense WTFPL-2 ZLIB
+	UbuntuFontLicense-1.0 Unicode-3.0 Unlicense WTFPL-2 ZLIB MIT
 "
 SLOT="0"
 KEYWORDS="~amd64"

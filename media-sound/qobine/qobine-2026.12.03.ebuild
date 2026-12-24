@@ -9,7 +9,7 @@ declare -A GIT_CRATES=(
 	[cpal]='https://github.com/RustAudio/cpal;fd3b945bffcaa493fa7cb5ceddf9db1f9330fd30;cpal-%commit%'
 )
 
-RUST_MIN_VER="1.95"
+RUST_MIN_VER="1.95.0"
 
 UPSTREAM_PV="${PV//./-}"
 
