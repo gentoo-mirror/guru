@@ -242,7 +242,7 @@ app-editors/notepadnext 0.12 0.13: A cross-platform reimplementation of Notepad+
 app-editors/pulsar-bin 1.127.1 1.128.0 1.130.1 1.132.1: A Community-led Hyper-Hackable Text Editor
 app-editors/teamtype 0.9.2 0.9.3: Real-time co-editing of local text files
 app-editors/typora-bin 1.10.8: A Markdown editor and reader
-app-editors/winc 0.3.601 0.3.978: A lighter, faster desktop code editor
+app-editors/winc 0.3.978 0.3.1030: A lighter, faster desktop code editor
 app-editors/xed 3.8.7: Small text editor by the Linux Mint developers
 app-editors/xwpe 1.6.9: Borland-style programming environment and editor for console and X11
 app-emacs/catppuccin-emacs 9999: Soothing pastel theme for Emacs
@@ -270,7 +270,7 @@ app-eselect/eselect-bluespec 1.0.2: Manages the /usr/bin/bsc (bluespec) symlink
 app-eselect/eselect-ld 1.0.0: Manage the ld symlink
 app-eselect/eselect-swift 1.0 1.0-r1: Manages Swift symlinks
 app-eselect/eselect-vala 1.0.0: Manage the valac symlink
-app-i18n/fcitx5-lotus 6.0.0-r1 6.1.1 7.0.0 7.1.0-r1: Vietnamese Bamboo input method for Fcitx5 (Lotus branch)
+app-i18n/fcitx5-lotus 6.0.0-r1 6.1.1 7.0.0 7.1.1: Vietnamese Bamboo input method for Fcitx5 (Lotus branch)
 app-i18n/kime 3.2.0: Korean IME (Rust engine with GTK/Qt/XIM/Wayland frontends)
 app-laptop/clevo-fan-control 0_pre20260722 9999: Fan speed controller for Clevo laptops
 app-laptop/inputactions-ctl 0.9.0.0: InputActions Control Tool
@@ -988,12 +988,12 @@ dev-python/mozilla-django-oidc 5.0.2: Django OpenID Connect library
 dev-python/mpxj 16.2.0: Read/Write project management files (MPP, MSPDI, MPX, PMXML, XER, etc)
 dev-python/msrest 0.7.1: AutoRest swagger generator Python client runtime
 dev-python/mwclient 0.11.0: Unofficial lib for MediaWiki API
-dev-python/nab 0.0.34: PubGrub-based dependency resolver for Python packages
-dev-python/nab-index 0.0.34: Pypi Simple-API client and on-disk cache for nab
-dev-python/nab-markersets 0.0.34: PEP 508 marker algebra, markers as sets of environments
-dev-python/nab-project 0.0.34: Indexed-backed provider, lockfile emitter, and downloader for nab
-dev-python/nab-provider 0.0.34: IO-free resolution core for nab
-dev-python/nab-resolver 0.0.34: Generic PubGrub dependency-resolver core
+dev-python/nab 0.0.35: PubGrub-based dependency resolver for Python packages
+dev-python/nab-index 0.0.35: Pypi Simple-API client and on-disk cache for nab
+dev-python/nab-markersets 0.0.35: PEP 508 marker algebra, markers as sets of environments
+dev-python/nab-project 0.0.35: Indexed-backed provider, lockfile emitter, and downloader for nab
+dev-python/nab-provider 0.0.35: IO-free resolution core for nab
+dev-python/nab-resolver 0.0.35: Generic PubGrub dependency-resolver core
 dev-python/natizon 0.4.7: Pure Python, native ZON (Zig Object Notation) parser and serializer
 dev-python/ndjson 0.3.1: Ndjson with the same interface as the builtin json module
 dev-python/nested-multipart-parser 1.6.0: Parser for nested data in multipart form
@@ -1097,7 +1097,7 @@ dev-python/python-barbicanclient 7.5.0 7.6.0: Client library for Barbican API
 dev-python/python-designateclient 6.4.0 7.0.0 7.1.0: OpenStack DNS-as-a-Service - Client
 dev-python/python-fire 0.7.0-r5 0.7.1-r3: Library for automatically generating command line interfaces from Python objects
 dev-python/python-frontmatter 1.3.0: Parse and manage posts with YAML (or other) frontmatter
-dev-python/python-http-client 3.3.5-r1: HTTP REST client, simplified for Python
+dev-python/python-http-client 3.3.5-r1 3.3.7: HTTP REST client, simplified for Python
 dev-python/python-lsp-isort 0.2.1: isort plugin for the Python LSP Server
 dev-python/python-lsp-mypy 0.7.0: Mypy plugin for the Python LSP Server
 dev-python/python-magnumclient 4.11.0 5.0.0: A client for the OpenStack Magnum API
@@ -1234,7 +1234,7 @@ dev-util/bump-my-version 1.2.6 1.2.7 1.3.0: Version bump your Python project
 dev-util/cargo-post 0.1.7: A cargo wrapper that executes a post build script after a successful build
 dev-util/cargo-show-asm 0.2.65: A cargo subcommand that displays the generated assembly of Rust source code
 dev-util/catalyst-lab 1.6.0 1.6.1: An automation tool for building Gentoo release stages and binhost packages
-dev-util/codex 0.177.3 0.178.0: Codex CLI - OpenAI's AI-powered coding agent
+dev-util/codex 0.178.0 0.180.0: Codex CLI - OpenAI's AI-powered coding agent
 dev-util/coq-lsp 0.1.9: Visual Studio Code Extension and Language Server Protocol for Coq
 dev-util/deblob 0.12 0.13 9999: remove binary executables from a directory
 dev-util/distribution-gpg-keys 1.119: Collection of GPG keys used in Linux Distributions
@@ -1244,17 +1244,17 @@ dev-util/dockerfile-language-server 0.15.0: A language server for Dockerfiles
 dev-util/eclipse-parallel-bin 4.28: Eclipse IDE for Scientific Computing (C, C++, Fortran)
 dev-util/evtest-qt 0.2.0_p20260104: simple input device tester for Linux (using evdev)
 dev-util/exercism 3.1.0 3.2.0: Command line client for https://exercism.io
-dev-util/find-work 1.0.0 1.0.1 9999: Personal advice utility for Gentoo package maintainers
-dev-util/find-work-bugzilla 1.0.0-r1 1.0.1: Personal advice utility for Gentoo package maintainers: Bugzilla plugin
-dev-util/find-work-pkgcheck 1.0.0 1.1.0: Personal advice utility for Gentoo package maintainers: pkgcheck plugin
-dev-util/find-work-repology 1.0.1 1.1.0: Personal advice utility for Gentoo package maintainers: Repology plugin
+dev-util/find-work 1.0.1 1.0.2 9999: Personal advice utility for Gentoo package maintainers
+dev-util/find-work-bugzilla 1.0.1 1.0.2: Personal advice utility for Gentoo package maintainers: Bugzilla plugin
+dev-util/find-work-pkgcheck 1.1.0 1.1.1: Personal advice utility for Gentoo package maintainers: pkgcheck plugin
+dev-util/find-work-repology 1.1.0 1.1.1: Personal advice utility for Gentoo package maintainers: Repology plugin
 dev-util/flatpakify 1.0.5 1.0.6: Tool to create Flatpak bundles from Portage ebuilds
 dev-util/flips 1.31-r1 1.31_p202-r1: Patcher for IPS and BPS files
 dev-util/forgejo-runner 13.2.0 13.2.1 9999: A daemon that connects to a Forgejo instance and runs jobs for CI
 dev-util/fortls 3.2.2: Fortran Language Server (fortls)
 dev-util/fortran-test-drive 0.4.0 0.5.0: The simple testing framework (for Fortran)
 dev-util/gammaray 3.4.0-r1 3.4.1: High-level runtime introspection tool for Qt applications
-dev-util/gemini-cli 0.72.0 0.73.0: Gemini CLI - a command-line AI workflow tool by Google
+dev-util/gemini-cli 0.73.0 0.74.1: Gemini CLI - a command-line AI workflow tool by Google
 dev-util/genTree 0.1.0 9999: Gentoo rootfs tree generator
 dev-util/gersemi 0.27.7 0.28.0: A formatter to make your CMake code the real treasure
 dev-util/ghidra 12.2: Software reverse engineering (SRE) framework
@@ -1272,7 +1272,7 @@ dev-util/ios-webkit-debug-proxy 1.9.2: A DevTools proxy for iOS devices
 dev-util/istyle 1.23_pre20220127: Fast and Free Automatic Formatter for Verilog Source Code
 dev-util/jstest-gtk 0.1.0_p20260610: joystick testing and configuration tool (old joydev interface)
 dev-util/juliaup 1.23.0: Julia installer and version multiplexer
-dev-util/kimi-code-bin 2.9.0 2.10.0: Kimi Code CLI, Moonshot AI's command-line coding agent
+dev-util/kimi-code-bin 2.10.0 2.11.0: Kimi Code CLI, Moonshot AI's command-line coding agent
 dev-util/kubetail 0.16.0 0.17.0 0.18.0: Real-time logging dashboard for Kubernetes
 dev-util/lemminx-bin 0.27.0 0.27.1: XML Language Server
 dev-util/libtypec-utils 0.5.2: Library to interface with USB Type-C/Power Delivery devices
@@ -1312,7 +1312,7 @@ dev-util/termux-language-server 0.0.31-r1 0.1.8: A language server for some spec
 dev-util/tflint-bin 0.43.0 0.46.0: A Pluggable Terraform Linter
 dev-util/tinyxxd 1.3.16 1.3.17 9999: Drop-in replacement and standalone version of xxd
 dev-util/tokei 12.1.2 13.0.0 14.0.0 15.0.0 9999: Count your code, quickly
-dev-util/tombi 1.12.1 1.12.2: TOML Formatter / Linter / Language Server
+dev-util/tombi 1.12.3 1.12.4: TOML Formatter / Linter / Language Server
 dev-util/topiary 0.7.3: CLI app for Topiary, the universal code formatter
 dev-util/typescript-language-server 4.1.2 4.3.3 5.1.3: TypeScript & JavaScript Language Server
 dev-util/u-config 0.34.0 0.35.0 9999: Lean and mean pkg-config replacement
@@ -1514,7 +1514,7 @@ gui-apps/lan-mouse 0.10.0 0.10.0_p20251027 0.11.0: Software KVM Switch / mouse &
 gui-apps/lemurs 0.3.2 0.4.0 0.4.0-r1: A TUI Display/Login Manager
 gui-apps/libre-menu-editor 1.10.5 9999: A libre menu editor for desktop entries
 gui-apps/lswt 1.0.4-r1 2.0.0 9999: List Wayland toplevels
-gui-apps/luciole 1.1.0 1.2.0 9999: Native Wayland file manager using Noctalia rendering and controls
+gui-apps/luciole 1.1.0 1.2.0 1.3.0 9999: Native Wayland file manager using Noctalia rendering and controls
 gui-apps/meteo-qt 4.2 4.3: A system tray application for the weather status
 gui-apps/mpvpaper 1.8 9999: A video wallpaper program for wlroots based wayland compositors
 gui-apps/niri-float-sticky 0.0.9: A utility to make floating windows visible across all workspaces in niri
@@ -1589,7 +1589,7 @@ gui-apps/wtype 0.4: xdotool type for wayland
 gui-apps/xremap 0.15.21: Key remapper for X11 and Wayland
 gui-apps/xwayland-satellite 0.8 0.8.1 0.8.2 0.8.3 0.8.3-r1: Xwayland outside your Wayland
 gui-apps/yambar 1.11.0 9999: Simplistic and highly configurable status panel for X and Wayland
-gui-apps/zapfast 0.21.3 0.22.0 0.22.1: A native WhatsApp client built with Rust and egui
+gui-apps/zapfast 0.22.0 0.22.1 0.22.2: A native WhatsApp client built with Rust and egui
 gui-libs/appmenu-gtk-module-wayland 26.11.05 26.11.30: GTK-plugin for global menu on Plasma Wayland
 gui-libs/gtk-session-lock 0.2.0-r6 9999: GTK-based lockscreen for Wayland
 gui-libs/libcprime 5.0.0: Library for managing settings of CoreApps
@@ -1727,7 +1727,7 @@ media-plugins/dtmediawiki 9999: Wikimedia Commons export plugin for Darktable
 media-plugins/eq10q 2.2-r1: An LV2 audio plugin implementing a powerful and flexible parametric equalizer
 media-plugins/gimp-avif-plugin 9999: Plug-in for development GIMP 2.99.11 for loading/saving AVIF images
 media-plugins/gimp-resynthesizer 3.0_p20260320 3.0.1_p20260408 9999: Suite of GIMP plugins for texture synthesis
-media-plugins/gst-plugins-rs 1.26.11: GStreamer plugins written in Rust
+media-plugins/gst-plugins-rs 1.26.11 1.28.10: GStreamer plugins written in Rust
 media-plugins/gst-plugins-thumbnailers 1.1.0: GStreamer video and audio file thumbnailer
 media-plugins/whysynth 20170701_p20180323-r1: A software synthesizer plugin for the DSSI Soft Synth Interface
 media-radio/fllog 1.2.8: Logbook application for amateur radio use
@@ -1776,7 +1776,7 @@ media-sound/pipewire-module-xrdp 0.1_pre20230609-r1 0.2: PipeWire module which e
 media-sound/plexamp 4.13.0: A dedicated music player for your Plex media library
 media-sound/qbitmplayer 3.1.2 3.2.0-r1 3.3.1: Music Player written in C++ & Qt
 media-sound/qloud 1.4.2 1.4.3: Tool to measure loudspeaker frequency and step responses and distortions
-media-sound/qobine 2026.11.04 2026.11.13 2026.11.19: Tui, web and rfid player for Qobuz
+media-sound/qobine 2026.11.13 2026.11.19 2026.12.03: Tui, web and rfid player for Qobuz
 media-sound/rexamp 3.3.0: A simple TUI for playing music from Plex
 media-sound/rmpc 0.11.0-r1 0.12.0 9999: A beautiful and configurable TUI client for MPD
 media-sound/rmpcd 0_pre20261206: A small MPD client to serve as a companion for RMPC or other MPD frontends
@@ -1952,7 +1952,7 @@ net-mail/dovecot-fts-flatcurve 1.0.5: Dovecot FTS plugin to enable message index
 net-mail/dovecot-fts-xapian 1.9.3 9999: Dovecot FTS plugin backed by Xapian
 net-mail/goimapnotify 2.5.7 2.5.8 2.5.9 2.6.0 9999: Execute scripts on IMAP mailbox changes using IDLE, golang version
 net-mail/hydroxide 0.2.32 0.2.33 9999: A third-party, open-source ProtonMail CardDAV, IMAP and SMTP bridge
-net-mail/mox 0.0.17-r1 0.0.17-r2: Modern, secure, all-in-on email server (binary package)
+net-mail/mox 0.0.17-r1 0.0.17-r2 0.0.18: Modern, secure, all-in-on email server (binary package)
 net-mail/mox-bin 0.0.17-r1 0.0.17-r2: Modern, secure, all-in-on email server (binary package)
 net-mail/pop 0.2.0: Send emails from your terminal
 net-misc/FORT-validator 1.5.4-r2 1.6.1-r2 1.6.2-r2: FORT validator is an open source RPKI validator
@@ -2111,7 +2111,7 @@ sci-electronics/svls 0.2.11: SystemVerilog language server
 sci-electronics/vcd 221217-r1: VCD file (Value Change Dump) command line viewer
 sci-electronics/verilator 5.052-r2 5.054-r1 9999: The fast free Verilog/SystemVerilog simulator
 sci-electronics/vhdl-ls 0.87.0: VHDL Language Server
-sci-electronics/yosys 0.69 0.71: framework for Verilog RTL synthesis
+sci-electronics/yosys 0.69 0.71-r1: framework for Verilog RTL synthesis
 sci-electronics/yosys-slang 2026.11.24: SystemVerilog frontend for Yosys
 sci-geosciences/google-earth-pro 7.3.6-r1: Google's 3D planet viewer
 sci-libs/dlpack 1.3: Common in-memory tensor structure
@@ -2246,7 +2246,7 @@ sys-fs/btrd 0.5.4: The btrfs debugger
 sys-fs/btrfs-dump 20260409: Metadata dumper for btrfs
 sys-fs/btrfs-heatmap 9-r1: Python 3 script to draw a heatmap of a btrfs filesystem
 sys-fs/diskonaut 0.10.0 0.11.0 9999: Terminal disk space visual navigator
-sys-fs/dua-cli 2.46.0 3.0.3 3.1.1: A tool to conveniently learn about the disk usage of directories, fast!
+sys-fs/dua-cli 3.0.3 3.1.1 3.2.0: A tool to conveniently learn about the disk usage of directories, fast!
 sys-fs/dwarfs 0.15.8: Fast high compression read-only filesystem for Linux, FreeBSD, macOS and Windows
 sys-fs/dwarfs-bin 0.15.8: Static version of a fast very high compression read-only FUSE file system
 sys-fs/ffmpegfs 2.18 2.50: FUSE-based transcoding filesystem with support from/to many formats
@@ -2325,7 +2325,7 @@ www-apps/zola 0.22.1-r5 0.23.6-r1 0.23.6-r2: A fast static site generator with e
 www-client/badwolf 1.4.0-r2 9999-r1: Minimalist and privacy-oriented WebKitGTK+ browser
 www-client/browsh 1.8.2 1.8.3: A fully-modern text-based browser, rendering to TTY and browsers
 www-client/chawan 0.5.4 0.5.5 9999: TUI web browser; supports CSS, images, JavaScript, and multiple web protocols
-www-client/helium-bin 0.22.0.1 0.22.3.1 0.23.1.1: Private, fast, and honest web browser based on Chromium
+www-client/helium-bin 0.22.3.1 0.23.1.1 0.23.4.1: Private, fast, and honest web browser based on Chromium
 www-client/immich-go 0.32.0-r1: An alternative to immich-CLI that doesn't depend on nodejs installation
 www-client/mullvad-browser 140.17.0 153.7.1 153.8.2 153.9.2: The Mullvad Browser is developed to minimize tracking and fingerprinting
 www-client/mullvad-browser-bin 15.0.26-r1 16.0.4: The Mullvad Browser is developed to minimize tracking and fingerprinting
@@ -2426,7 +2426,7 @@ x11-themes/sound-theme-librem5 0.1.0: Sound theme for the Librem 5/PinePhone
 x11-themes/vimix-xcursors 20200224-r3: Theme inspired by Materia design and based on capitaine-cursors
 x11-wm/dk 1.7 9999: A list based tiling window manager in the vein of dwm, bspwm, and xmonad
 x11-wm/firefox-i3-workspaces 0.10: Restore Firefox windows to correct i3 workspaces, helper web extension is needed
-x11-wm/i3-rounded 4.21.1: i3-gaps fork with rounded corners support
+x11-wm/i3-rounded 4.21.1-r1: i3-gaps fork with rounded corners support
 x11-wm/leftwm 0.5.4 0.5.5: A window manager for Adventurers
 x11-wm/oxwm 0.11.4 9999: OXWM — DWM but better. Dynamic window manager written in Zig with Lua config
 x11-wm/qtile-extras 0.33.0: elParaguayo's Qtile Extras

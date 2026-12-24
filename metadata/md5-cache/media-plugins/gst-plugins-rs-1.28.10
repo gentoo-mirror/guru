@@ -1,0 +1,16 @@
+BDEPEND=|| ( dev-lang/python:3.15 dev-lang/python:3.14 dev-lang/python:3.13 ) dev-build/gn dev-lang/nasm dev-util/cargo-c virtual/pkgconfig || ( >=dev-lang/rust-bin-1.97.1:* >=dev-lang/rust-1.97.1:* ) >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig
+DEFINED_PHASES=compile configure install prepare setup test unpack
+DEPEND=dev-libs/glib:2 dev-libs/gobject-introspection dev-libs/gobject-introspection-common >=media-libs/dav1d-1.5.1:= >=media-libs/gstreamer-1.28.10:1.0 >=media-libs/gst-plugins-bad-1.28.10:1.0 >=media-libs/gst-plugins-base-1.28.10:1.0 >=media-libs/vvdec-3.2.0 >=x11-libs/cairo-1.18.4 >=x11-libs/pango-1.57.1 gtk4? ( >=gui-libs/gtk-4.20.4:4 >=media-libs/graphene-1.10.8 ) skia? ( >=media-libs/fontconfig-2.18.3 >=media-libs/freetype-2.14.3 ) webp? ( >=media-libs/libwebp-1.6.0:= )
+DESCRIPTION=GStreamer plugins written in Rust
+EAPI=8
+HOMEPAGE=https://gitlab.freedesktop.org/gstreamer
+INHERIT=cargo meson python-any-r1
+IUSE=audiofx analytics cdg claxon csound elevenlabs gif gtk4 hsv lewton ffv1 skia speechmatics spotify test videofx webp debug
+KEYWORDS=~amd64
+LICENSE=Apache-2.0 MIT MPL-2.0 AGPL-3 Apache-2.0-with-LLVM-exceptions BSD-2 BSD CDLA-Permissive-2.0 ISC UoI-NCSA Unicode-3.0 ZLIB
+RDEPEND=dev-libs/glib:2 dev-libs/gobject-introspection dev-libs/gobject-introspection-common >=media-libs/dav1d-1.5.1:= >=media-libs/gstreamer-1.28.10:1.0 >=media-libs/gst-plugins-bad-1.28.10:1.0 >=media-libs/gst-plugins-base-1.28.10:1.0 >=media-libs/vvdec-3.2.0 >=x11-libs/cairo-1.18.4 >=x11-libs/pango-1.57.1 gtk4? ( >=gui-libs/gtk-4.20.4:4 >=media-libs/graphene-1.10.8 ) skia? ( >=media-libs/fontconfig-2.18.3 >=media-libs/freetype-2.14.3 ) webp? ( >=media-libs/libwebp-1.6.0:= )
+RESTRICT=test
+SLOT=0
+SRC_URI=https://github.com/GStreamer/gst-plugins-rs/archive/refs/tags/gstreamer-1.28.10.tar.gz https://codeberg.org/bakedsnake/guru-distfiles/releases/download/gst-plugins-rs-1.28.10/gst-plugins-rs-1.28.10-crates.tar.xz https://github.com/rust-skia/skia-binaries/releases/download/0.157.0/skia-binaries-30669978c3f39a73e8a7-x86_64-unknown-linux-gnu-jpegd-jpege-pdf.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	d2da4aa614adc34eea872ca9a6173d0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	cargo	e2e65b39712dbe4af71b532d3d26363b	ninja-utils	d063ea1900a793f93eb095010d6d9156	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	sysroot	4c36abaf94ebd3ab32f8abea9a444121	meson	f990f5a3b7a6d0e70ea5571a03a763dd	python-any-r1	891415dfe39ad9b41b461f2b86354af0
+_md5_=455c7505223ffa01bf8f5ba6b50a21b4
