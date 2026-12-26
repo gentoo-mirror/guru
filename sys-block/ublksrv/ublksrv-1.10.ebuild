@@ -36,10 +36,6 @@ BDEPEND="
 # to set device permissions to work
 RESTRICT="test"
 
-PATCHES=(
-	"${FILESDIR}/${PN}-1.9-Fix-iSCSI-configuration.patch"
-)
-
 src_prepare() {
 	default
 	eautoreconf

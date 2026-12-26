@@ -16,14 +16,14 @@ else
 fi
 
 LICENSE="MIT"
-#gentoo-go-license lazygit-0.66.3.ebuild
+#gentoo-go-license lazygit-0.68.0.ebuild
 LICENSE+=" Apache-2.0 BSD-2 BSD ISC MIT Unlicense "
 # dependency licenses:
 SLOT="0"
 IUSE="test"
 RESTRICT="!test? ( test )"
 BDEPEND="
-	>=dev-lang/go-1.26.0
+	>=dev-lang/go-1.27.0
 	test? ( dev-build/just )
 "
 RDEPEND="dev-vcs/git"

@@ -256,8 +256,6 @@ src_configure() {
 		-DUSE_WOFF2=ON
 	)
 
-	use qt6 && mycmakeargs+=( -DUSE_QT6=$(usex qt6) )
-
 	# Do our best to support x86 machines lacking SSE,
 	# https://bugs.gentoo.org/730044
 	if use x86; then

@@ -28,7 +28,7 @@ DEPEND="
 "
 
 BDEPEND="
-	>=dev-lang/lazarus-3.0[qt6]
+	>=dev-lang/lazarus-4.8[qt6]
 "
 
 PATCHES=( "${FILESDIR}"/00-lazbuild-command.patch )
@@ -43,7 +43,7 @@ src_compile(){
 
 src_install(){
 	./install/linux/install.sh --install-prefix="${D}" || die
-	dodoc doc/README.txt doc/changelog.txt
+	dodoc doc/README.txt
 	rm -r "${ED}"/usr/share/doublecmd/doc || die
 	dosym -r /usr/share/doc/"${PF}" /usr/share/doublecmd/doc
 }
