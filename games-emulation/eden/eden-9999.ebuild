@@ -11,7 +11,6 @@ HOMEPAGE="https://eden-emu.dev"
 if [[ "${PV}" == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://git.eden-emu.dev/eden-emu/eden.git"
-	EGIT_CLONE_TYPE="shallow"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${PN}"
 else
 	KEYWORDS="~amd64 ~arm64"
@@ -93,6 +92,8 @@ BDEPEND="
 	virtual/pkgconfig
 
 	test? ( dev-cpp/catch )
+
+	qt6? ( >=dev-build/cmake-4.5.0 )
 "
 
 # [directory]=license
@@ -131,7 +132,10 @@ src_prepare() {
 	local s remove=()
 	for s in externals/*; do
 		[[ -f ${s} ]] && continue
-		if ! has "${s#externals/}" "${!KEEP_BUNDLED[@]}"; then
+
+		# also keep ffmpeg since its handling is in a separate subdir
+		# (but is licensed the same as the root repo)
+		if ! has "${s#externals/}" "${!KEEP_BUNDLED[@]}" ffmpeg; then
 			remove+=( "${s}" )
 		fi
 	done
@@ -192,6 +196,12 @@ src_configure() {
 		-Wno-dev
 	)
 
+	# Due to critical bugs in GCC 16's modules implementation, PCH is *required*
+	# for Eden to compile, remove once GCC finally fixes it
+	if tc-is-gcc; then
+		mycmakeargs+=( -DCMAKE_DISABLE_PRECOMPILE_HEADERS=OFF )
+	fi
+
 	cmake_src_configure
 }
 
@@ -216,4 +226,10 @@ pkg_postinst() {
 
 	optfeature_header "SDL requires HIDRAW access for many controller gyroscopes to work."
 	optfeature "HIDRAW support" games-util/game-device-udev-rules
+
+	if has ccache ${FEATURES}; then
+		elog "This codebase uses C++20 Named Modules which are currently unsupported by ccache."
+		elog "If you want caching to work, you'll have to use dev-util/sccache combined with Clang."
+		elog "Note, however, that Portage lacks full sccache support for the time being."
+	fi
 }
