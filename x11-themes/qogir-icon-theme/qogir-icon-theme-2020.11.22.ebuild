@@ -1,14 +1,14 @@
-# Copyright 2021 Gentoo Authors
+# Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
 # To update icon cache
-inherit xdg-utils
+inherit xdg
 
 DESCRIPTION="A flat colorful design icon theme for linux desktops"
 HOMEPAGE="https://github.com/vinceliuice/Qogir-icon-theme"
-SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/2020-11-22.tar.gz"
+SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/${PV//./-}.tar.gz"
 
 # Extract to a non-default name
 S=${WORKDIR}/Qogir-icon-theme-2020-11-22
@@ -35,23 +35,15 @@ src_prepare() {
 		-e "s:\(cp.*cursors\"\).*:\1 \${CURSOR_DIR}/Qogir\${color}:" \
 		install.sh || die "Sed failed changing cursor location!"
 
-	# Use xdg-utils eclass instead
+	# Use xdg eclass instead
 	sed -i -e "/gtk-update-icon-cache/d" \
 		install.sh || die "Sed failed removing gtk-update-icon-cache call!"
 }
 
 src_install() {
-	mkdir -p "${D}/usr/share/icons"
-	CURSOR_DIR="${D}/usr/share/cursors/xorg-x11" "${S}"/install.sh -d "${D}/usr/share/icons"
+	mkdir -p "${D}/usr/share/icons" || die "failed to create icons dir"
+	CURSOR_DIR="${D}/usr/share/cursors/xorg-x11" "${S}"/install.sh -d "${D}/usr/share/icons" || die "install.sh failed"
 
 	# Remove broken symlink to avoid QA warning
-	rm "${D}/usr/share/icons/Qogir/scalable/apps/org.aegisub.Aegisub.svg"
-}
-
-pkg_postinst() {
-	xdg_icon_cache_update
-}
-
-pkg_postrm() {
-	xdg_icon_cache_update
+	rm "${D}/usr/share/icons/Qogir/scalable/apps/org.aegisub.Aegisub.svg" || die "failed to remove broken symlink"
 }
