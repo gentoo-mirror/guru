@@ -1,0 +1,17 @@
+BDEPEND=virtual/pkgconfig dev-util/vulkan-headers media-libs/shaderc wayland? ( dev-libs/wayland-protocols dev-util/wayland-scanner ) app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare test unpack
+DEPEND=dev-libs/boost:= dev-libs/openssl:= media-libs/libpng:= media-libs/vulkan-loader media-video/ffmpeg:= net-misc/curl X? ( x11-libs/libX11 x11-libs/libXrender ) wayland? ( dev-libs/wayland x11-libs/libxkbcommon gnome? ( gui-libs/libdecor ) )
+DESCRIPTION=Realize the collective dream of sleeping computers from all over the internet
+EAPI=8
+HOMEPAGE=https://infinidream.ai
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=cmake desktop xdg
+IUSE=gnome wayland X
+KEYWORDS=~amd64
+LICENSE=GPL-2
+RDEPEND=dev-libs/boost:= dev-libs/openssl:= media-libs/libpng:= media-libs/vulkan-loader media-video/ffmpeg:= net-misc/curl X? ( x11-libs/libX11 x11-libs/libXrender ) wayland? ( dev-libs/wayland x11-libs/libxkbcommon gnome? ( gui-libs/libdecor ) )
+REQUIRED_USE=gnome? ( wayland ) || ( X wayland )
+SLOT=0
+SRC_URI=https://github.com/e-dream-ai/client/archive/refs/tags/0.17.6.tar.gz -> infinidream-0.17.6.tar.gz https://github.com/ocornut/imgui/archive/6ded5230d043aa32c755e65c910c2af5002fb9f9.tar.gz -> imgui-6ded5230d043aa32c755e65c910c2af5002fb9f9.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=32a9929268783be18f7bf23f4d2c473a

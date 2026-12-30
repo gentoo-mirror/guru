@@ -1,8 +1,8 @@
-DEFINED_PHASES=install postinst postrm preinst prepare
-DEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+DEFINED_PHASES=install postinst postrm preinst
 DESCRIPTION=Flat, dark-mode theme with transparent elements
-EAPI=7
+EAPI=8
 HOMEPAGE=https://github.com/rtlewis88/rtl88-Themes/tree/Arc-Darkest-COLORS-Complete-Desktop
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
 INHERIT=xdg
 IUSE=icons
 KEYWORDS=~amd64
@@ -11,4 +11,4 @@ RDEPEND=x11-themes/gtk-engines-murrine
 SLOT=0
 SRC_URI=https://github.com/rtlewis88/rtl88-Themes/archive/a2c0286932466476159d9a2194a5e6980f1a66f8.tar.gz -> arc-darkest-colors-0_pre20201112.tar.gz
 _eclasses_=xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=4e245f01639e1400a06a2c53df08ed83
+_md5_=bef389453d0a575c70b4d2c0d81929ad

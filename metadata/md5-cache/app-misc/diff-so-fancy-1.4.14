@@ -1,0 +1,14 @@
+BDEPEND=dev-perl/App-FatPacker test? ( dev-util/bats dev-vcs/git )
+DEFINED_PHASES=install prepare test
+DEPEND=dev-lang/perl test? ( dev-util/bats-assert dev-util/bats-support )
+DESCRIPTION=Good-lookin' diffs. Actually... nah... The best-lookin' diffs
+EAPI=8
+HOMEPAGE=https://github.com/so-fancy/diff-so-fancy
+IUSE=test
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=dev-lang/perl
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/so-fancy/diff-so-fancy/archive/refs/tags/v1.4.14.tar.gz -> diff-so-fancy-1.4.14.tar.gz
+_md5_=e75b9866ef042fb4c497e1a13f484798
