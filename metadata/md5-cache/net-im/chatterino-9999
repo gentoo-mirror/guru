@@ -10,8 +10,8 @@ IUSE=debug libnotify +plugins spell
 LICENSE=MIT Boost-1.0 MIT Unlicense
 PROPERTIES=live
 RDEPEND=dev-libs/openssl:= >=dev-cpp/pajlada-settings-0.5.1_pre dev-qt/qtbase:6[concurrent,gui,network,widgets] dev-qt/qtsvg:6 dev-qt/qtimageformats:6 libnotify? ( dev-libs/glib:2 x11-libs/gdk-pixbuf:2 x11-libs/libnotify ) spell? ( app-text/hunspell )
-RESTRICT=mirror
+RESTRICT=mirror test
 SLOT=0
 SRC_URI=https://github.com/Chatterino/certify/archive/a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2.tar.gz -> chatterino-certify-a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2.tar.gz https://github.com/Chatterino/libcommuni/archive/9dc0de7c91d362abc431f680dd94e81eadf41622.tar.gz -> chatterino-libcommuni-9dc0de7c91d362abc431f680dd94e81eadf41622.tar.gz https://github.com/lua/lua/archive/1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3.tar.gz -> chatterino-lua-1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3.tar.gz
 _eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	optfeature	58cc13bdc4e9a204077e1e7c9a1d7988	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=f4f2b2137805e2427bda88f55d2a5102
+_md5_=dbfbda9425c952301c0f8777bf18bf23
