@@ -18,7 +18,7 @@ LICENSE+=" Apache-2.0 BSD BSD-2 MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-BDEPEND=">=dev-lang/go-1.25.0"
+BDEPEND=">=dev-lang/go-1.26.0"
 
 src_compile() {
 	ego build -ldflags="-X main.appVersion=${PV}"

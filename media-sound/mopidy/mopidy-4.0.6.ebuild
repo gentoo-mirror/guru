@@ -31,11 +31,16 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	test? (
+		dev-python/cyclopts[${PYTHON_USEDEP}]
+		dev-python/dirty-equals[${PYTHON_USEDEP}]
+		dev-python/faker[${PYTHON_USEDEP}]
+		dev-python/polyfactory[${PYTHON_USEDEP}]
+		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/responses[${PYTHON_USEDEP}]
 	)
 "
 
-EPYTEST_PLUGINS=( "${PN}" )
+EPYTEST_PLUGINS=( pytest-{mock,httpx} )
 EPYTEST_LOAD_VIA_ENV=1
 
 distutils_enable_tests pytest
@@ -43,20 +48,33 @@ distutils_enable_tests pytest
 EPYTEST_IGNORE=(
 	# Upstream uses a mix of pytest and unittest
 	# Since most tests are pytest, let's ignore unittest tests
-	tests/http/test_server.py
-	tests/http/test_handlers.py
+	tests/test_mixer.py
+	tests/_app/test_deps.py
+	tests/_app/test_extensions.py
+	tests/_exts/http/test_server.py
+	tests/_exts/http/test_handlers.py
 )
 
 EPYTEST_DESELECT=(
 	# Broken test due to network-sandbox
-	tests/stream/test_playback.py
-	tests/test_help.py::HelpTest::test_help_has_mopidy_options
-	# https://github.com/mopidy/mopidy/commit/6c63054fcdb41394e0073a3af8972a589e2a3c59
-	tests/test_commands.py::CommandParsingTest::test_missing_positionals
-	tests/test_commands.py::CommandParsingTest::test_missing_positionals_subcommand
+	tests/_exts/http/test_events.py
+	tests/_exts/http/test_network.py
+	tests/_exts/http/test_events.py
+
 	# https://github.com/mopidy/mopidy/commit/784073e52af58c51a11ad89eeb793a72ecc01c92
-	tests/m3u/test_translator.py::test_path_to_uri[test.mp3-file-file:///test.mp3]
+	tests/_exts/m3u/test_translator.py::test_path_to_uri[test.mp3-file-file:///test.mp3]
 )
+
+src_prepare() {
+	# remove deprecated license classifiers
+	local class
+	local classifiers=( "license =" "\"License ::" )
+	for class in "${classifiers[@]}"; do
+		sed -ie "/${class}/d" pyproject.toml || die
+	done
+
+	eapply_user
+}
 
 src_configure() {
 	export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}

@@ -33,7 +33,7 @@ RDEPEND="
 	>=dev-python/pyserial-3.5[${PYTHON_USEDEP}]
 	<dev-python/pyserial-4[${PYTHON_USEDEP}]
 	>=dev-python/protobuf-5.26[${PYTHON_USEDEP}]
-	<dev-python/protobuf-7[${PYTHON_USEDEP}]
+	<dev-python/protobuf-8[${PYTHON_USEDEP}]
 	=dev-python/semver-3*[${PYTHON_USEDEP}]
 "
 

@@ -10,7 +10,7 @@ HOMEPAGE="https://sable.moe"
 
 if [[ "${PV}" == *rc* ]]; then
 	rc_part="$(ver_cut 5)"
-	common_part="$(ver_cut 1-3)-nightly.${rc_part::2}.${rc_part:2}.g43cded"
+	common_part="$(ver_cut 1-3)-nightly.${rc_part::2}.${rc_part:2}.g0091de"
 	LINK_PART="nightly-${common_part}/sable-${common_part}"
 	SABLE_PATH="opt/Sable Nightly"
 

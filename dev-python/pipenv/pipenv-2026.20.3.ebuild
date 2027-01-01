@@ -19,20 +19,15 @@ KEYWORDS="~amd64 ~arm64 ~riscv"
 PATCHES=(
 	"${FILESDIR}/pipenv-${PV}-0001-Append-always-install-to-pip-extra-args.patch"
 	"${FILESDIR}/pipenv-${PV}-0002-Inject-system-packages.patch"
-	"${FILESDIR}/pipenv-${PV}-0003-fix-graph-inject-pipdeptree-parent-into-PYTHONPATH.patch"
-
 )
 
 RDEPEND="
+	>=dev-python/build-1.6.1[${PYTHON_USEDEP}]
 	>=dev-python/pexpect-4.8.0[${PYTHON_USEDEP}]
-	~dev-python/pipdeptree-2.34.0[${PYTHON_USEDEP}]
-	~dev-python/plette-2.2.1[${PYTHON_USEDEP}]
 	>=dev-python/ptyprocess-0.7.0[${PYTHON_USEDEP}]
 	>=dev-python/python-dotenv-0.21.0[${PYTHON_USEDEP}]
-	>=dev-python/pythonfinder-3.0.0[${PYTHON_USEDEP}]
-	dev-python/shellingham[${PYTHON_USEDEP}]
+	>=dev-python/pythonfinder-3.0.5[${PYTHON_USEDEP}]
 	dev-python/tomlkit[${PYTHON_USEDEP}]
-	>=dev-python/virtualenv-20.0.35[${PYTHON_USEDEP}]
 "
 
 BDEPEND="
@@ -54,10 +49,7 @@ src_prepare() {
 	local packages=(
 		dotenv
 		pexpect
-		pipdeptree
-		plette
 		pythonfinder
-		shellingham
 		tomli
 		tomlkit
 	)

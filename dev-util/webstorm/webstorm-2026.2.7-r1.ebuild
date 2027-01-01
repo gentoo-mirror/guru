@@ -1,4 +1,4 @@
-# Copyright 2025 Gentoo Authors
+# Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -31,7 +31,7 @@ LICENSE="|| ( JetBrains-business JetBrains-classroom JetBrains-educational JetBr
 "
 SLOT="0/2026"
 KEYWORDS="~amd64 ~arm64"
-IUSE="wayland"
+IUSE="+bundled-xvfb wayland"
 
 RESTRICT="bindist mirror"
 QA_PREBUILT="opt/${P}/*"
@@ -40,11 +40,40 @@ BDEPEND="dev-util/debugedit
 	dev-util/patchelf
 "
 RDEPEND="
-		dev-libs/wayland
+		app-accessibility/at-spi2-core:2
+		dev-libs/expat
+		dev-libs/glib:2
+		dev-libs/nspr
+		dev-libs/nss
+		media-libs/alsa-lib
+		media-libs/fontconfig
+		media-libs/freetype:2
+		media-libs/libglvnd[X]
+		media-libs/mesa
+		net-print/cups
 		>=sys-apps/baselayout-java-0.1.0-r1
-		sys-libs/pam
-		sys-process/audit
+		sys-apps/dbus
+		virtual/libudev:=
 		virtual/zlib:=
+		x11-libs/cairo
+		x11-libs/libX11
+		x11-libs/libXcomposite
+		x11-libs/libXdamage
+		x11-libs/libXext
+		x11-libs/libXfixes
+		x11-libs/libXi
+		x11-libs/libXrandr
+		x11-libs/libXrender
+		x11-libs/libXtst
+		x11-libs/libxcb
+		x11-libs/libxkbcommon
+		x11-libs/pango
+		bundled-xvfb? (
+			sys-libs/pam
+			sys-process/audit
+		)
+		!bundled-xvfb? ( x11-base/xorg-server[xvfb] )
+		wayland? ( dev-libs/wayland )
 "
 
 src_unpack() {
@@ -103,9 +132,17 @@ src_prepare() {
 		patchelf --set-rpath '$ORIGIN' "plugins/jcef-plugin/jcef/libjcef.so" || die
 		patchelf --set-rpath '$ORIGIN' "plugins/jcef-plugin/jcef/jcef_helper" || die
 
-		# As per https://blog.jetbrains.com/platform/2024/07/wayland-support-preview-in-2024-2/ for full wayland support
-		if use wayland; then
-				echo "-Dawt.toolkit.name=WLToolkit" >> bin/webstorm64.vmoptions || die
+		if use bundled-xvfb; then
+				patchelf --set-rpath '$ORIGIN/../lib' plugins/remote-dev-server/selfcontained/bin/{Xvfb,xkbcomp} || die
+				patchelf --set-rpath '$ORIGIN' plugins/remote-dev-server/selfcontained/lib/lib*.so* || die
+		else
+				rm -r plugins/remote-dev-server/selfcontained || die
+				sed -i '\|^export REMOTE_DEV_SERVER_IS_NATIVE_LAUNCHER|a export REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=0' \
+					bin/remote-dev-server.sh || die
+		fi
+
+		if ! use wayland; then
+				sed -i 's|^-Dawt.toolkit.name=.*|-Dawt.toolkit.name=XToolkit|' bin/webstorm64.vmoptions || die
 		fi
 }
 
@@ -127,7 +164,9 @@ src_install() {
 		fperms 755 "${dir}"/bin/{"${PN}",fsnotifier,format.sh,inspect.sh,jetbrains_client.sh,ltedit.sh,remote-dev-server,remote-dev-server.sh,restarter}
 		fperms 755 "${dir}"/jbr/bin/{java,javac,javadoc,jcmd,jdb,jfr,jhsdb,jinfo,jmap,jps,jrunscript,jstack,jstat,jwebserver,keytool,rmiregistry,serialver}
 		fperms 755 "${dir}"/jbr/lib/{jexec,jspawnhelper}
-		fperms 755 "${dir}"/plugins/jcef-plugin/jcef/{chrome-sandbox,jcef_helper}
+		fperms 755 "${dir}"/plugins/jcef-plugin/jcef/{cef_server,chrome-sandbox,jcef_helper}
+		fperms 755 "${dir}"/plugins/remote-dev-server/bin/launcher.sh
+		use bundled-xvfb && fperms 755 "${dir}"/plugins/remote-dev-server/selfcontained/bin/{Xvfb,xkbcomp}
 
 		dosym -r /etc/ssl/certs/java/cacerts "${dir}"/jbr/lib/security/cacerts
 
