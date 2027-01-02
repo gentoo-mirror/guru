@@ -7,6 +7,9 @@ acct-user/forgejo-runner:lxc - Have forgejo-runner use app-containers/lxc
 acct-user/forgejo-runner:podman - Have forgejo-runner use app-containers/podman
 app-accessibility/rhvoice:redistributable - Install also non-free (but redistributable) voices
 app-accessibility/rhvoice-core:speech-dispatcher - Build a speech-dispatcher middleware module
+app-accessibility/voxtype:gtk4 - Build the GTK4 OSD frontend and meetings window
+app-accessibility/voxtype:osd - Build the native Wayland OSD frontend
+app-accessibility/voxtype:uinput - Enable native, clipboard-free Linux keyboard output via libxkbcommon
 app-accessibility/whisper-cpp:blis - Build a BLIS backend
 app-accessibility/whisper-cpp:flexiblas - Build a FlexiBLAS backend
 app-accessibility/whisper-cpp:openblas - Build an OpenBLAS backend
@@ -950,6 +953,7 @@ sys-apps/dinit-services:dbus - Enable dbus related services and helpers
 sys-apps/dinit-services:kmscon - Use kmscon instead of getty for tty
 sys-apps/dnf5:appstream - Build appstream metadata plugin
 sys-apps/dnf5:manifest - Build manifest plugin
+sys-apps/drm_info:edid - Print EDID identification via media-libs/libdisplay-info
 sys-apps/drm_info:pci - Print PCI device names via libpci
 sys-apps/fselect:users - Add support for getting system users and groups
 sys-apps/turnstile:dinit - Install Dinit-related backend and data
