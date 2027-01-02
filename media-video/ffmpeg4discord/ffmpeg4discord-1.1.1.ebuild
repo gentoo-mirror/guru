@@ -32,17 +32,3 @@ src_install() {
 	dobin ff4d
 	einstalldocs
 }
-
-pkg_postinst() {
-	local v
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 1.0.0; then
-			elog "ffmpeg4discord ${PV} is a Go rewrite with breaking changes:"
-			elog "https://github.com/zfleeman/ffmpeg4discord/releases/tag/v${PV}"
-			elog
-			elog "Notably, flags now go before the video file, and the default config"
-			elog "moved to \$XDG_CONFIG_HOME/ff4d/config.json."
-			break
-		fi
-	done
-}

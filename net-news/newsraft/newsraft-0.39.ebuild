@@ -43,6 +43,10 @@ src_compile(){
 	emake LDFLAGS="${LDFLAGS}" CFLAGS="${CFLAGS}"
 }
 
+src_test() {
+	emake LDFLAGS="${LDFLAGS}" CFLAGS="${CFLAGS} -fPIC" check
+}
+
 src_install() {
 	emake PREFIX="/usr" DESTDIR="${D}" install
 	einstalldocs
